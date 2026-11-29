@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="he"><head>
-<script src="_libs/ea614404db/clipboard/clipboard.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tabby.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/popper.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tippy.umd.min.js"></script>
-<link href="_libs/ea614404db/quarto-html/tippy.css" rel="stylesheet">
-<link href="_libs/ea614404db/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
-<link href="_libs/ea614404db/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<script src="_libs/69e53d53d5/clipboard/clipboard.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tabby.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/popper.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tippy.umd.min.js"></script>
+<link href="_libs/69e53d53d5/quarto-html/tippy.css" rel="stylesheet">
+<link href="_libs/69e53d53d5/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
+<link href="_libs/69e53d53d5/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W11.V3 — attenuation: r כחסם תחתון</title>
+  <title>W10.V3 — הטיית פרסום, funnel plot ו-pre-registration</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reveal.css">
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -29,11 +29,11 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/theme/quarto.css" id="theme">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/theme/quarto.css" id="theme">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
 
   .callout {
@@ -325,293 +325,259 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W11.V3 — attenuation: r כחסם תחתון</h1>
-  <p class="subtitle">שני משחקים על אותה מכונה, ומה שגיאת מדידה עושה למתאם</p>
+  <h1 class="title">W10.V3 — הטיית פרסום, funnel plot ו-pre-registration</h1>
+  <p class="subtitle">הספרות אינה מדגם מייצג של המחקרים שבוצעו, ומה אפשר לעשות בעניין</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>לתת שם להבחנה בין <strong>prediction</strong> ל-<strong>inference</strong>: שני משחקים שונים שנשחקים באותה מכונה.</li>
-<li>להבין מה קורה ל-<span class="math inline">\(r\)</span> כש-X נמדד עם שגיאה: <strong>attenuation</strong>.</li>
-<li>לראות למה <span class="math inline">\(r\)</span> הנצפה הוא <strong>חסם תחתון</strong> לקשר האמיתי ולא אומדן שלו.</li>
-<li>להבין מה זה אומר על קריאת ספרות: מתאם חלש יכול לנבוע ממדידה גרועה ולא מהיעדר קשר.</li>
+<li>להבין את <strong>publication bias</strong> ולמה הוא מנפח את האומדן המשותף, ולחבר אותו לטענה משבוע 8.</li>
+<li>לקרוא <strong>funnel plot</strong>: למה הוא אמור להיות סימטרי, מה אי-סימטריה מרמזת ומה המגבלות של הפירוש.</li>
+<li>להכיר בקצרה את <strong>p-curve</strong> ומבחני אי-סימטריה.</li>
+<li>להבין מה נרשם ב-<strong>pre-registration</strong>, ולמה הוא מנטרל את דרגות החופש של החוקר בלי לאסור חקירה.</li>
+<li>להכיר <strong>registered reports</strong> ומרשמים (כולל PROSPERO) כחלק מתשתית החיפוש.</li>
 </ul>
 </section>
-<section id="שני-משחקים-אותה-מכונה" class="slide level2">
-<h2>שני משחקים, אותה מכונה</h2>
-<p>המכונה היא המודל הליניארי. מה ששונה הוא <strong>השאלה</strong> ששואלים אותה.</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="prediction">Prediction</h3>
-<p><strong>“כמה טוב אני מנחש Y חדש?”</strong></p>
-<ul>
-<li>מעניין אותנו הניחוש, לא הסיבה.</li>
-<li>שגיאת מדידה היא חלק מהמציאות: היא תהיה שם גם כשננבא בעתיד.</li>
-<li>הקריטריון: שגיאת הניבוי.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="inference">Inference</h3>
-<p><strong>“מה הקשר האמיתי בין שני המבנים?”</strong></p>
-<ul>
-<li>מעניין אותנו העולם: האם X קשור ל-Y, ובאיזו עוצמה.</li>
-<li>שגיאת מדידה היא <strong>עיוות</strong> בחומר הגלם.</li>
-<li>הקריטריון: כמה קרוב המקדם לאמת.</li>
-</ul>
-</div>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>נחזור לזה</strong></p>
-</div>
-<div class="callout-content">
-<p>זו הבחנה שתלווה אותנו עד סוף הקורס. בכל פעם שקוראים מקדם או <span class="math inline">\(r\)</span>, כדאי לשאול איזה משחק משחקים, כי אותו מספר יכול להיות מצוין לאחד ומטעה לשני.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="כש-x-נמדד-עם-שגיאה" class="slide level2">
-<h2>כש-X נמדד עם שגיאה</h2>
-<p>לא רואים את X האמיתי (T). רואים גרסה רועשת שלו:</p>
-<p><span class="math display">\[X_{obs} = T + u\]</span></p>
+<section id="חזרה-לשבוע-8-הספרות-היא-מדגם-מסונן" class="slide level2">
+<h2>חזרה לשבוע 8: הספרות היא מדגם מסונן</h2>
+<p>בשבוע 8 טענו שמחקר שמגיע לפרסום אינו מדגם ניטרלי של מה שנעשה: יש סינון לפי מובהקות. במטא-אנליזה אפשר לראות את הסינון הזה בעין ואפילו למדוד אותו.</p>
 <div>
 <ul>
-<li class="fragment"><span class="math inline">\(u\)</span> הוא רעש מדידה עם ממוצע 0, <strong>בלתי תלוי</strong> ב-<span class="math inline">\(T\)</span> וב-<span class="math inline">\(Y\)</span> (המודל הקלאסי).</li>
-<li class="fragment"><strong>Reliability</strong>: חלק ה-variance הנצפה שהוא אות ולא רעש.</li>
-</ul>
-<p><span class="math display">\[\text{reliability} = \frac{\text{var}(T)}{\text{var}(X_{obs})} \in [0, 1]\]</span></p>
-<ul>
-<li class="fragment">מהימנות 1 אומרת מדידה ללא שגיאה. מהימנות 0.5 אומרת שחצי מה-variance הנצפה הוא רעש.</li>
-<li class="fragment">החוקר לא רואה את <span class="math inline">\(T\)</span>, אלא רק את <span class="math inline">\(X_{obs}\)</span> ואת <span class="math inline">\(Y\)</span>. ועל זה הוא מחשב <span class="math inline">\(r\)</span>.</li>
+<li class="fragment">מחקרים <strong>מובהקים</strong> מוגשים לפרסום, מתקבלים ומצוטטים יותר. מחקרים שלא הצליחו נשארים ב”מגירה” (<strong>file drawer</strong>).</li>
+<li class="fragment">הבדיקה הכמותית הכי ישירה: Scheel ועמיתיה (2021) השוו מאמרים רגילים בפסיכולוגיה ל-<strong>registered reports</strong>. בכ-96% מהמאמרים הרגילים נתמכה ההשערה הראשונה, לעומת כ-44% ב-registered reports.</li>
+<li class="fragment">ההפרש בין 96% ל-44% הוא הערכה גסה של כמה מהסינון נובע מהמובהקות ולא מהמציאות.</li>
 </ul>
 </div>
 </section>
-<section id="attenuation-הנוסחה" class="slide level2">
-<h2>Attenuation: הנוסחה</h2>
-<p><span class="math display">\[r_{observed} = r_{true} \cdot \sqrt{\text{reliability}}\]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="מה-קורה-ל-r">מה קורה ל-<span class="math inline">\(r\)</span></h3>
-<ul>
-<li>מהימנות 0.81: <span class="math inline">\(r\)</span> נשאר 90% מהאמיתי.</li>
-<li>מהימנות 0.64: 80%.</li>
-<li>מהימנות 0.49: 70%.</li>
-<li>מהימנות 0.25: רק 50%.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="מה-קורה-לשיפוע">מה קורה לשיפוע</h3>
-<p><span class="math display">\[\beta_{observed} = \beta_{true} \cdot \text{reliability}\]</span></p>
-<p>השיפוע (הלא מתוקנן) מתכווץ עוד יותר, פי המהימנות עצמה ולא פי שורשה.</p>
-</div>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הבעיה בתמונה</strong></p>
-</div>
-<div class="callout-content">
-<p>רעש ב-X <strong>מורח את הענן לרוחב</strong>. הנקודות נעות ימינה ושמאלה בלי קשר ל-Y, וקו הרגרסיה שטוח יותר.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="r-כחסם-תחתון" class="slide level2">
-<h2>r כחסם תחתון</h2>
-<p>תחת שגיאת מדידה קלאסית, <span class="math inline">\(|r_{observed}| \le |r_{true}|\)</span>. לכן:</p>
+<section id="למה-הטיית-פרסום-מנפחת-את-האומדן" class="slide level2">
+<h2>למה הטיית פרסום מנפחת את האומדן</h2>
 <div>
 <ul>
-<li class="fragment"><span class="math inline">\(r\)</span> שאנחנו רואים הוא <strong>חסם תחתון</strong> לעוצמת הקשר בין המבנים, ולא אומדן שלה.</li>
-<li class="fragment">הכיוון של ההטיה ידוע תמיד: המספר האמיתי גדול (בערכו המוחלט) ממה שנצפה.</li>
-<li class="fragment">הגודל שלה תלוי במהימנות, שהיא בדרך כלל לא ידועה בדיוק.</li>
+<li class="fragment">אם מפרסמים רק תוצאות שעברו את סף המובהקות, מחקר קטן (שגיאת תקן גדולה) יכול להגיע לסף <strong>רק</strong> אם האפקט שנצפה גדול.</li>
+<li class="fragment">לכן המחקרים הקטנים שכן מתפרסמים הם אלה ש”התמזלו” לקבל אומדן גבוה. זה ה-<strong>winner’s curse</strong>.</li>
+<li class="fragment">ממוצע משוקלל של הספרות שפורסמה הוא ממוצע של מדגם מסונן, ולכן הוא <strong>מוטה כלפי מעלה</strong>.</li>
+<li class="fragment">ולפי שבוע 8: הטיה אינה נפתרת בהגדלת מספר המחקרים. עוד מחקר מסונן באותה דרך רק מגדיל את הביטחון באומדן שגוי.</li>
 </ul>
 </div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>לא בכל מצב</strong></p>
-</div>
-<div class="callout-content">
-<p>החסם תקף לשגיאה <strong>בלתי תלויה</strong> בקשר. שגיאה משותפת, למשל שני משתנים שנמדדו באותו שאלון עם אותה נטייה תגובה, יכולה דווקא <strong>להעלות</strong> את <span class="math inline">\(r\)</span>. ובמדגם סופי, כמו שראינו, גם אקראיות דוחפת את <span class="math inline">\(r\)</span> לשני הכיוונים.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>שגיאה ב-Y</strong></p>
-</div>
-<div class="callout-content">
-<p>רעש קלאסי ב-Y גדל אל תוך ה-residuals: הוא מקטין את <span class="math inline">\(r\)</span> ואת <span class="math inline">\(R^2\)</span>, אבל <strong>אינו מטה</strong> את השיפוע הלא מתוקן. הבעיה החמורה לשיפוע היא שגיאה ב-X.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="מה-זה-אומר-על-קריאת-ספרות" class="slide level2">
-<h2>מה זה אומר על קריאת ספרות</h2>
-<div>
-<ul>
-<li class="fragment">מחקר מדווח <span class="math inline">\(r = 0.30\)</span> ומסיק “קשר חלש”. אבל אם המהימנות של X היא 0.5, הקשר האמיתי בין המבנים הוא בערך <span class="math inline">\(0.30 / \sqrt{0.5} \approx 0.42\)</span>.</li>
-<li class="fragment">אם המהימנות היא 0.25, הקשר האמיתי יכול להיות אפילו 0.60.</li>
-<li class="fragment">ממצא <strong>“לא נמצא קשר”</strong> עם מדידה גרועה אינו ראיה להיעדר קשר. הוא ראיה לכך שהמדידה לא הצליחה לראות אותו.</li>
-<li class="fragment">והשוואה בין מחקרים: אותו קשר אמיתי ייראה חזק במחקר עם מדידה טובה וחלש במחקר עם מדידה גרועה.</li>
-</ul>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>חזרה לשני המשחקים</strong></p>
-</div>
-<div class="callout-content">
-<p>אם רוצים לנבא ממדד רועש שיישאר רועש גם בעתיד, <span class="math inline">\(r_{observed}\)</span> הוא המספר הנכון. אם רוצים להסיק על הקשר בין המבנים, אותו מספר הוא רק חסם תחתון.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="הבהרה-זה-לא-קורס-בפסיכומטריקה" class="slide level2">
-<h2>הבהרה: זה לא קורס בפסיכומטריקה</h2>
 <div class="callout callout-important callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה נלמד ומה לא</strong></p>
+<p><strong>הנקודה</strong></p>
 </div>
 <div class="callout-content">
-<p>הקורס הזה <strong>לא</strong> עוסק בפסיכומטריקה, ולכן לא נלמד כאן classical test theory ולא אלפא של קרונבך. המהימנות מוצגת כאן כמספר נתון (למשל מספרות קודמת או ממדידה חוזרת).</p>
-<p>מה שחשוב לנו הוא <strong>ההשלכה על ההסקה</strong>: מדידה לא מושלמת מכווצת קשרים באופן שיטתי, וצריך לזכור זאת כשקוראים מקדם.</p>
+<p>מטא-אנליזה מאחדת את <strong>מה שפורסם</strong>, לא את <strong>מה שנעשה</strong>. אם התהליך שקבע מה מפורסם תלוי בתוצאה, האיחוד יורש את ההטיה.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="funnel-plot" class="slide level2">
+<h2>Funnel plot</h2>
+<p>תרשים פיזור של כל המחקרים: על ציר x גודל האפקט, על ציר y <strong>שגיאת התקן</strong> (הציר הפוך: הדיוק הגבוה למעלה).</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="למה-משפך">למה “משפך”</h3>
+<ul>
+<li>מחקרים מדויקים (למעלה) מתקבצים סביב האפקט האמיתי.</li>
+<li>ככל שהדיוק יורד, הפיזור מתרחב, ומתקבל צורת משפך.</li>
+<li>ללא הטיה, הענן <strong>סימטרי</strong> סביב האומדן המשותף: טעויות מקריות אינן מעדיפות כיוון.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="מה-אי-סימטריה-מרמזת">מה אי-סימטריה מרמזת</h3>
+<ul>
+<li>“חור” בפינה <strong>התחתונה</strong> בצד של אפקטים קטנים או שליליים.</li>
+<li>כלומר: מחקרים קטנים עם תוצאות לא מובהקות <strong>חסרים</strong>.</li>
+<li>זו חתימה אופיינית של publication bias.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="המגבלות-של-הפירוש" class="slide level2">
+<h2>המגבלות של הפירוש</h2>
+<div class="callout callout-warning callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>אי-סימטריה אינה הוכחה להטיית פרסום</strong></p>
+</div>
+<div class="callout-content">
+<p>יש עוד הסברים לפער בין מחקרים קטנים לגדולים, ובמקרים כאלה נקרא לזה <strong>small-study effects</strong>.</p>
 </div>
 </div>
 </div>
 <div>
 <ul>
-<li class="fragment">גם אם יש לנו הערכה של המהימנות, היא אומדן בפני עצמו, עם אי-ודאות.</li>
-<li class="fragment">לכן לא “מתקנים” את <span class="math inline">\(r\)</span> בעיוורון. מתייחסים אליו כחסם ושואלים כמה רחוק האמת עשויה להיות.</li>
+<li class="fragment"><strong>הטרוגניות אמיתית</strong>: מחקרים קטנים אולי נעשים באוכלוסייה או בפרוטוקול אחרים (למשל טיפול אינטנסיבי ביותר במדגם קטן), ומייצרים אפקט גדול יותר בלי שום הטיה.</li>
+<li class="fragment"><strong>איכות מתודולוגית</strong>: מחקרים קטנים לעתים פחות קפדניים.</li>
+<li class="fragment"><strong>מקריות</strong>: עם מעט מחקרים (פחות מ-10) קשה להבחין באי-סימטריה אמיתית מרעש.</li>
+<li class="fragment"><strong>מדד האפקט עצמו</strong>: בחלק ממדדי האפקט (למשל odds ratio) קיים קשר מתמטי בין האומדן לשגיאת התקן.</li>
 </ul>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-הקשר-האמיתי-מול-הנצפה" class="slide level2">
-<h2>הדגמה אינטראקטיבית: הקשר האמיתי מול הנצפה</h2>
+<section id="בקצרה-מבחני-אי-סימטריה-ו-p-curve" class="slide level2">
+<h2>בקצרה: מבחני אי-סימטריה ו-p-curve</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="מבחני-אי-סימטריה">מבחני אי-סימטריה</h3>
+<ul>
+<li><strong>Egger’s regression</strong>: רגרסיה של האומדן המתוקנן (<span class="math inline">\(y_i/\text{SE}_i\)</span>) על הדיוק (<span class="math inline">\(1/\text{SE}_i\)</span>). חותך רחוק מ-0 מעיד על אי-סימטריה.</li>
+<li><strong>trim-and-fill</strong>: משלימים “מחקרים חסרים” כדי לקבל סימטריה, ומעריכים את האומדן המתוקן.</li>
+<li>כוח סטטיסטי נמוך כשיש מעט מחקרים.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="p-curve">p-curve</h3>
+<ul>
+<li>מסתכלים רק על ה-p-values <strong>המובהקים</strong> (<span class="math inline">\(p&lt;.05\)</span>) שפורסמו.</li>
+<li>אם יש אפקט אמיתי, יש יותר p קטנים (מתחת ל-.01) מאשר בסביבות .05: התפלגות <strong>right-skewed</strong>.</li>
+<li>אם אין אפקט, ההתפלגות שטוחה.</li>
+<li>מוגבל: נשען רק על המובהקים, ורגיש להטרוגניות.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-note callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>מה משותף</strong></p>
+</div>
+<div class="callout-content">
+<p>כולם מזהים <strong>סימנים</strong> להטיה, אבל לא מתקנים אותה באופן אמין. התיקון האמיתי הוא לא לייצר אותה מלכתחילה.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="הדגמה-funnel-plot-והטיית-פרסום" class="slide level2">
+<h2>הדגמה: funnel plot והטיית פרסום</h2>
 <div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>r אמיתי: <b id="rtrue_v3">0.60</b>
-      <input type="range" id="rtrue_s3" min="-0.95" max="0.95" step="0.05" value="0.6"></label>
-    <label>מהימנות המדידה של X: <b id="rel_v3">0.60</b>
-      <input type="range" id="rel_s3" min="0.1" max="1" step="0.05" value="0.6"></label>
+  <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-bottom:6px; font-size:0.8em;">
+    <label>אפקט אמיתי (μ): <b id="pmu_v">0.20</b>
+      <input type="range" id="pmu" min="0" max="0.8" step="0.05" value="0.2"></label>
+    <label>שיעור המחקרים הלא-מובהקים שנעלמים: <b id="ps_v">80%</b>
+      <input type="range" id="ps" min="0" max="100" step="5" value="80"></label>
+    <label><input type="checkbox" id="pghost" checked=""> הצג את המחקרים שנעלמו</label>
   </div>
-  <div style="display:flex; flex-wrap:wrap; gap:10px;">
-    <div id="demo-true3" style="flex:1 1 300px; min-width:0; height:330px;"></div>
-    <div id="demo-obs3" style="flex:1 1 300px; min-width:0; height:330px;"></div>
-  </div>
-  <div id="out_v3" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px;"></div>
-  <div id="out2_v3" style="text-align:center; padding:6px; font-size:0.85em;"></div>
-  <div style="font-size:0.75em; color:#666; margin-top:4px;">ההדגמה בנויה כך שהמדגם (n = 300) משקף בדיוק את הפרמטרים, כלומר בלי תנודות דגימה, כדי לבודד את ההשפעה של שגיאת המדידה.</div>
+  <div id="demo-funnel" style="width:100%; height:380px;"></div>
+  <div id="funnel_out" style="text-align:center; font-weight:bold; font-size:0.85em; padding:8px; border-radius:6px; margin-top:6px;"></div>
+  <div id="funnel_egger" style="text-align:center; font-size:0.78em; padding:4px; color:#555;"></div>
 </div>
 <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
 <script>
 (function() {
-  const n = 300;
+  function g(id) { return document.getElementById(id); }
+  function mulberry32(a) {
+    return function() {
+      var t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(7042026);
   function randn() {
     let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-  function dot(a, b) { let s = 0; for (let i = 0; i < n; i++) s += a[i] * b[i]; return s / n; }
-  // גרם-שמידט: וקטורים ממורכזים, סטיית תקן 1, ואורתוגונליים זה לזה
-  function orth(raw, others) {
-    let m = raw.reduce((a, b) => a + b, 0) / n;
-    let v = raw.map(x => x - m);
-    others.forEach(o => { const c = dot(v, o); v = v.map((x, i) => x - c * o[i]); });
-    const s = Math.sqrt(dot(v, v));
-    return v.map(x => x / s);
-  }
-  const r1 = [], r2 = [], r3 = [];
-  for (let i = 0; i < n; i++) { r1.push(randn()); r2.push(randn()); r3.push(randn()); }
-  const T = orth(r1, []);
-  const E = orth(r2, [T]);
-  const U = orth(r3, [T, E]);
+  // 250 מחקרים שבוצעו. ההגרלה קבועה, ורק הפרמטרים משתנים.
+  const K = 250;
+  const U = [], E = [], R = [];
+  for (let i = 0; i < K; i++) { U.push(rng()); E.push(randn()); R.push(rng()); }
+  const se = U.map(u => {
+    const n = Math.min(400, 12 + Math.floor(-Math.log(1 - u * 0.999) * 60)); // n לקבוצה, בהתפלגות מוטה ימינה
+    return Math.sqrt(2 / n);
+  });
 
-  function fit(x, y) {
-    let mx = 0, my = 0;
-    for (let i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
-    mx /= n; my /= n;
-    let sxy = 0, sxx = 0, syy = 0;
-    for (let i = 0; i < n; i++) {
-      sxy += (x[i] - mx) * (y[i] - my);
-      sxx += (x[i] - mx) * (x[i] - mx);
-      syy += (y[i] - my) * (y[i] - my);
-    }
-    const b1 = sxy / sxx;
-    return { b0: my - b1 * mx, b1: b1, r: sxy / Math.sqrt(sxx * syy) };
-  }
   function draw() {
-    const rt = parseFloat(document.getElementById('rtrue_s3').value);
-    const rel = parseFloat(document.getElementById('rel_s3').value);
-    document.getElementById('rtrue_v3').textContent = rt.toFixed(2);
-    document.getElementById('rel_v3').textContent = rel.toFixed(2);
+    const mu = parseFloat(g('pmu').value);
+    const s  = parseFloat(g('ps').value) / 100;
+    const ghost = g('pghost').checked;
+    g('pmu_v').textContent = mu.toFixed(2);
+    g('ps_v').textContent  = Math.round(s * 100) + '%';
 
-    const k = Math.sqrt(1 - rt * rt);
-    const su = Math.sqrt((1 - rel) / rel);   // var(X_obs) = 1/rel
-    const Y = [], X = [];
-    for (let i = 0; i < n; i++) {
-      Y.push(rt * T[i] + k * E[i]);
-      X.push(T[i] + su * U[i]);
+    const px = [], py = [], gx = [], gy = [];
+    let sumW = 0, sumWY = 0, sumWall = 0, sumWYall = 0, nSig = 0;
+    const pz = [], pp = [];  // עבור Egger
+    for (let i = 0; i < K; i++) {
+      const y = mu + se[i] * E[i];
+      const sig = (y / se[i]) > 1.96;
+      const w = 1 / (se[i] * se[i]);
+      sumWall += w; sumWYall += w * y;
+      const published = sig || R[i] >= s;
+      if (published) {
+        px.push(y); py.push(se[i]);
+        sumW += w; sumWY += w * y;
+        if (sig) nSig++;
+        pz.push(y / se[i]); pp.push(1 / se[i]);
+      } else {
+        gx.push(y); gy.push(se[i]);
+      }
     }
-    const fT = fit(T, Y), fX = fit(X, Y);
-    const XR = [-9, 9], YR = [-4, 4];
+    const pooled = sumWY / sumW;
+    const pooledAll = sumWYall / sumWall;
+    const bias = pooled - mu;
 
-    Plotly.newPlot('demo-true3', [
-      { x: T, y: Y, mode: 'markers', marker: { color: '#2980b9', size: 5, opacity: 0.6 }, showlegend: false },
-      { x: XR, y: [fT.b0 + fT.b1 * XR[0], fT.b0 + fT.b1 * XR[1]], mode: 'lines', line: { color: '#2980b9', width: 3 }, showlegend: false }
-    ], {
-      title: 'הקשר האמיתי: T מול Y',
-      xaxis: { title: 'T (ללא שגיאה)', range: XR },
-      yaxis: { title: 'Y', range: YR },
-      margin: { t: 40, b: 45, l: 45, r: 15 }
-    }, { displayModeBar: false });
+    // Egger: z = a + b * precision
+    let eggerText = '';
+    const m = pz.length;
+    if (m >= 5) {
+      const xb = pp.reduce((a, b) => a + b, 0) / m;
+      const yb = pz.reduce((a, b) => a + b, 0) / m;
+      let sxx = 0, sxy = 0;
+      for (let i = 0; i < m; i++) { sxx += (pp[i] - xb) * (pp[i] - xb); sxy += (pp[i] - xb) * (pz[i] - yb); }
+      const b = sxy / sxx, a = yb - b * xb;
+      let ssr = 0;
+      for (let i = 0; i < m; i++) { const r = pz[i] - a - b * pp[i]; ssr += r * r; }
+      const s2 = ssr / (m - 2);
+      const seA = Math.sqrt(s2 * (1 / m + xb * xb / sxx));
+      const t = a / seA;
+      eggerText = 'Egger: חותך = ' + a.toFixed(2) + ' (t = ' + t.toFixed(1) + ')' +
+                  (Math.abs(t) > 2 ? ' — אי-סימטריה מובהקת' : ' — אין סימן ברור לאי-סימטריה');
+    }
 
-    Plotly.newPlot('demo-obs3', [
-      { x: X, y: Y, mode: 'markers', marker: { color: '#c0392b', size: 5, opacity: 0.5 }, showlegend: false },
-      { x: XR, y: [fT.b0 + fT.b1 * XR[0], fT.b0 + fT.b1 * XR[1]], mode: 'lines', line: { color: '#95a5a6', width: 2, dash: 'dash' }, showlegend: false },
-      { x: XR, y: [fX.b0 + fX.b1 * XR[0], fX.b0 + fX.b1 * XR[1]], mode: 'lines', line: { color: '#c0392b', width: 3 }, showlegend: false }
-    ], {
-      title: 'הקשר הנצפה: X_obs מול Y',
-      xaxis: { title: 'X הנצפה (עם שגיאה)', range: XR },
-      yaxis: { title: 'Y', range: YR },
-      margin: { t: 40, b: 45, l: 45, r: 15 }
-    }, { displayModeBar: false });
+    // קווי משפך סביב האפקט האמיתי
+    const seGrid = [0, 0.55];
+    const fl = seGrid.map(x => mu - 1.96 * x), fr = seGrid.map(x => mu + 1.96 * x);
+    const sigLine = seGrid.map(x => 1.96 * x);
 
-    const el = document.getElementById('out_v3');
-    el.textContent = 'r אמיתי ' + fT.r.toFixed(2) + '  ·  r נצפה ' + fX.r.toFixed(2) +
-                     '  ·  שורש המהימנות ' + Math.sqrt(rel).toFixed(2) +
-                     '  ·  שיפוע: אמיתי ' + fT.b1.toFixed(2) + ', נצפה ' + fX.b1.toFixed(2);
-    const ratio = Math.abs(fT.r) < 1e-9 ? 1 : Math.abs(fX.r) / Math.abs(fT.r);
-    if (ratio >= 0.9) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-    else if (ratio >= 0.7) { el.style.background = '#fdf3e3'; el.style.color = '#a1690a'; }
+    const traces = [];
+    if (ghost) traces.push({ x: gx, y: gy, mode: 'markers', type: 'scatter', name: 'נעלמו (לא פורסמו)',
+      marker: { color: 'rgba(0,0,0,0)', size: 6, line: { color: '#999', width: 1 } } });
+    traces.push({ x: px, y: py, mode: 'markers', type: 'scatter', name: 'פורסמו',
+      marker: { color: '#2980b9', size: 6, opacity: 0.85 } });
+    traces.push({ x: fl, y: seGrid, mode: 'lines', name: 'משפך סביב האפקט האמיתי (95%)',
+      line: { color: '#95a5a6', width: 1, dash: 'dot' } });
+    traces.push({ x: fr, y: seGrid, mode: 'lines', showlegend: false, line: { color: '#95a5a6', width: 1, dash: 'dot' } });
+    traces.push({ x: sigLine, y: seGrid, mode: 'lines', name: 'סף המובהקות (z = 1.96)',
+      line: { color: '#e67e22', width: 2 } });
+    traces.push({ x: [mu, mu], y: [0, 0.55], mode: 'lines', name: 'אפקט אמיתי',
+      line: { color: '#27ae60', width: 3, dash: 'dash' } });
+    traces.push({ x: [pooled, pooled], y: [0, 0.55], mode: 'lines', name: 'אומדן משותף מהמפורסמים',
+      line: { color: '#c0392b', width: 3 } });
+
+    const layout = {
+      xaxis: { title: 'גודל אפקט', range: [-1.3, 1.7], zeroline: false },
+      yaxis: { title: 'שגיאת תקן (דיוק גבוה למעלה)', range: [0.55, 0] },
+      margin: { t: 10, b: 45, l: 60, r: 20 },
+      legend: { orientation: 'h', y: -0.28, font: { size: 10 } }
+    };
+    Plotly.newPlot('demo-funnel', traces, layout, { displayModeBar: false });
+
+    const el = g('funnel_out');
+    el.textContent = 'פורסמו ' + px.length + ' מתוך ' + K + '  ·  אפקט אמיתי ' + mu.toFixed(2) +
+      '  ·  אומדן משותף ' + pooled.toFixed(2) + '  ·  הטיה ' + (bias >= 0 ? '+' : '') + bias.toFixed(2);
+    if (Math.abs(bias) < 0.04) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
     else { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-    document.getElementById('out2_v3').textContent =
-      '|r נצפה| = ' + Math.abs(fX.r).toFixed(2) + ' ≤ |r אמיתי| = ' + Math.abs(fT.r).toFixed(2) +
-      '   ·   הנצפה שומר ' + (100 * ratio).toFixed(0) + '% מהקשר האמיתי' +
-      '   (הקו המקווקו באפור: השיפוע האמיתי)';
+    g('funnel_egger').textContent = eggerText;
   }
-  ['rtrue_s3', 'rel_s3'].forEach(id => document.getElementById(id).addEventListener('input', draw));
+  ['pmu', 'ps', 'pghost'].forEach(id => g(id).addEventListener('input', draw));
   setTimeout(draw, 400);
 })();
 </script>
@@ -620,36 +586,99 @@
 <h2>מה ההדגמה מראה</h2>
 <div>
 <ul>
-<li class="fragment">מהימנות 1: שני הצדדים זהים. ככל שהיא יורדת, הענן הימני <strong>מתפשט לרוחב</strong> והקו נעשה שטוח.</li>
-<li class="fragment"><strong><span class="math inline">\(|r_{observed}|\)</span> קטן מ-<span class="math inline">\(|r_{true}|\)</span> תמיד</strong> (מלבד מהימנות 1), והיחס ביניהם הוא בדיוק <span class="math inline">\(\sqrt{\text{reliability}}\)</span>.</li>
-<li class="fragment">השיפוע נהרס מהר יותר מ-<span class="math inline">\(r\)</span>: מהימנות 0.5 משאירה 71% מה-<span class="math inline">\(r\)</span> אבל רק 50% מהשיפוע.</li>
-<li class="fragment">הקשר האמיתי לא זז לאורך כל ההדגמה. רק המדידה שלו הופכת לגרועה.</li>
+<li class="fragment">ב-0% נעלמים, הענן הוא משפך סימטרי סביב האפקט האמיתי והאומדן המשותף מדויק.</li>
+<li class="fragment">כשהסף עולה, נפער <strong>חור בפינה השמאלית התחתונה</strong>: מחקרים קטנים, לא מובהקים, בצד של אפקטים נמוכים.</li>
+<li class="fragment">האומדן המשותף מתרחק מהאפקט האמיתי <strong>כלפי מעלה</strong>. ה-<strong>Egger intercept</strong> מתרחק מאפס, וזו המדידה הכמותית של החור.</li>
+<li class="fragment">הורידו את האפקט האמיתי ל-0 והעלו את הסף ל-100%: נשארים רק מחקרים “מובהקים”, והספרות מציגה <strong>אפקט חיובי ברור מאין</strong>.</li>
 </ul>
 </div>
-<div class="callout callout-danger callout-captioned callout-style-default">
+<div class="callout callout-important callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה מחכה בשבוע 12</strong></p>
+<p><strong>שימו לב</strong></p>
 </div>
 <div class="callout-content">
-<p>כאן X הוא המשתנה שמעניין אותנו. המקרה החמור יותר הוא כשה-X שנמדד עם שגיאה הוא <strong>המבלבל שמפקחים עליו</strong>. אז הפיקוח חלקי בלבד, והשפעת המבלבל נשארת בתוך האפקט שמעניין אותנו. את זה נראה בשבוע 12.</p>
+<p>ההטיה חזקה יותר ככל שהאפקט האמיתי קטן והמחקרים קטנים, כלומר בדיוק בשדות שבהם מחקרים חלשים סטטיסטית שכיחים.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="סיכום-w11.v3" class="slide level2">
-<h2>סיכום W11.V3</h2>
+<section id="pre-registration-מה-נרשם-מראש" class="slide level2">
+<h2>Pre-registration: מה נרשם מראש</h2>
+<p>רישום מראש הוא תיעוד עם חותמת זמן, לפני איסוף (או לפני ניתוח) הנתונים:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
 <ul>
-<li><strong>Prediction</strong> ו-<strong>inference</strong> הם שני משחקים על אותה מכונה. שגיאת מדידה היא חלק מהמציאות בראשון ועיוות בשני.</li>
-<li>כש-X נמדד עם שגיאה, <span class="math inline">\(r_{observed} = r_{true} \cdot \sqrt{\text{reliability}}\)</span>: <strong>attenuation</strong>.</li>
-<li>השיפוע הלא מתוקן מתכווץ פי המהימנות, ולכן קשה עוד יותר מ-<span class="math inline">\(r\)</span>.</li>
-<li><span class="math inline">\(r\)</span> הוא <strong>חסם תחתון</strong> ולא אומדן (תחת שגיאה בלתי תלויה).</li>
-<li>בספרות: מתאם חלש או “אין קשר” יכולים להעיד על מדידה גרועה ולא על היעדר קשר.</li>
-<li>הקורס לא עוסק בפסיכומטריקה. מה שחשוב הוא ההשלכה על ההסקה.</li>
-<li>שבוע 12 יראה את המקרה החמור יותר: מבלבל שנמדד עם שגיאה.</li>
+<li>ההשערות והכיוון שלהן.</li>
+<li>התכנון: תנאים, משתנה תלוי, כיצד ימדד.</li>
+<li>גודל המדגם וכלל העצירה.</li>
+<li>קריטריוני החרגה של נבדקים ותצפיות.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><strong>המודל הסטטיסטי המדויק</strong> ואופן הטיפול בקו-ווריאטים וב-outliers.</li>
+<li>קריטריון ההסקה: מה ייחשב ראיה לטובת ההשערה (למשל סף Bayes factor או תחום שקילות).</li>
+<li>מקום הרישום: OSF, AsPredicted, ClinicalTrials.gov.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="למה-זה-מנטרל-את-דרגות-החופש-בלי-לאסור-חקירה" class="slide level2">
+<h2>למה זה מנטרל את דרגות החופש, בלי לאסור חקירה</h2>
+<div>
+<ul>
+<li class="fragment"><strong>בעיית ה-forking paths</strong>: בין הנתונים לתוצאה יש עשרות החלטות, ובכל אחת מהן החוקר יכול לבחור. אם הבחירה תלויה בתוצאה, ה-p-value כבר אינו אומר מה שחשבנו.</li>
+<li class="fragment">רישום מראש <strong>מקבע את המסלול לפני שרואים את הנתונים</strong>. כך הניתוח המאושש (<strong>confirmatory</strong>) אינו יכול להיות מותאם לתוצאה.</li>
+<li class="fragment"><strong>רישום אינו איסור על חקירה.</strong> אפשר, וכדאי, לחקור נתונים. החובה היחידה היא לסמן בבירור: “זה <strong>exploratory</strong>”, ולהתייחס לזה כהשערה לניסוי הבא ולא כמסקנה.</li>
+<li class="fragment">סטייה מהרישום מותרת אם היא <strong>מדווחת ומנומקת</strong>.</li>
+</ul>
+</div>
+<div class="callout callout-tip callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>נקודה עדינה</strong></p>
+</div>
+<div class="callout-content">
+<p>רישום מראש לא מבטיח ניתוח טוב, אלא רק ניתוח <strong>שאפשר לשפוט</strong>. רישום עמום (“ננתח את ההבדל בין הקבוצות”) משאיר את כל דרגות החופש פתוחות.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="registered-reports-מרשמים-ו-prospero" class="slide level2">
+<h2>Registered reports, מרשמים ו-PROSPERO</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="registered-reports">Registered reports</h3>
+<ul>
+<li>שלב 1: מגישים למגזין <strong>תכנון בלבד</strong> (רקע, שאלה, שיטה, תוכנית ניתוח). שיפוט עמיתים מתקיים <strong>לפני</strong> איסוף הנתונים.</li>
+<li>קבלה עקרונית (<strong>in-principle acceptance</strong>): המגזין מתחייב לפרסם, ללא קשר לתוצאה.</li>
+<li>שלב 2: מאשרים שנעשה מה שתוכנן.</li>
+<li>כך <strong>ההחלטה על פרסום אינה תלויה במובהקות</strong>, ולכן אין file drawer.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="מרשמים-כתשתית-לחיפוש">מרשמים כתשתית לחיפוש</h3>
+<ul>
+<li><strong>מרשמי ניסויים</strong> (ClinicalTrials.gov, OSF Registries): מאפשרים למצוא מחקרים שנרשמו ולא פורסמו, ולהשוות בין הרישום למאמר.</li>
+<li><strong>PROSPERO</strong> ו-OSF: רישום פרוטוקול של <strong>הסקירה עצמה</strong>. מונע שינוי שאלה או קריטריונים אחרי שרואים את התוצאות.</li>
+<li>כך חוזר העיקרון של W10.V1: הכל מוגדר מראש ובגלוי.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="סיכום-w10.v3" class="slide level2">
+<h2>סיכום W10.V3</h2>
+<ul>
+<li><strong>Publication bias</strong>: מחקרים מובהקים מתפרסמים יותר, ולכן הספרות אינה מדגם מייצג. זו הראיה הכמותית לטענת שבוע 8, והיא מנפחת את האומדן המשותף.</li>
+<li><strong>Funnel plot</strong> אמור להיות סימטרי; חור בפינה השמאלית התחתונה מרמז על מחקרים חסרים, אך אי-סימטריה יכולה לנבוע גם מהטרוגניות ומ-small-study effects.</li>
+<li><strong>Egger, trim-and-fill ו-p-curve</strong> מזהים סימנים להטיה אך אינם מתקנים אותה.</li>
+<li><strong>Pre-registration</strong> מקבע את מסלול הניתוח לפני הנתונים, בלי לאסור חקירה, בתנאי שהיא מסומנת <strong>exploratory</strong>.</li>
+<li><strong>Registered reports</strong> מנתקים את הפרסום מהתוצאה; מרשמים ו-<strong>PROSPERO</strong> הם חלק מתשתית החיפוש של סקירה שיטתית.</li>
 </ul>
 <div class="footer footer-default">
 
@@ -659,19 +688,19 @@
   </div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="_libs/ea614404db/revealjs/dist/reveal.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="_libs/ea614404db/revealjs/plugin/notes/notes.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/search/search.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/math/math.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/notes/notes.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/search/search.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

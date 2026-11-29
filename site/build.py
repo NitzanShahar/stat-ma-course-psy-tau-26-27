@@ -168,6 +168,11 @@ def br(s):
     return esc(s).replace('\n', '<br>')
 
 
+def wl(w):
+    """The week's label: a double week (lecture2) is shown as e.g. '6-7'."""
+    return str(w.get('label') or w['n'])
+
+
 def esc(s):
     return html.escape(str(s or ''), quote=True)
 
@@ -389,7 +394,10 @@ class Files:
                     p.unlink()
                     removed += 1
                 elif p.is_dir() and not any(p.iterdir()):
-                    p.rmdir()
+                    try:
+                        p.rmdir()
+                    except PermissionError:  # OneDrive sometimes holds an empty folder; git ignores it anyway
+                        pass
         for g in root_globs:
             for p in self.repo.glob(g):
                 if p.is_file() and p.name not in self.need:
@@ -639,7 +647,7 @@ class Site:
                 reading.append(it)
             elif k == 'B':
                 hw.append(it)
-            elif k == 'T' or it.get('phase') == 'practice' or (it.get('release') and w.get('practice') and it['release'] >= w['practice'] and it.get('phase') != 'class'):
+            elif k == 'T' or it.get('phase') == 'practice' or (it.get('release') and w.get('practice') and it['release'] >= self.practice_of(w, it['release']) and it.get('phase') != 'class'):
                 practice.append(it)
             else:
                 lesson.append(it)
@@ -647,6 +655,20 @@ class Site:
         given_lesson = [(it, 'קריאה') for it in reading]
         given_practice = [(it, 'מטלת הגשה') for it in hw]
         return lesson, practice, reading, hw, notes, given_lesson, given_practice
+
+    @staticmethod
+    def practice_of(w, release):
+        """The practice day of the session an item belongs to: a double week (lecture2) has a second lecture and practice."""
+        if w.get('lecture2') and release >= w['lecture2']:
+            return w.get('practice2') or w['practice']
+        if w.get('lecture2') and release >= w['practice']:
+            return w['practice']
+        return w['practice']
+
+    @staticmethod
+    def days2(w, a, b):
+        """'שני 23.11' or, in a double week, 'שני 23.11 · 30.11'."""
+        return day_dm(w.get(a)) + (f' · {dm(w[b])}' if w.get(b) else '')
 
     def next_lecture(self, w):
         later = [x for x in self.weeks if x['n'] > w['n']]
@@ -728,18 +750,18 @@ class Site:
             wks = []
             for w in uw:
                 n = w['n']
-                face = str(n)
+                face = wl(w)
                 cls = ['wk']
                 if n in open_ns:
                     cls.append('cur' if n == cur_n else 'past')
                     if n == sel_n:
                         cls.append('sel')
                     label = 'השבוע' if n == cur_n else dm(w['lecture'])
-                    aria = f'שבוע {n}' + (', השבוע' if n == cur_n else '')
+                    aria = f'שבוע {wl(w)}' + (', השבוע' if n == cur_n else '')
                     cur = ' aria-current="page"' if n == sel_n else ''
                     wks.append(f'<a class="{" ".join(cls)}" href="week-{n}.html" style="--u: {line};" aria-label="{aria}"{cur}><span class="c">{face}</span><span class="wl">{label}</span></a>')
                 else:
-                    wks.append(f'<span class="wk" style="--u: {line};"><span class="c f">{n}</span><span class="wl">{dm(w["lecture"])}</span></span>')
+                    wks.append(f'<span class="wk" style="--u: {line};"><span class="c f">{wl(w)}</span><span class="wl">{dm(w["lecture"])}</span></span>')
             name = esc(u['name'].replace('יחידה ', ''))
             units.append(f'<div class="unit{" on" if on else ""}" data-i="{i}" style="--u: {line}; --ui: {ink};">'
                          f'<span class="ul"><span class="un">יחידה </span>{name} · <span class="ush">{esc(UNIT_SHORT.get(u["id"], u["title"]))}</span><span class="ufull">{esc(u["title"])}</span><span class="uic">{UNIT_ICONS.get(u["id"], "")}</span></span>'
@@ -770,7 +792,7 @@ class Site:
             eggattr = (f' data-egg="{esc(json.dumps(egg, ensure_ascii=False))}" role="button" tabindex="0" aria-label="{esc(extra.get("caption", ""))}"' if egg else '')
             over = f'<img class="sneeze" src="{self.p}assets/img/{href(egg["overlay"])}" alt="">' if egg and egg.get('overlay') else ''
             img = f'<figure class="eng{" egg" if egg else ""}"{eggattr}><span class="port"><img src="{self.p}assets/img/{href(extra["image"])}" alt="{esc(extra.get("caption", ""))}">{over}</span>{cap}</figure>'
-        hero = (f'<header class="hero{"" if img else " noimg"}"><div><p class="eyebrow">שבוע {n} · {span(w["lecture"], w.get("practice"))}</p>'
+        hero = (f'<header class="hero{"" if img else " noimg"}"><div><p class="eyebrow">שבוע {wl(w)} · {span(w["lecture"], w.get("practice2") or w.get("practice"))}</p>'
                 f'<h1 class="h1 fr">{esc(h1)}</h1>' + (f'<p class="fr sub">{esc(sub)}</p>' if sub else '') +
                 f'<p class="unitline">{esc(u["name"])} · {esc(u["title"])}</p></div>{img}</header>')
         lesson, practice, reading, hw, notes, given_lesson, given_practice = self.split(w)
@@ -803,14 +825,14 @@ class Site:
         acts = ('<h3 class="msub">התנסות בכיתה</h3>' + ''.join(self.mat_row(it) for it in k_items)) if k_items else ''
         cols = ''
         if lesson or notes or given_lesson or rt:
-            cols += (f'<section class="mcard" aria-label="שיעור"><div class="mh"><h2 class="fr">שיעור</h2><span>{day_dm(w["lecture"])}</span></div>'
+            cols += (f'<section class="mcard" aria-label="שיעור"><div class="mh"><h2 class="fr">שיעור</h2><span>{self.days2(w, "lecture", "lecture2")}</span></div>'
                      f'{notes_html}{decks}{acts}{gl}</section>')
         if practice:
-            cols += (f'<section class="mcard" aria-label="תרגול"><div class="mh"><h2 class="fr">תרגול</h2><span>{day_dm(w.get("practice"))}</span></div>'
+            cols += (f'<section class="mcard" aria-label="תרגול"><div class="mh"><h2 class="fr">תרגול</h2><span>{self.days2(w, "practice", "practice2")}</span></div>'
                      f'{pdecks}{gp}</section>')
         elif w.get('practice') and any(self.kind(it) in ('T', 'B') and it['code'] not in self.published for it in w.get('items', [])):
             # the practice session's materials are not published yet: keep its place
-            cols += (f'<section class="mcard" aria-label="תרגול"><div class="mh"><h2 class="fr">תרגול</h2><span>{day_dm(w.get("practice"))}</span></div>'
+            cols += (f'<section class="mcard" aria-label="תרגול"><div class="mh"><h2 class="fr">תרגול</h2><span>{self.days2(w, "practice", "practice2")}</span></div>'
                      f'<p class="ms soonp">החומרים יפורסמו בקרוב</p></section>')
         cols = f'<div class="cols">{cols}</div>' if cols else ''
         nxt = ''
@@ -819,15 +841,15 @@ class Site:
         nav = ''
         if prev:
             p = prev[-1]
-            nav += f'<a href="week-{p["n"]}.html">{CHEV_BACK}שבוע {p["n"]} · {esc(p["topic"].split("·")[0].strip())}</a>'
+            nav += f'<a href="week-{p["n"]}.html">{CHEV_BACK}שבוע {wl(p)} · {esc(p["topic"].split("·")[0].strip())}</a>'
         else:
             nav += '<i></i>'
         if later:
             q = later[0]
             if q['n'] in open_ns:
-                nav += f'<a href="week-{q["n"]}.html">שבוע {q["n"]} · {esc(q["topic"].split("·")[0].strip())}{CHEV_FWD}</a>'
+                nav += f'<a href="week-{q["n"]}.html">שבוע {wl(q)} · {esc(q["topic"].split("·")[0].strip())}{CHEV_FWD}</a>'
             else:
-                nav += f'<span>שבוע {q["n"]} ייפתח ב-{dm(q["lecture"])}{CHEV_FWD}</span>'
+                nav += f'<span>שבוע {wl(q)} ייפתח ב-{dm(q["lecture"])}{CHEV_FWD}</span>'
         return f'<article class="week">{hero}{cols}{nxt}<nav class="nav" aria-label="מעבר בין שבועות">{nav}</nav></article>'
 
     def tasks(self, w, mode='cur'):
@@ -905,8 +927,8 @@ class Site:
             cards.append(soon_card('מטלת תרגול שבועית'))
         if not cards:
             return ''
-        return (f'<section class="tasks card" aria-label="מטלות לשבוע {w["n"]}">'
-                f'<h2 class="fr tasksh">מטלות לשבוע {w["n"]}</h2><div class="ng">{"".join(cards)}</div></section>')
+        return (f'<section class="tasks card" aria-label="מטלות לשבוע {wl(w)}">'
+                f'<h2 class="fr tasksh">מטלות לשבוע {wl(w)}</h2><div class="ng">{"".join(cards)}</div></section>')
 
     def task_card(self, label, when, text, note, due, go='', frm=None):
         """One upcoming task: label and date, a large countdown (filled in by the page's script), one sentence."""
@@ -1058,7 +1080,7 @@ document.querySelectorAll('.tlogf').forEach(function(f){{
             wt = tasks
             if cur:  # the tasks of the week being viewed
                 wt = self.tasks(w, 'future' if w['n'] > cur else 'cur')
-            self.files.write(self.page(f'שבוע {w["n"]} · {course}', w['unit'], body, wt, w['n']), f'{pre}week-{w["n"]}.html')
+            self.files.write(self.page(f'שבוע {wl(w)} · {course}', w['unit'], body, wt, w['n']), f'{pre}week-{w["n"]}.html')
         if cur:
             w = next(x for x in opened if x['n'] == cur)
             body = self.menu(cur, cur, open_ns) + self.week_article(w, open_ns)

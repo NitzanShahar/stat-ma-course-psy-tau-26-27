@@ -6,18 +6,18 @@
 <title>התאמה ביד · שתי קבוצות</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap">
 <style>
-/* יחידה ב׳ (ירוק) למבנה. צבעי המשמעות כמו במצגות: חבוי, נצפה, עקומה (ראו G3) */
+/* יחידה ב׳ (ירוק) למבנה. צבעי המשמעות כמו במצגות: חבוי, נצפה, עקומה, מודל (ראו G3) */
 :root { --bg: #fcfcfa; --panel: #ffffff; --ink: #1b2028; --ink-soft: #5a6472; --ink-faint: #8d97a5; --rule: #d9dee6;
   --unit: #2e7440; --unit-line: #a9cdb3; --unit-bg: #ebf5ee; --btn-text: #ffffff;
-  --hidden: #5b3fa8; --hidden-bg: #eee9fa; --seen: #16697a; --curve: #c2405f; }
+  --hidden: #5b3fa8; --hidden-bg: #eee9fa; --seen: #16697a; --curve: #c2405f; --model: #3f5a78; --model-bg: #e6ecf3; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #15181d; --panel: #1b1f25; --ink: #e9ecf0; --ink-soft: #9aa3ae; --ink-faint: #6b7480; --rule: #2f363f;
     --unit: #7cc28f; --unit-line: #3f6b4b; --unit-bg: #1c2a21; --btn-text: #0f1722;
-    --hidden: #a993e6; --hidden-bg: #2a2340; --seen: #5fb8c9; --curve: #e57a93; color-scheme: dark; }
+    --hidden: #a993e6; --hidden-bg: #2a2340; --seen: #5fb8c9; --curve: #e57a93; --model: #93acc9; --model-bg: #1f2833; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bg: #15181d; --panel: #1b1f25; --ink: #e9ecf0; --ink-soft: #9aa3ae; --ink-faint: #6b7480; --rule: #2f363f;
   --unit: #7cc28f; --unit-line: #3f6b4b; --unit-bg: #1c2a21; --btn-text: #0f1722;
-  --hidden: #a993e6; --hidden-bg: #2a2340; --seen: #5fb8c9; --curve: #e57a93; color-scheme: dark; }
+  --hidden: #a993e6; --hidden-bg: #2a2340; --seen: #5fb8c9; --curve: #e57a93; --model: #93acc9; --model-bg: #1f2833; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Assistant", "Arial Hebrew", Arial, sans-serif;
   padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
@@ -98,24 +98,25 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
 
   <section id="s-fit" hidden>
     <h2>התאמה ביד</h2>
-    <p class="note">הזיזו את <span class="ltr">β₀</span> ואת <span class="ltr">β₁</span> עד שהפעמונים מכסים כמה שיותר נקודות. נקודה שהפעמון לא מכסה מחווירה. כל זוג שבדקתם משאיר נקודה במפה, וככל שהיא כהה יותר, ה-likelihood שלו גבוה יותר.</p>
+    <p class="note">הזיזו את <span class="ltr">b₀</span> ואת <span class="ltr">b₁</span> עד שהפעמונים מכסים כמה שיותר נקודות. נקודה שהפעמון לא מכסה מחווירה. כל זוג שבדקתם משאיר נקודה במפה, וככל שהיא כהה יותר, ה-likelihood שלו גבוה יותר.</p>
     <div class="fit">
       <div><svg id="dsvg" viewBox="0 0 480 400" role="img" aria-label="ההערכות בשתי הקבוצות, והפעמון של כל קבוצה לפי הזוג שבחרתם"></svg></div>
       <div class="mapgrid">
-        <div class="hbtns"><button class="nav" id="h-dn" type="button">◀ β₁</button><button class="nav" id="h-up" type="button">β₁ ▶</button></div>
+        <div class="hbtns"><button class="nav" id="h-dn" type="button">◀ b₁</button><button class="nav" id="h-up" type="button">b₁ ▶</button></div>
         <div></div>
-        <input type="range" id="hs" aria-label="β₁">
+        <input type="range" id="hs" aria-label="b₁">
         <div></div>
         <div class="mapwrap">
-          <svg id="msvg" viewBox="0 0 450 400" role="img" aria-label="מפת ה-likelihood של β₁ (לרוחב) ו-β₀ (לגובה)"></svg>
-          <input type="range" id="vs" aria-label="β₀">
+          <svg id="msvg" viewBox="0 0 450 400" role="img" aria-label="מפת ה-likelihood של b₁ (לרוחב) ו-b₀ (לגובה)"></svg>
+          <input type="range" id="vs" aria-label="b₀">
         </div>
-        <div class="vbtns"><button class="nav" id="v-up" type="button">β₀ ▲</button><button class="nav" id="v-dn" type="button">β₀ ▼</button></div>
+        <div class="vbtns"><button class="nav" id="v-up" type="button">b₀ ▲</button><button class="nav" id="v-dn" type="button">b₀ ▼</button></div>
       </div>
     </div>
     <p class="readout" id="out"></p>
     <div class="actions">
       <button class="ghost" id="cont" type="button" aria-pressed="false">נראות רציפה</button>
+      <button class="ghost" id="marg" type="button" aria-pressed="false">נראות שולית</button>
       <button class="main-btn" id="calc" type="button">חשב posterior</button>
       <button class="ghost" id="back" type="button">לשנות את הנתונים</button>
     </div>
@@ -123,10 +124,10 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
 
   <section id="s-post" hidden>
     <h2>ה-posterior</h2>
-    <canvas id="p3" aria-label="משטח תלת-ממדי: ה-likelihood, ה-prior, ה-posterior, ומבט מהצד שמראה את ה-posterior השולי של β₁"></canvas>
+    <canvas id="p3" aria-label="משטח תלת-ממדי: ה-likelihood, ה-prior, ה-posterior, ומבט מהצד שמראה את ה-posterior השולי של b₁"></canvas>
     <p class="cap" id="cap" aria-live="polite"></p>
     <div class="fig" id="fig" hidden>
-      <svg id="fsvg" viewBox="0 0 1000 345" role="img" aria-label="A: ה-posterior של β₀. B: ה-posterior של ההבדל β₁, עם אפס באמצע. C: הנתונים בשתי הקבוצות"></svg>
+      <svg id="fsvg" viewBox="0 0 1000 236" role="img" aria-label="A: ה-posterior של ההבדל b₁, עם אפס. B: ההערכות בשתי הקבוצות"></svg>
       <div class="paper" id="rep"></div>
       <p class="result" id="r2"></p>
     </div>
@@ -160,7 +161,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
   // מספר התצפיות בכל תיבה, בזמן ההקלדה
   ['0', '1'].forEach(k => { const upd = () => { const n = parse($('t' + k).value).length; $('c' + k).textContent = n ? `(${n})` : ''; }; $('t' + k).addEventListener('input', upd); upd(); });
 
-  let D = null, pb0 = 0, pb1 = 0, cont = false, URL = '', seen = new Map();
+  let D = null, pb0 = 0, pb1 = 0, cont = false, marg = false, URL = '', seen = new Map(), MG0 = [], MG1 = [];
   // jitter קבוע לכל תצפית
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const JIT = [Array.from({ length: 400 }, rnd), Array.from({ length: 400 }, rnd)];
@@ -178,7 +179,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     const S = [a, b].map(g => [g.length, g.reduce((s, v) => s + v, 0), g.reduce((s, v) => s + v * v, 0)]);
     const n0 = a.length, n1 = b.length, diff = M1 - M0, se = SIG * Math.sqrt(1 / n0 + 1 / n1), se0 = SIG / Math.sqrt(n0), se1 = SIG / Math.sqrt(n1);
     D = { G: [a, b], n, n0, n1, M0, M1, SIG, yLo, yHi, A0, A1, C0, C1, STEP, S, diff, se, se0, se1 };
-    // הפס האופקי: β₁. הפס האנכי: β₀
+    // הפס האופקי: b₁. הפס האנכי: b₀
     $('hs').min = C0; $('hs').max = C1; $('hs').step = .1;
     $('vs').min = A0; $('vs').max = A1; $('vs').step = .1;
     rebuild();
@@ -186,22 +187,26 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
   const ll = (b0, b1) => -[b0, b0 + b1].reduce((s, m, i) => s + D.S[i][2] - 2 * m * D.S[i][1] + D.S[i][0] * m * m, 0) / (2 * D.SIG * D.SIG);
   const llTop = () => ll(D.M0, D.diff);
   const rel = (b0, b1) => Math.exp(ll(b0, b1) - llTop());
-  // מפת ה-likelihood המלאה: β₁ לרוחב, β₀ לגובה, מהרקע אל צבע העקומה, יחסית לשיא
+  // מפת ה-likelihood המלאה: b₁ לרוחב, b₀ לגובה, מהרקע אל צבע העקומה, יחסית לשיא
   function rebuild() {
     const GW = 180, GH = 170, cv = document.createElement('canvas'); cv.width = GW; cv.height = GH;
     const g = cv.getContext('2d'), img = g.createImageData(GW, GH), B = hex(col('--panel')), C = hex(col('--curve'));
+    MG0 = []; MG1 = [];
     for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
       const r = rel(D.A1 - (j + .5) / GH * (D.A1 - D.A0), D.C0 + (i + .5) / GW * (D.C1 - D.C0)), p = 4 * (j * GW + i);
       for (let c = 0; c < 3; c++) img.data[p + c] = B[c] + (C[c] - B[c]) * r;
       img.data[p + 3] = 255;
+      MG1[i] = (MG1[i] || 0) + r; MG0[j] = (MG0[j] || 0) + r;
     }
+    // ה-likelihood השולי: b₁ (עמודות) לאורך ציר ה-x, b₀ (שורות) לאורך ציר ה-y
+    const n1 = Math.max(...MG1), n0 = Math.max(...MG0); MG1 = MG1.map(v => v / n1); MG0 = MG0.map(v => v / n0);
     g.putImageData(img, 0, 0); URL = cv.toDataURL();
   }
 
   // ── הנתונים: שתי עמודות, ופעמון לכל קבוצה ──
   function drawData() {
     const yt = 20, yb = 330, axX = 58, bW = 88, Y = v => yb - (v - D.yLo) / (D.yHi - D.yLo) * (yb - yt);
-    const G = [{ x0: 74, x1: 154, f: 164, name: 'hit', mu: 'μ = β₀' }, { x0: 268, x1: 348, f: 358, name: 'smashed', mu: 'μ = β₀ + β₁' }];
+    const G = [{ x0: 74, x1: 154, f: 164, name: 'hit', mu: 'μ = b₀' }, { x0: 268, x1: 348, f: 358, name: 'smashed', mu: 'μ = b₀ + b₁' }];
     const mu = [pb0, pb0 + pb1], SD = D.SIG;
     let s = '';
     ticks(D.yLo, D.yHi, 5).forEach(v => { s += `<line x1="${axX}" y1="${Y(v)}" x2="${G[1].f + bW}" y2="${Y(v)}" stroke="var(--rule)"/>
@@ -213,12 +218,12 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
       const m = mu[gi];
       let b = '', y0 = null, y1 = null;
       for (let i = 0; i <= 120; i++) { const v = m - 3.2 * SD + i / 120 * 6.4 * SD; if (v < D.yLo || v > D.yHi) continue; if (y0 === null) y0 = Y(v); y1 = Y(v); b += (b ? 'L' : 'M') + (q.f + Math.exp(-.5 * ((v - m) / SD) ** 2) * bW).toFixed(1) + ',' + Y(v).toFixed(1); }
-      if (b) s += `<path d="M${q.f},${y0.toFixed(1)}${b.replace('M', 'L')}L${q.f},${y1.toFixed(1)}Z" fill="var(--hidden-bg)"/>
-        <path d="${b}" fill="none" stroke="var(--hidden)" stroke-width="2.5"/>
+      if (b) s += `<path d="M${q.f},${y0.toFixed(1)}${b.replace('M', 'L')}L${q.f},${y1.toFixed(1)}Z" fill="var(--model-bg)"/>
+        <path d="${b}" fill="none" stroke="var(--model)" stroke-width="2.5"/>
         <line x1="${q.f}" y1="${y0}" x2="${q.f}" y2="${y1}" stroke="var(--ink)" stroke-width="3"/>`;
-      if (m >= D.yLo && m <= D.yHi) s += `<line x1="${q.x0 - 8}" y1="${Y(m)}" x2="${q.f + bW}" y2="${Y(m)}" stroke="var(--hidden)" stroke-width="2" stroke-dasharray="6 5"/>`;
+      if (m >= D.yLo && m <= D.yHi) s += `<line x1="${q.x0 - 8}" y1="${Y(m)}" x2="${q.f + bW}" y2="${Y(m)}" stroke="var(--model)" stroke-width="2" stroke-dasharray="6 5"/>`;
       s += `<text x="${(q.x0 + q.f + bW) / 2}" y="${yb + 28}" text-anchor="middle" font-size="17" font-weight="700" font-style="italic" fill="var(--ink)">${q.name}</text>
-        <text x="${(q.x0 + q.f + bW) / 2}" y="${yb + 52}" text-anchor="middle" font-size="15" fill="var(--hidden)">${q.mu}</text>`;
+        <text x="${(q.x0 + q.f + bW) / 2}" y="${yb + 52}" text-anchor="middle" font-size="15" fill="var(--model)">${q.mu}</text>`;
       // כל תצפית: קו אל בסיס הפעמון, והצפיפות שלה (הקו האדום) עד הפעמון
       const x = i => q.x0 + JIT[gi][i] * (q.x1 - q.x0);
       D.G[gi].forEach((y, i) => { const d = Math.exp(-.5 * ((y - m) / SD) ** 2);
@@ -229,7 +234,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     $('dsvg').innerHTML = s;
   }
 
-  // ── המפה: β₁ לרוחב, β₀ לגובה ──
+  // ── המפה: b₁ לרוחב, b₀ לגובה ──
   const mx0 = 60, mx1 = 390, my0 = 20, my1 = 330;
   const MX = v => mx0 + (v - D.C0) / (D.C1 - D.C0) * (mx1 - mx0), SY = v => my1 - (v - D.A0) / (D.A1 - D.A0) * (my1 - my0);
   function drawMap() {
@@ -239,11 +244,17 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     if (cont) s += `<image href="${URL}" x="${mx0}" y="${my0}" width="${mx1 - mx0}" height="${my1 - my0}" preserveAspectRatio="none"/>`;
     else seen.forEach(([a, c]) => { s += `<circle cx="${MX(c)}" cy="${SY(a)}" r="4" fill="var(--curve)" opacity="${.12 + .88 * rel(a, c)}"/>`; });
     s += `<rect x="${mx0}" y="${my0}" width="${mx1 - mx0}" height="${my1 - my0}" fill="none" stroke="var(--ink-faint)"/>`;
+    // נראות שולית: של b₁ עולה מציר ה-x, של b₀ יוצאת מציר ה-y
+    if (marg) { const H = 70, GW = MG1.length, GH = MG0.length;
+      const px = MG1.map((v, i) => [mx0 + (i + .5) / GW * (mx1 - mx0), my1 - v * H]), py = MG0.map((v, j) => [mx0 + v * H, my0 + (j + .5) / GH * (my1 - my0)]);
+      const P = pts => pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('');
+      s += `<path d="${P(px)}L${mx1},${my1}L${mx0},${my1}Z" fill="var(--curve)" opacity=".14"/><path d="${P(px)}" fill="none" stroke="var(--curve)" stroke-width="2.5"/>
+        <path d="${P(py)}L${mx0},${my1}L${mx0},${my0}Z" fill="var(--curve)" opacity=".14"/><path d="${P(py)}" fill="none" stroke="var(--curve)" stroke-width="2.5"/>`; }
     ticks(D.C0, D.C1, 5).forEach(v => { s += `<line x1="${MX(v)}" y1="${my1}" x2="${MX(v)}" y2="${my1 + 5}" stroke="var(--ink-faint)"/><text x="${MX(v)}" y="${my1 + 22}" text-anchor="middle" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
     ticks(D.A0, D.A1, 5).forEach(v => { s += `<line x1="${mx0 - 5}" y1="${SY(v)}" x2="${mx0}" y2="${SY(v)}" stroke="var(--ink-faint)"/><text x="${mx0 - 9}" y="${SY(v) + 5}" text-anchor="end" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
     s += `<line x1="${MX(0)}" y1="${my0}" x2="${MX(0)}" y2="${my1}" stroke="var(--ink-faint)" stroke-dasharray="2 4"/>
-      <text x="${(mx0 + mx1) / 2}" y="${my1 + 56}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--hidden)">β₁</text>
-      <text x="16" y="${(my0 + my1) / 2 + 6}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--hidden)">β₀</text>`;
+      <text x="${(mx0 + mx1) / 2}" y="${my1 + 56}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--hidden)">b₁</text>
+      <text x="16" y="${(my0 + my1) / 2 + 6}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--hidden)">b₀</text>`;
     // הזוג שנבחר
     const gx = MX(pb1), gy = SY(pb0);
     s += `<line x1="${gx}" y1="${gy}" x2="${gx}" y2="${my1}" stroke="var(--hidden)" stroke-width="2" stroke-dasharray="5 4"/>
@@ -258,7 +269,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     $('h-up').disabled = pb1 >= D.C1 - 1e-9; $('h-dn').disabled = pb1 <= D.C0 + 1e-9;
     $('v-up').disabled = pb0 >= D.A1 - 1e-9; $('v-dn').disabled = pb0 <= D.A0 + 1e-9;
     const r = rel(pb0, pb1);
-    $('out').innerHTML = `<span class="ltr">β₀ = ${f1(pb0)} · β₁ = ${f1(pb1)}</span> · likelihood ביחס לשיא: <span class="ltr">${r < .001 ? '&lt;0.1' : (100 * r).toFixed(1)}%</span> · σ קבוע: <span class="ltr">${f1(D.SIG)}</span>`;
+    $('out').innerHTML = `<span class="ltr">b₀ = ${f1(pb0)} · b₁ = ${f1(pb1)}</span> · likelihood ביחס לשיא: <span class="ltr">${r < .001 ? '&lt;0.1' : (100 * r).toFixed(1)}%</span> · σ קבוע: <span class="ltr">${f1(D.SIG)}</span>`;
   }
 
   // ── ה-posterior בתלת-ממד: אותה אנימציה כמו במצגת W6.V1, עם prior אחיד ──
@@ -314,7 +325,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
       const far = [[-1, -1], [1, -1], [1, 1], [-1, 1]].reduce((b, c) => proj(c[0], c[1], 0)[2] > proj(b[0], b[1], 0)[2] ? c : b);
       const z0 = P(far[0], far[1], 0), z1 = P(far[0], far[1], ZS * 1.08);
       ctx.strokeStyle = rgb(SOFT, .7); ctx.beginPath(); ctx.moveTo(z0[0], z0[1]); ctx.lineTo(z1[0], z1[1]); ctx.stroke();
-      const zl = coll > 0 ? 'P(β₁ | D)' : stage >= 3 && norm > .5 ? 'posterior' : stage >= 2 && wash > .5 ? 'prior × likelihood' : 'likelihood';
+      const zl = coll > 0 ? 'P(b₁ | D)' : stage >= 3 && norm > .5 ? 'posterior' : stage >= 2 && wash > .5 ? 'prior × likelihood' : 'likelihood';
       const zc = coll > 0 || (stage >= 3 && norm > .5) ? HID : stage >= 2 && wash > .5 ? mix(CUR, HID, .5) : CUR;
       ctx.font = '700 17px Arial, sans-serif'; ctx.direction = 'ltr'; ctx.textAlign = 'center'; ctx.fillStyle = rgb(zc);
       ctx.fillText(zl, z1[0], z1[1] - 10);
@@ -365,16 +376,16 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
         ctx.font = '700 18px Arial, sans-serif'; ctx.fillStyle = rgb(HID, al);
         ctx.fillText(name, m[0] + ox * 46, m[1] + oy * 46 + 6);
       }
-      axis(A0, A1, 'β₀', true);
-      axis(C0, C1, 'β₁', false);
+      axis(A0, A1, 'b₀', true);
+      axis(C0, C1, 'b₁', false);
     }
     const CAPS = [
-      'ה-<b>likelihood</b> של כל זוג <span class="ltr">(β₀, β₁)</span>, מכל ההערכות של הכיתה.',
+      'ה-<b>likelihood</b> של כל זוג <span class="ltr">(b₀, b₁)</span>, מכל ההערכות של הכיתה.',
       'ה-<b>prior</b> האחיד: מראש, כל זוג סביר באותה מידה.',
       'כל נקודה: <b>prior</b> × <b>likelihood</b>. עם prior אחיד, הצורה לא משתנה.',
-      '÷ P(D): הצורה לא משתנה, והנפח כולו הוא 1. זה ה-<b>posterior</b> המשותף של β₀ ו-β₁.',
-      'מהצד: β₁ לרוחב, ו-β₀ לעומק. כל פרוסה היא ערך אחד של β₀.',
-      'סוכמים את כל הפרוסות: ה-<b>posterior</b> השולי של β₁, <span class="ltr">P(β₁ | D)</span>.'
+      '÷ P(D): הצורה לא משתנה, והנפח כולו הוא 1. זה ה-<b>posterior</b> המשותף של b₀ ו-b₁.',
+      'מהצד: b₁ לרוחב, ו-b₀ לעומק. כל פרוסה היא ערך אחד של b₀.',
+      'סוכמים את כל הפרוסות: ה-<b>posterior</b> השולי של b₁, <span class="ltr">P(b₁ | D)</span>.'
     ];
     const cap = k => { $('cap').innerHTML = CAPS[k]; };
     // הרצה אוטומטית של כל השלבים. ריצה חדשה עוצרת את הקודמת
@@ -398,57 +409,58 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     return { play, stop: () => { run++; anim = null; }, redraw: () => { if (L) draw3(); } };
   })();
 
-  // ── האיור הסופי: A ה-posterior של β₀, מתחתיו B ה-posterior של β₁ (אפס באמצע), ומימין C הנתונים בלבד ──
+  // ── האיור הסופי, כמו בשקף הדיווח של W6.V1: A ה-posterior של b₁ (אפס מסומן), B הנתונים עם box plot ──
   function drawFig() {
     const { diff, se, se0, M0 } = D;
     const a0 = M0 - Z90 * se0, c0 = M0 + Z90 * se0, a1 = diff - Z90 * se, c1 = diff + Z90 * se, pd = Phi(diff / se), r = rel(pb0, pb1);
-    const ax0 = 90, ax1 = 570;
-    // פאנל של posterior: עקומה, רווח אמינות 90%, חציון, הניחוש, ואם צריך קו אפס
-    function panel(tag, m, sd, lo, hi, yt, yb, guess, label, zero) {
-      const X = v => ax0 + (v - lo) / (hi - lo) * (ax1 - ax0), Y = v => yb - Math.exp(-.5 * ((v - m) / sd) ** 2) * (yb - yt);
-      const a = m - Z90 * sd, b = m + Z90 * sd;
-      let curve = '', area = '';
-      for (let k = 0; k <= 300; k++) { const v = lo + k / 300 * (hi - lo); curve += (k ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(v).toFixed(1); }
-      for (let k = 0; k <= 120; k++) { const v = a + k / 120 * (b - a); area += (k ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(v).toFixed(1); }
-      area += `L${X(b)},${yb}L${X(a)},${yb}Z`;
-      let s = `<path d="${area}" fill="var(--hidden)" opacity=".2"/><path d="${curve}" fill="none" stroke="var(--hidden)" stroke-width="2.5"/>
-        <line x1="${X(m)}" y1="${yb}" x2="${X(m)}" y2="${yt}" stroke="var(--ink)" stroke-width="1.8"/>
-        <line x1="${ax0}" y1="${yb}" x2="${ax1}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>
-        <line x1="${ax0}" y1="${yt - 10}" x2="${ax0}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>
-        <text x="${ax0 - 14}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="13" fill="var(--ink-soft)" transform="rotate(-90 ${ax0 - 14} ${(yt + yb) / 2})">Density</text>
-        <text x="${(ax0 + ax1) / 2}" y="${yb + 40}" text-anchor="middle" font-size="15" fill="var(--ink)">${label}</text>
-        <text x="${ax0 - 52}" y="${yt - 6}" font-size="19" font-weight="700" fill="var(--ink)">${tag}</text>`;
-      if (zero) s += `<line x1="${X(0)}" y1="${yt - 10}" x2="${X(0)}" y2="${yb}" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-      ticks(lo, hi, 6).forEach(v => { s += `<line x1="${X(v)}" y1="${yb}" x2="${X(v)}" y2="${yb + 5}" stroke="var(--ink)"/><text x="${X(v)}" y="${yb + 20}" text-anchor="middle" font-size="14" fill="var(--ink-soft)">${v}</text>`; });
-      if (guess >= lo && guess <= hi) s += `<line x1="${X(guess)}" y1="${yt - 10}" x2="${X(guess)}" y2="${yb}" stroke="var(--curve)" stroke-width="2.2" stroke-dasharray="7 5"/>`;
-      return s;
-    }
-    // A: β₀ סביב ממוצע hit. B: β₁ על ציר סימטרי סביב אפס. שני הצירים מכילים גם את הניחוש
-    const R0 = Math.max(4 * se0, Math.abs(pb0 - M0) * 1.1), t0 = ticks(M0 - R0, M0 + R0, 6), s0 = t0[1] - t0[0];
-    const lo0 = Math.floor((M0 - R0) / s0) * s0, hi0 = Math.ceil((M0 + R0) / s0) * s0;
-    const R1 = Math.max(Math.abs(diff) + 4 * se, Math.abs(pb1) * 1.1, 1), t1 = ticks(-R1, R1, 4), s1 = t1[1] - t1[0], R = Math.ceil(R1 / s1) * s1;
-    let s = panel('A', M0, se0, lo0, hi0, 34, 120, pb0, 'β₀ (mean estimate for hit, km/h)', false)
-          + panel('B', diff, se, -R, R, 214, 300, pb1, 'β₁ (smashed − hit, km/h)', true);
-    s += `<line x1="${ax1 - 150}" y1="14" x2="${ax1 - 120}" y2="14" stroke="var(--curve)" stroke-width="2.2" stroke-dasharray="7 5"/>
-      <text x="${ax1 - 158}" y="19" text-anchor="start" direction="rtl" font-size="14" font-weight="700" fill="var(--curve)">הניחוש שלכם</text>`;
-    // C: הנתונים בלבד, עמודה לכל קבוצה
-    const yt = 34, yb = 300, bx0 = 710, bx1 = 975, Yb = v => yb - (v - D.yLo) / (D.yHi - D.yLo) * (yb - yt);
-    [{ c: 778, name: 'hit' }, { c: 908, name: 'smashed' }].forEach((q, gi) => {
-      D.G[gi].forEach((y, i) => { s += `<circle cx="${q.c + (JIT[gi][i] * 2 - 1) * 40}" cy="${Yb(y)}" r="4.5" fill="var(--seen)" opacity=".8"/>`; });
-      s += `<text x="${q.c}" y="${yb + 20}" text-anchor="middle" font-size="14" font-style="italic" fill="var(--ink)">${q.name}</text>`;
+    const ax0 = 90, ax1 = 580, yt = 30, yb = 176;
+    // A: עקומה, רווח אמינות 90%, חציון, קו אפס, והניחוש שלכם. ציר סימטרי סביב אפס שמכיל גם את הניחוש
+    const R1 = Math.max(Math.abs(diff) + 4 * se, Math.abs(pb1) * 1.1, 1), t1 = ticks(-R1, R1, 4), st = t1[1] - t1[0], lo = -Math.ceil(R1 / st) * st, hi = -lo;
+    const X = v => ax0 + (v - lo) / (hi - lo) * (ax1 - ax0), Y = v => yb - Math.exp(-.5 * ((v - diff) / se) ** 2) * (yb - yt);
+    let curve = '', area = '';
+    for (let k = 0; k <= 300; k++) { const v = lo + k / 300 * (hi - lo); curve += (k ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(v).toFixed(1); }
+    for (let k = 0; k <= 120; k++) { const v = a1 + k / 120 * (c1 - a1); area += (k ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(v).toFixed(1); }
+    area += `L${X(c1)},${yb}L${X(a1)},${yb}Z`;
+    let s = `<g font-family="Arial, Helvetica, sans-serif"><path d="${area}" fill="var(--hidden)" opacity=".2"/>
+      <path d="${curve}" fill="none" stroke="var(--hidden)" stroke-width="3"/>
+      <line x1="${X(diff)}" y1="${yb}" x2="${X(diff)}" y2="${yt}" stroke="var(--ink)" stroke-width="1.8"/>
+      <line x1="${X(0)}" y1="${yt - 8}" x2="${X(0)}" y2="${yb}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="${ax0}" y1="${yb}" x2="${ax1}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>
+      <line x1="${ax0}" y1="${yt - 10}" x2="${ax0}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="${ax0 - 16}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="15" fill="var(--ink)" transform="rotate(-90 ${ax0 - 16} ${(yt + yb) / 2})">Density</text>
+      <text x="${(ax0 + ax1) / 2}" y="${yb + 42}" text-anchor="middle" font-size="15" fill="var(--ink)">b₁ (smashed − hit, km/h)</text>
+      <text x="${ax0 - 50}" y="${yt - 10}" font-size="18" font-weight="700" fill="var(--ink)">A</text>`;
+    ticks(lo, hi, 4).forEach(t => { s += `<line x1="${X(t)}" y1="${yb}" x2="${X(t)}" y2="${yb + 5}" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="${X(t)}" y="${yb + 21}" text-anchor="middle" font-size="14" fill="var(--ink)">${t}</text>`; });
+    if (pb1 >= lo && pb1 <= hi) s += `<line x1="${X(pb1)}" y1="${yt - 10}" x2="${X(pb1)}" y2="${yb}" stroke="var(--curve)" stroke-width="2.2" stroke-dasharray="7 5"/>
+      <line x1="${ax1 - 130}" y1="12" x2="${ax1 - 100}" y2="12" stroke="var(--curve)" stroke-width="2.2" stroke-dasharray="7 5"/>
+      <text x="${ax1 - 138}" y="17" text-anchor="start" direction="rtl" font-size="14" font-weight="700" fill="var(--curve)">הניחוש שלכם</text>`;
+    // B: עמודה לכל קבוצה, box plot עדין מאחורי הנקודות
+    const bx0 = 690, bx1 = 965, Yb = v => yb - (v - D.yLo) / (D.yHi - D.yLo) * (yb - yt);
+    const qt = (d, f) => { const v = [...d].sort((a, b) => a - b), h = (v.length - 1) * f, i = Math.floor(h); return v[i] + (h - i) * ((v[i + 1] ?? v[i]) - v[i]); };
+    [{ c: 760, name: 'hit' }, { c: 900, name: 'smashed' }].forEach((q, gi) => {
+      const d = D.G[gi], q1 = qt(d, .25), md = qt(d, .5), q3 = qt(d, .75), iq = q3 - q1;
+      const wl = Math.min(...d.filter(y => y >= q1 - 1.5 * iq)), wh = Math.max(...d.filter(y => y <= q3 + 1.5 * iq));
+      if (d.length >= 3) s += `<g stroke="var(--ink-faint)" stroke-width="1.3" fill="none" opacity=".8">
+        <line x1="${q.c}" y1="${Yb(wh)}" x2="${q.c}" y2="${Yb(q3)}"/><line x1="${q.c}" y1="${Yb(q1)}" x2="${q.c}" y2="${Yb(wl)}"/>
+        <line x1="${q.c - 12}" y1="${Yb(wh)}" x2="${q.c + 12}" y2="${Yb(wh)}"/><line x1="${q.c - 12}" y1="${Yb(wl)}" x2="${q.c + 12}" y2="${Yb(wl)}"/>
+        <rect x="${q.c - 30}" y="${Yb(q3)}" width="60" height="${Yb(q1) - Yb(q3)}" rx="2"/>
+        <line x1="${q.c - 30}" y1="${Yb(md)}" x2="${q.c + 30}" y2="${Yb(md)}" stroke-width="2"/></g>`;
+      d.forEach((y, i) => { s += `<circle cx="${q.c + (JIT[gi][i] * 2 - 1) * 34}" cy="${Yb(y)}" r="3.6" fill="var(--seen)" opacity=".75"/>`; });
+      s += `<text x="${q.c}" y="${yb + 21}" text-anchor="middle" font-size="14" font-style="italic" fill="var(--ink)">${q.name}</text>`;
     });
     s += `<line x1="${bx0}" y1="${yt - 10}" x2="${bx0}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/><line x1="${bx0}" y1="${yb}" x2="${bx1}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>`;
-    ticks(D.yLo, D.yHi, 6).forEach(v => { s += `<line x1="${bx0 - 5}" y1="${Yb(v)}" x2="${bx0}" y2="${Yb(v)}" stroke="var(--ink)"/><text x="${bx0 - 9}" y="${Yb(v) + 5}" text-anchor="end" font-size="14" fill="var(--ink-soft)">${v}</text>`; });
-    s += `<text x="${bx0 - 44}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="14" fill="var(--ink-soft)" transform="rotate(-90 ${bx0 - 44} ${(yt + yb) / 2})">Speed estimate (km/h)</text>
-      <text x="${(bx0 + bx1) / 2}" y="${yb + 40}" text-anchor="middle" font-size="15" fill="var(--ink)">Condition</text>
-      <text x="${bx0 - 72}" y="${yt - 6}" font-size="19" font-weight="700" fill="var(--ink)">C</text>`;
+    ticks(D.yLo, D.yHi, 6).forEach(v => { s += `<line x1="${bx0 - 5}" y1="${Yb(v)}" x2="${bx0}" y2="${Yb(v)}" stroke="var(--ink)" stroke-width="1.3"/><text x="${bx0 - 9}" y="${Yb(v) + 5}" text-anchor="end" font-size="14" fill="var(--ink)">${v}</text>`; });
+    s += `<text x="${bx0 - 42}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="15" fill="var(--ink)" transform="rotate(-90 ${bx0 - 42} ${(yt + yb) / 2})">Speed estimate (km/h)</text>
+      <text x="${(bx0 + bx1) / 2}" y="${yb + 42}" text-anchor="middle" font-size="15" fill="var(--ink)">Condition</text>
+      <text x="${bx0 - 75}" y="${yt - 10}" font-size="18" font-weight="700" fill="var(--ink)">B</text></g>`;
     $('fsvg').innerHTML = s;
     // הדיווח, באנגלית, כמו בשקף הדיווח של W6.V1
     const n = D.n0 + D.n1, pct = v => (100 * v).toFixed(1) + '%';
-    $('rep').innerHTML = `<p class="paper-cap"><b>Figure 1.</b> (A) Posterior distribution of β<sub>0</sub>, the mean speed estimate in the <i>hit</i> condition. (B) Posterior distribution of β<sub>1</sub>, the difference between the <i>smashed</i> and <i>hit</i> conditions; dashed line: no difference. Shaded areas: 90% CI; solid lines: posterior medians. (C) Individual speed estimates by condition (N = ${n}).</p>
+    $('rep').innerHTML = `<p class="paper-cap"><b>Figure 1.</b> (A) Posterior distribution of b<sub>1</sub>, the difference between the <i>smashed</i> and <i>hit</i> conditions (flat priors). Shaded area: 90% CI; solid line: posterior median; dashed line: no difference. (B) Speed estimates by condition (N = ${n}). Boxes: median and interquartile range; whiskers: 1.5 × IQR.</p>
       <p class="paper-h">Results</p>
-      <p class="paper-p">Participants (N = ${n}) watched a film of a car accident and estimated how fast the cars were going when they <i>hit</i> (<i>n</i> = ${D.n0}) or <i>smashed into</i> (<i>n</i> = ${D.n1}) each other (Figure 1C). We modeled the estimates as normal with mean β<sub>0</sub> + β<sub>1</sub><i>x</i> (<i>x</i> = 0 for <i>hit</i>, 1 for <i>smashed</i>), with flat priors and σ fixed at its maximum-likelihood value (σ = ${f1(D.SIG)} km/h). The mean estimate for <i>hit</i> was <span class="nw">β<sub>0</sub> = ${f1(M0)} km/h</span> (posterior median, 90% CI <span class="nw">[${f1(a0)}, ${f1(c0)}]</span>; Figure 1A). <i>Smashed</i> ${diff >= 0 ? 'raised' : 'lowered'} the estimates by <span class="nw">β<sub>1</sub> = ${f1(Math.abs(diff))} km/h</span>, 90% CI <span class="nw">[${f1(a1)}, ${f1(c1)}]</span> (Figure 1B), and the probability that the difference was positive was ${pct(pd)} (pd).</p>`;
-    $('r2').innerHTML = `הניחוש שלכם: <span class="ltr">β₀ = ${f1(pb0)}, β₁ = ${f1(pb1)}</span>. השיא: <span class="ltr">β₀ = ${f1(M0)}, β₁ = ${f1(diff)}</span>. ה-likelihood של הניחוש: <b class="ltr">${r < .001 ? '&lt;0.1' : (100 * r).toFixed(1)}%</b> מהשיא.`;
+      <p class="paper-p">Participants (N = ${n}) watched a film of a car accident and estimated how fast the cars were going when they <i>hit</i> (<i>n</i> = ${D.n0}) or <i>smashed into</i> (<i>n</i> = ${D.n1}) each other (Figure 1B). The mean estimate for <i>hit</i> was <span class="nw">b<sub>0</sub> = ${f1(M0)} km/h</span> (posterior median, 90% CI <span class="nw">[${f1(a0)}, ${f1(c0)}]</span>). <i>Smashed</i> ${diff >= 0 ? 'raised' : 'lowered'} the estimates by <span class="nw">b<sub>1</sub> = ${f1(Math.abs(diff))} km/h</span>, 90% CI <span class="nw">[${f1(a1)}, ${f1(c1)}]</span> (Figure 1A), and the probability that the difference was positive was ${pct(pd)} (pd).</p>`;
+    $('r2').innerHTML = `הניחוש שלכם: <span class="ltr">b₀ = ${f1(pb0)}, b₁ = ${f1(pb1)}</span>. השיא: <span class="ltr">b₀ = ${f1(M0)}, b₁ = ${f1(diff)}</span>. ה-likelihood של הניחוש: <b class="ltr">${r < .001 ? '&lt;0.1' : (100 * r).toFixed(1)}%</b> מהשיא.`;
   }
 
   function show(stage) {
@@ -459,6 +471,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     if (stage !== 'post') P3.stop();
   }
   function setCont(v) { cont = v; $('cont').setAttribute('aria-pressed', v); }
+  function setMarg(v) { marg = v; $('marg').setAttribute('aria-pressed', v); }
   function start() {
     const a = parse($('t0').value), b = parse($('t1').value);
     if (a.length < 2 || b.length < 2) { $('err').textContent = 'צריך לפחות שתי הערכות בכל קבוצה.'; return; }
@@ -466,7 +479,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     setup(a, b); guess0(); show('fit'); draw();
   }
   // נקודת ההתחלה: רחוקה מהתשובה, ולא תלויה בה
-  function guess0() { seen = new Map(); setCont(false); pb0 = D.A0 + .8 * (D.A1 - D.A0); pb1 = D.C0 + .25 * (D.C1 - D.C0); snap(); }
+  function guess0() { seen = new Map(); setCont(false); setMarg(false); pb0 = D.A0 + .8 * (D.A1 - D.A0); pb1 = D.C0 + .25 * (D.C1 - D.C0); snap(); }
   function snap() { pb0 = clamp(Math.round(pb0 / D.STEP) * D.STEP, D.A0, D.A1); pb1 = clamp(Math.round(pb1 / D.STEP) * D.STEP, D.C0, D.C1); }
   function calc() {
     show('post'); $('fig').hidden = true;
@@ -489,6 +502,7 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: 
     pb1 = D.C0 + (q.x - mx0) / (mx1 - mx0) * (D.C1 - D.C0); pb0 = D.A0 + (my1 - q.y) / (my1 - my0) * (D.A1 - D.A0); draw();
   });
   $('cont').onclick = () => { setCont(!cont); draw(); };
+  $('marg').onclick = () => { setMarg(!marg); draw(); };
   $('calc').onclick = calc;
   $('replay').onclick = calc;
   $('again').onclick = () => { guess0(); show('fit'); draw(); $('s-fit').scrollIntoView({ behavior: 'smooth', block: 'start' }); };

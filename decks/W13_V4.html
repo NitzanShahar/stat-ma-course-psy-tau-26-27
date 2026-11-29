@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="he"><head>
-<script src="_libs/ea614404db/clipboard/clipboard.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tabby.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/popper.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tippy.umd.min.js"></script>
-<link href="_libs/ea614404db/quarto-html/tippy.css" rel="stylesheet">
-<link href="_libs/ea614404db/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
-<link href="_libs/ea614404db/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<script src="_libs/69e53d53d5/clipboard/clipboard.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tabby.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/popper.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tippy.umd.min.js"></script>
+<link href="_libs/69e53d53d5/quarto-html/tippy.css" rel="stylesheet">
+<link href="_libs/69e53d53d5/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
+<link href="_libs/69e53d53d5/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W8.V3 — משבר הרפליקציה, השוואות מרובות ו-p-hacking</title>
+  <title>W13.V4 — good controls, bad controls ו-Table 2 fallacy</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reveal.css">
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -29,11 +29,11 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/theme/quarto.css" id="theme">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/theme/quarto.css" id="theme">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
 
   .callout {
@@ -325,28 +325,77 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W8.V3 — משבר הרפליקציה, השוואות מרובות ו-p-hacking</h1>
-  <p class="subtitle">למה ‘יצא מובהק’ פירושו כמעט כלום כשלא יודעים כמה ניתוחים הוכנו</p>
+  <h1 class="title">W13.V4 — good controls, bad controls ו-Table 2 fallacy</h1>
+  <p class="subtitle">סגירת המעגל בין הגרף של שבוע 10 למודל: על מה לפקח, איך לאמוד, ומה מותר לקרוא במקדמים</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>להכיר את הנתונים של <strong>Open Science Collaboration (2015)</strong> ואת מה שהם כן ולא אומרים.</li>
-<li>להבחין בין <strong>reproducibility</strong> ל-<strong>replicability</strong>.</li>
-<li>להבין את הבעיה של <strong>השוואות מרובות</strong>: FWER מול FDR, ואת התיקונים Bonferroni ו-Benjamini-Hochberg.</li>
-<li>להבין את <strong>garden of forking paths</strong> ואת <strong>researcher degrees of freedom</strong>: זו אינה רמאות מכוונת.</li>
-<li>לזהות שהמערך הפאקטוריאלי משבוע 7 הוא מכונת forking paths מובנית.</li>
+<li>למפות את חלוקת העבודה: <strong>הגרף</strong> אומר <em>על מה</em> לפקח (adjustment set); <strong>המודל</strong> הוא ה<em>איך</em>.</li>
+<li>לזהות אילו הנחות הרגרסיה מוסיפה מעבר לזיהוי, ולמה זיהוי נכון אינו מבטיח אמידה נכונה.</li>
+<li>להכיר קטלוג קצר של <strong>good controls</strong> ו-<strong>bad controls</strong> (Cinelli, Forney &amp; Pearl).</li>
+<li>להימנע מה-<strong>Table 2 fallacy</strong>: לא כל המקדמים במודל הם אפקטים.</li>
+<li>להבין <strong>residual confounding</strong>: פיקוח שנכשל אף שהגרף נכון לגמרי.</li>
 </ul>
 </section>
-<section id="open-science-collaboration-2015" class="slide level2">
-<h2>Open Science Collaboration (2015)</h2>
-<p>שחזור של <strong>100 מחקרים</strong> שפורסמו בשלושה כתבי עת מובילים בפסיכולוגיה, בפרוטוקולים שנקבעו מראש ובעוצמה גבוהה.</p>
+<section id="הגרף-אמר-על-מה-המודל-הוא-ה-איך" class="slide level2">
+<h2>הגרף אמר על מה, המודל הוא ה-איך</h2>
+<p>בשבוע 10 למדנו לצייר DAG ולקבוע איזה סט משתנים חוסם את כל ה-backdoor paths. עכשיו יש לנו כלי לאמוד.</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">הגרף (W8)</th>
+<th style="text-align: left;">המודל (W10)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>השאלה</strong></td>
+<td style="text-align: left;">על אילו משתנים לפקח (adjustment set)?</td>
+<td style="text-align: left;">איך לאמוד את האפקט לאחר שהוחלט על הסט?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>ההנחות</strong></td>
+<td style="text-align: left;">קשרים סיבתיים בלבד. לא פרמטרי, ללא צורה פונקציונלית</td>
+<td style="text-align: left;">צורה פונקציונלית, ליניאריות, אדיטיביות, מדידה נאמנה</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>דרך הכשל</strong></td>
+<td style="text-align: left;">פיקוח על collider או על mediator</td>
+<td style="text-align: left;">mis-specification ו-residual confounding</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-important callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>הגרף הכרחי ולא מספיק</strong></p>
+</div>
+<div class="callout-content">
+<p>זיהוי נכון (identification) אומר: <em>קיים</em> אומדן חסר הטיה של האפקט הסיבתי. זה לא אומר שהרגרסיה שהרצתם <em>מוצאת</em> אותו.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="מה-הרגרסיה-מוסיפה-מעבר-לזיהוי" class="slide level2">
+<h2>מה הרגרסיה מוסיפה מעבר לזיהוי</h2>
+<p>כשמפקחים על <span class="math inline">\(C\)</span> ברגרסיה של <span class="math inline">\(Y\)</span> על <span class="math inline">\(X\)</span> ו-<span class="math inline">\(C\)</span>, אנחנו מניחים גם:</p>
 <div>
 <ul>
-<li class="fragment">כמעט כל המחקרים המקוריים (כ-97%) דיווחו על ממצא מובהק.</li>
-<li class="fragment">בשחזורים רק כ-<strong>36%</strong> הגיעו למובהקות.</li>
-<li class="fragment">גדלי האפקט בשחזורים היו בממוצע <strong>בערך חצי</strong> מהמקוריים.</li>
+<li class="fragment"><strong>צורה פונקציונלית:</strong> הקשר בין <span class="math inline">\(C\)</span> ל-<span class="math inline">\(Y\)</span> ליניארי. אם הוא ריבועי או בעל סף, “לפקח על <span class="math inline">\(C\)</span>” ליניארית משאיר חלק מההטיה.</li>
+<li class="fragment"><strong>אדיטיביות:</strong> האפקט של <span class="math inline">\(X\)</span> זהה בכל רמה של <span class="math inline">\(C\)</span>. אם לא — המקדם של <span class="math inline">\(X\)</span> הוא ממוצע משוקלל של אפקטים שונים, ובמשקלות שהרגרסיה בחרה ולא האוכלוסייה.</li>
+<li class="fragment"><strong>מדידה נאמנה של <span class="math inline">\(C\)</span>:</strong> מבלבל שנמדד עם שגיאה אינו מפוקח במלואו (שקף אחרון).</li>
+<li class="fragment"><strong>חפיפה (overlap):</strong> יש תצפיות עם אותו <span class="math inline">\(C\)</span> ברמות שונות של <span class="math inline">\(X\)</span>. אחרת האומדן נשען על אקסטרפולציה של המודל.</li>
 </ul>
 </div>
 <div class="callout callout-warning callout-captioned callout-style-default">
@@ -355,120 +404,284 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>זהירות בפירוש</strong></p>
+<p><strong>המשוואה</strong></p>
 </div>
 <div class="callout-content">
-<p>36% אינו “שיעור הממצאים השקריים”. גם שחזור הוא ניסוי רועש, עם עוצמה סופית, והקשר שאינו זהה. אבל הכיוון ברור: <strong>הספרות המפורסמת מנופחת</strong>, בעיקר בגלל סינון על פי מובהקות.</p>
+<p><strong>זיהוי נכון + אמידה שגויה = תשובה שגויה.</strong> אין סתירה בין “הגרף נכון” ל”האומדן מוטה”. מבחינה זו, בדיקת ה-residuals מ-W13.V3 היא חלק מהסקה סיבתית ולא רק מסטטיסטיקה.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="reproducibility-מול-replicability" class="slide level2">
-<h2>Reproducibility מול replicability</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="reproducibility">Reproducibility</h3>
-<p><strong>אותם נתונים, אותו ניתוח.</strong></p>
-<p>האם אדם אחר, עם הנתונים והקוד שלכם, מגיע לאותן תוצאות?</p>
-<p>בעיה של שקיפות ותיעוד. נפתרת בשיתוף קוד ונתונים.</p>
-</div><div class="column" style="width:50%;">
-<h3 id="replicability">Replicability</h3>
-<p><strong>נתונים חדשים, אותה שאלה.</strong></p>
-<p>האם מחקר חדש, על משתתפים חדשים, מוצא אפקט דומה?</p>
-<p>בעיה של <strong>ידע מדעי</strong>. אין לה פתרון טכני, רק חשיבה על איך הממצא נוצר.</p>
-</div>
-</div>
+<section id="קטלוג-good-controls-ו-bad-controls" class="slide level2">
+<h2>קטלוג: good controls ו-bad controls</h2>
+<p>בעקבות Cinelli, Forney &amp; Pearl (2022). שאלה: מה האפקט <strong>הכולל</strong> של <span class="math inline">\(X\)</span> על <span class="math inline">\(Y\)</span>?</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">סוג</th>
+<th style="text-align: left;">המבנה בגרף</th>
+<th style="text-align: left;">לפקח?</th>
+<th style="text-align: left;">למה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Confounder</strong></td>
+<td style="text-align: left;"><span class="math inline">\(X \leftarrow C \rightarrow Y\)</span></td>
+<td style="text-align: left;"><strong>כן</strong></td>
+<td style="text-align: left;">חוסם backdoor path</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mediator</strong></td>
+<td style="text-align: left;"><span class="math inline">\(X \rightarrow M \rightarrow Y\)</span></td>
+<td style="text-align: left;"><strong>לא</strong></td>
+<td style="text-align: left;">חוסם חלק מהאפקט שרוצים למדוד</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Collider</strong></td>
+<td style="text-align: left;"><span class="math inline">\(X \rightarrow K \leftarrow Y\)</span></td>
+<td style="text-align: left;"><strong>לא, בשום מצב</strong></td>
+<td style="text-align: left;">פותח מסלול חסום ויוצר קשר מלאכותי</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>מנבא של התוצאה בלבד</strong></td>
+<td style="text-align: left;"><span class="math inline">\(P \rightarrow Y\)</span></td>
+<td style="text-align: left;">לא מזיק</td>
+<td style="text-align: left;">מקטין שונות residual, מוסיף דיוק</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>מנבא של החשיפה בלבד</strong></td>
+<td style="text-align: left;"><span class="math inline">\(Z \rightarrow X\)</span></td>
+<td style="text-align: left;">לא מומלץ</td>
+<td style="text-align: left;">מקטין דיוק, ועלול להגביר הטיה שנשארה (bias amplification)</td>
+</tr>
+</tbody>
+</table>
 <div class="callout callout-note callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Note</strong></p>
+<p><strong>אין control טוב או רע בפני עצמו</strong></p>
 </div>
 <div class="callout-content">
-<p>פרק ה-p-value בשיעור הקודם הסביר למה שחזור אינו מובטח גם כשהאפקט אמיתי. השיעור הזה עוסק במה שקורה כשהאפקט הוא לא.</p>
+<p>אותו משתנה, באותה מערכת נתונים, יכול להיות חיוני בגרף אחד ומזיק בגרף אחר. <strong>הסיווג נקבע לפי מקומו בגרף</strong>, לא לפי המתאמים שלו.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="השוואות-מרובות" class="slide level2">
-<h2>השוואות מרובות</h2>
-<p>כאשר מבצעים <span class="math inline">\(k\)</span> מבחנים ובכל אחד מהם <span class="math inline">\(\alpha = .05\)</span>:</p>
-<p><span class="math display">\[P(\text{at least one false positive}) = 1 - (1 - \alpha)^k\]</span></p>
+<section id="mediator-ו-collider-בפירוט" class="slide level2">
+<h2>Mediator ו-collider בפירוט</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="fwer">FWER</h3>
-<p><strong>Family-wise error rate</strong>: ההסתברות לשגיאה אחת לפחות במשפחה.</p>
-<p><strong>Bonferroni</strong>: מבחן מובהק רק אם <span class="math inline">\(p &lt; \alpha / k\)</span>. פשוט, שמרני מאוד.</p>
+<h3 id="mediator">Mediator</h3>
+<p><span class="math inline">\(X\)</span> = אימון מיינדפולנס, <span class="math inline">\(M\)</span> = איכות שינה, <span class="math inline">\(Y\)</span> = חרדה.</p>
+<p>האימון משפר שינה, ושינה מפחיתה חרדה. פיקוח על <span class="math inline">\(M\)</span> משווה בין אנשים ש<strong>ישנים באותה מידה</strong> — וחוסם בדיוק את המסלול שדרכו האימון עובד.</p>
+<p>מה שנשאר: האפקט <strong>הישיר</strong> של <span class="math inline">\(X\)</span> (בהנחות נוספות), לא האפקט הכולל. זה יכול להיות שאלה לגיטימית, אבל זו שאלה אחרת.</p>
 </div><div class="column" style="width:50%;">
-<h3 id="fdr">FDR</h3>
-<p><strong>False discovery rate</strong>: שיעור ה”גילויים” שהם שגויים, בתוך אלה שהוכרזו כמובהקים.</p>
-<p><strong>Benjamini-Hochberg</strong>: ממיינים את ה-p-values, ומכריזים על כל אלה עד ה-<span class="math inline">\(i\)</span> הגדול ביותר שמקיים <span class="math inline">\(p_{(i)} \le \frac{i}{k} q\)</span>.</p>
+<h3 id="collider">Collider</h3>
+<p><span class="math inline">\(X\)</span> = כישרון, <span class="math inline">\(Y\)</span> = מוטיבציה, <span class="math inline">\(K\)</span> = התקבלו לתוכנית.</p>
+<p>בקרב הנרשמים, כישרון ומוטיבציה בלתי תלויים. <strong>בקרב המתקבלים</strong> הם מתואמים שלילית: מי שנכנס עם כישרון נמוך חייב מוטיבציה גבוהה, ולהפך.</p>
+<p>פיקוח (או ברירה, selection) על <span class="math inline">\(K\)</span> <strong>מייצר</strong> קשר שלא היה קיים.</p>
 </div>
 </div>
-<div class="callout callout-tip callout-captioned callout-style-default">
+</section>
+<section id="הדגמה-אינטראקטיבית-על-מה-לפקח" class="slide level2">
+<h2>הדגמה אינטראקטיבית: על מה לפקח?</h2>
+<p>האפקט הסיבתי <strong>הכולל</strong> של <span class="math inline">\(X\)</span> על <span class="math inline">\(Y\)</span> הוא 0.6, ומסומן בקו ירוק מקווקו. המבנה: <span class="math inline">\(C\)</span> מבלבל (משפיע על <span class="math inline">\(X\)</span> ועל <span class="math inline">\(Y\)</span>), <span class="math inline">\(X \to M \to Y\)</span> עם גם אפקט ישיר (0.3), <span class="math inline">\(P\)</span> מנבא רק את <span class="math inline">\(Y\)</span>, ו-<span class="math inline">\(K\)</span> הוא collider (<span class="math inline">\(X \to K \leftarrow Y\)</span>). <span class="math inline">\(C^*\)</span> הוא <span class="math inline">\(C\)</span> שנמדד עם reliability של 0.6.</p>
+<p>הסליידר מוסיף משתנים לסט הפיקוח בזה אחר זה. שימו לב לאן האומדן זז.</p>
+<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
+  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
+    <label>סט הפיקוח: <b id="sval_bc">אף אחד</b>
+      <input type="range" id="s_bc" min="0" max="5" step="1" value="0"></label>
+    <label>גודל המדגם (n): <b id="nval_bc">1000</b>
+      <input type="range" id="n_bc" min="100" max="5000" step="100" value="1000"></label>
+    <button id="btn_bc" style="font-size:0.9em; padding:3px 12px;">מדגם חדש</button>
+  </div>
+  <div id="demo-bc" style="width:100%; height:330px;"></div>
+  <div id="out_bc" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
+  <div id="desc_bc" style="text-align:center; padding:4px 8px; font-size:0.85em;"></div>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<script>
+(function() {
+  const TRUE_EFFECT = 0.6;
+  const SPECS = [
+    { name: 'אף אחד',      short: 'אף אחד',     vars: [],
+      desc: 'ללא פיקוח: C דוחף גם את X וגם את Y, והאומדן מנופח (confounding).' },
+    { name: 'C* בלבד (נמדד עם שגיאה)', short: 'C* (רועש)', vars: ['Cs'],
+      desc: 'הגרף נכון, אבל C נמדד עם שגיאה: רק חלק מההטיה הוסר. זה residual confounding.' },
+    { name: 'C (מבלבל)',   short: 'C',          vars: ['C'],
+      desc: 'הפיקוח על המבלבל, כשהוא נמדד נכון: האומדן קרוב לאפקט האמיתי.' },
+    { name: 'C + P',       short: 'C + P',      vars: ['C', 'P'],
+      desc: 'P מנבא רק את Y: האומדן לא זז, אבל הרווח הסמך צר יותר. פיקוח "טוב" ולא רק "לא מזיק".' },
+    { name: 'C + P + M (מתווך)', short: 'C + P + M', vars: ['C', 'P', 'M'],
+      desc: 'פיקוח על המתווך חוסם את המסלול העקיף: מתקבל בערך האפקט הישיר (0.3), לא האפקט הכולל.' },
+    { name: 'הכל: C + P + M + K (קוליידר)', short: 'הכל (+K)', vars: ['C', 'P', 'M', 'K'],
+      desc: 'הוספת הקוליידר פותחת מסלול מלאכותי בין X ל-Y ומוסיפה הטיה שלילית על גבי חסימת המתווך.' }
+  ];
+  let fits = null;
+
+  function randn() {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  // OLS עם חותך; מחזיר את המקדם של העמודה הראשונה (X) ואת שגיאת התקן שלו
+  function ols(y, cols) {
+    const n = y.length, p = cols.length + 1;
+    const M = Array.from({ length: p }, (_, i) => {
+      const r = new Array(2 * p).fill(0); r[p + i] = 1; return r;
+    });
+    const xty = new Array(p).fill(0);
+    const row = new Array(p);
+    row[0] = 1;
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < cols.length; j++) row[j + 1] = cols[j][i];
+      for (let a = 0; a < p; a++) {
+        xty[a] += row[a] * y[i];
+        for (let c = 0; c < p; c++) M[a][c] += row[a] * row[c];
+      }
+    }
+    for (let i = 0; i < p; i++) {
+      let piv = i;
+      for (let r = i + 1; r < p; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
+      [M[i], M[piv]] = [M[piv], M[i]];
+      const d = M[i][i];
+      for (let c = 0; c < 2 * p; c++) M[i][c] /= d;
+      for (let r = 0; r < p; r++) {
+        if (r === i) continue;
+        const m = M[r][i];
+        if (m !== 0) for (let c = 0; c < 2 * p; c++) M[r][c] -= m * M[i][c];
+      }
+    }
+    const inv = M.map(r => r.slice(p));
+    const beta = new Array(p).fill(0);
+    for (let a = 0; a < p; a++) for (let c = 0; c < p; c++) beta[a] += inv[a][c] * xty[c];
+    let sse = 0;
+    for (let i = 0; i < n; i++) {
+      let fit = beta[0];
+      for (let j = 0; j < cols.length; j++) fit += beta[j + 1] * cols[j][i];
+      const e = y[i] - fit; sse += e * e;
+    }
+    return { b: beta[1], se: Math.sqrt(sse / (n - p) * inv[1][1]) };
+  }
+
+  function newData() {
+    const n = parseInt(document.getElementById('n_bc').value);
+    document.getElementById('nval_bc').textContent = n;
+    const D = { C: [], P: [], X: [], M: [], Y: [], K: [], Cs: [] };
+    const noiseSd = Math.sqrt(0.4 / 0.6);   // reliability של C* = 0.6
+    for (let i = 0; i < n; i++) {
+      const C = randn(), P = randn();
+      const X = 0.7 * C + 0.7 * randn();
+      const M = 0.6 * X + 0.8 * randn();
+      const Y = 0.3 * X + 0.5 * M + 0.8 * C + 0.8 * P + randn();
+      const K = 0.8 * X + 0.8 * Y + randn();
+      D.C.push(C); D.P.push(P); D.X.push(X); D.M.push(M); D.Y.push(Y); D.K.push(K);
+      D.Cs.push(C + noiseSd * randn());
+    }
+    fits = SPECS.map(sp => ols(D.Y, [D.X].concat(sp.vars.map(v => D[v]))));
+  }
+
+  function draw() {
+    if (!fits) return;
+    const sel = parseInt(document.getElementById('s_bc').value);
+    document.getElementById('sval_bc').textContent = SPECS[sel].name;
+
+    const yPos = i => SPECS.length - 1 - i;
+    const past = [], now = [];
+    for (let i = 0; i <= sel; i++) (i < sel ? past : now).push(i);
+    const err = fits.map(f => f.b - TRUE_EFFECT);
+    const good = Math.abs(err[sel]) < 0.15;
+    const nowColor = good ? '#27ae60' : '#c0392b';
+
+    function tr(idx, color, name, size) {
+      return { x: idx.map(i => fits[i].b), y: idx.map(yPos), mode: 'markers', type: 'scatter', name: name,
+               marker: { color: color, size: size },
+               error_x: { type: 'data', array: idx.map(i => 1.96 * fits[i].se), color: color, thickness: 2.5, width: 6 } };
+    }
+    const traces = [tr(past, '#95a5a6', 'הגדרות קודמות', 9), tr(now, nowColor, 'הנבחרת', 14)];
+    Plotly.newPlot('demo-bc', traces, {
+      xaxis: { title: 'אומדן האפקט של X על Y (רווח סמך 95%)', range: [-1.5, 2.2], zeroline: false },
+      yaxis: { tickvals: SPECS.map((s, i) => yPos(i)), ticktext: SPECS.map(s => s.short),
+               range: [-0.6, SPECS.length - 0.4], automargin: true },
+      shapes: [{ type: 'line', x0: TRUE_EFFECT, x1: TRUE_EFFECT, y0: 0, y1: 1, yref: 'paper',
+                 line: { color: '#27ae60', width: 3, dash: 'dash' } }],
+      annotations: [{ x: TRUE_EFFECT, y: 1, yref: 'paper', text: 'האפקט האמיתי 0.6', showarrow: false,
+                      yanchor: 'bottom', font: { color: '#27ae60', size: 11 } }],
+      showlegend: false,
+      margin: { t: 28, b: 50, l: 90, r: 20 }
+    }, { displayModeBar: false, responsive: true });
+
+    let worst = 0;
+    err.forEach((e, i) => { if (Math.abs(e) > Math.abs(err[worst])) worst = i; });
+    const el = document.getElementById('out_bc');
+    let txt = 'אומדן ' + fits[sel].b.toFixed(2) +
+              '  ·  האפקט האמיתי ' + TRUE_EFFECT.toFixed(2) +
+              '  ·  טעות ' + (err[sel] >= 0 ? '+' : '') + err[sel].toFixed(2) +
+              '  ·  ± ' + (1.96 * fits[sel].se).toFixed(2);
+    if (sel === worst) txt += '  ·  הטעות הגדולה ביותר מבין כל ההגדרות';
+    el.textContent = txt;
+    el.style.background = good ? '#eef5fa' : '#fdecea';
+    el.style.color = good ? '#185fa5' : '#a32d2d';
+    document.getElementById('desc_bc').textContent = SPECS[sel].desc;
+  }
+
+  document.getElementById('s_bc').addEventListener('input', draw);
+  document.getElementById('n_bc').addEventListener('input', function() { newData(); draw(); });
+  document.getElementById('btn_bc').addEventListener('click', function() { newData(); draw(); });
+  if (window.Reveal && Reveal.on) {
+    Reveal.on('slidechanged', function() {
+      setTimeout(function() { try { Plotly.Plots.resize('demo-bc'); } catch (e) {} }, 150);
+    });
+  }
+  setTimeout(function() { newData(); draw(); }, 400);
+})();
+</script>
+</section>
+<section id="מה-ההדגמה-מראה" class="slide level2">
+<h2>מה ההדגמה מראה</h2>
+<div>
+<ul>
+<li class="fragment"><strong>בלי פיקוח:</strong> האומדן מנופח בגלל <span class="math inline">\(C\)</span>. הטעות גדולה.</li>
+<li class="fragment"><strong>פיקוח על <span class="math inline">\(C\)</span>:</strong> האומדן חוזר לאמת. מוסיפים <span class="math inline">\(P\)</span>: האומדן לא זז, <strong>הרווח הסמך מצטמצם</strong>.</li>
+<li class="fragment"><strong>הוספת <span class="math inline">\(M\)</span>:</strong> האומדן יורד לכיוון האפקט הישיר. לא מדובר בטעות חישוב — אלא בשאלה אחרת.</li>
+<li class="fragment"><strong>הוספת <span class="math inline">\(K\)</span>:</strong> האומדן נדחף כלפי מטה, רחוק מהאמת. <strong>“לפקח על הכל” מייצר כאן את האומדן הגרוע ביותר</strong>, בדרך כלל גרוע אף מאי-פיקוח בכלל.</li>
+<li class="fragment">הגדילו את <span class="math inline">\(n\)</span>: הרווחים מצטמצמים, אבל האומדנים המוטים <strong>נשארים במקומם</strong>. מדגם גדול לא מתקן bad control.</li>
+</ul>
+</div>
+<div class="callout callout-warning callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מתי מה</strong></p>
+<p><strong>לא סימולציה מקרית</strong></p>
 </div>
 <div class="callout-content">
-<p>FWER כשכל טענה חשובה בפני עצמה (“האם התרופה מסוכנת?”). FDR כשסורקים הרבה מועמדים ומוכנים לספוג אחוז שגוי ידוע (גנים, voxels).</p>
+<p>המבנה והמקדמים נבחרו כדי להמחיש את העיקרון. בנתונים אמיתיים גודל ההטיה תלוי בעוצמת הקשרים. מה שקבוע הוא <strong>הכיוון</strong>: הקריטריון לפיקוח הוא הגרף, לא מספר המשתנים שהוספנו ולא ה-<span class="math inline">\(R^2\)</span> (W13.V3).</p>
 </div>
 </div>
 </div>
 </section>
-<section id="garden-of-forking-paths" class="slide level2">
-<h2>Garden of forking paths</h2>
-<p>Gelman &amp; Loken (2013): הבעיה קיימת גם <strong>בלי</strong> fishing מכוון.</p>
+<section id="table-2-fallacy" class="slide level2">
+<h2>Table 2 fallacy</h2>
+<p>בכתבי עת רבים, “Table 2” מציגה מודל רגרסיה אחד ובו מקדם לחשיפה שמעניינת את החוקרים, ומקדמים לכל הקו-וריאטים שהוכנסו כ”בקרות” (Westreich &amp; Greenland, 2013).</p>
 <div>
 <ul>
-<li class="fragment">החוקר אינו מריץ 20 ניתוחים ובוחר את הטוב. הוא מריץ <strong>ניתוח אחד</strong>, שנבחר אחרי שראה את הנתונים.</li>
-<li class="fragment">“ברור שצריך להוציא את הקיצוניים.” “ברור שהאפקט מופיע רק בנשים.” כל החלטה כזו סבירה בפני עצמה.</li>
-<li class="fragment">אילו הנתונים היו שונים, ההחלטות היו שונות, וכך גם הניתוח.</li>
-<li class="fragment">מה שקובע את שיעור ה-false positives הוא מספר הניתוחים ש<strong>היו יכולים</strong> להתבצע, לא מספר הניתוחים שהתבצעו.</li>
-</ul>
-</div>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הנקודה</strong></p>
-</div>
-<div class="callout-content">
-<p>ערך p של ניתוח שהוחלט עליו אחרי הנתונים אינו p של ההסתברות שחושבה. ההתפלגות תחת <span class="math inline">\(H_0\)</span> נחשבה בהנחה של תוכנית ניתוח קבועה מראש.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="researcher-degrees-of-freedom" class="slide level2">
-<h2>Researcher degrees of freedom</h2>
-<p>Simmons, Nelson &amp; Simonsohn (2011) הראו בסימולציות: גמישות “לגיטימית” בלבד מעלה את ה-false positives הרבה מעבר ל-5%.</p>
-<div>
-<ul>
-<li class="fragment"><strong>כמה משתנים תלויים</strong> למדוד, ואיזה לדווח.</li>
-<li class="fragment"><strong>מתי להפסיק</strong> לאסוף נתונים (להציץ, ואם לא מובהק, להוסיף משתתפים).</li>
-<li class="fragment"><strong>איזה covariates</strong> לכלול.</li>
-<li class="fragment"><strong>אילו תנאים</strong> לדווח, ואילו לצרף או להוריד.</li>
-<li class="fragment"><strong>אילו תצפיות</strong> להוציא כקיצוניות.</li>
-</ul>
-</div>
-<p>בסימולציות שלהם, שילוב של כמה דרגות חופש כאלה העלה את שיעור ה-false positives לרמה של עשרות אחוזים, תחת <span class="math inline">\(H_0\)</span> נכונה לחלוטין.</p>
-</section>
-<section id="הקישור-לשבוע-7-המערך-הפאקטוריאלי" class="slide level2">
-<h2>הקישור לשבוע 7: המערך הפאקטוריאלי</h2>
-<p>מערך 2×2 שלמדתם בשבוע שעבר מציע, כבר בניתוח הסטנדרטי:</p>
-<div>
-<ul>
-<li class="fragment">אפקט ראשי של <strong>A</strong>.</li>
-<li class="fragment">אפקט ראשי של <strong>B</strong>.</li>
-<li class="fragment"><strong>Interaction</strong> <span class="math inline">\(A \times B\)</span>.</li>
-<li class="fragment">ועוד פילוחים: אפקט A בתוך כל רמה של B, אפקט B בתוך כל רמה של A, פילוח לפי מגדר, גיל…</li>
+<li class="fragment">החשיפה <span class="math inline">\(X\)</span> נבחרה, ואת סט הפיקוח קבענו <strong>כך שיחסום את ה-backdoor paths של <span class="math inline">\(X\)</span> → <span class="math inline">\(Y\)</span></strong>.</li>
+<li class="fragment">הקו-וריאט <span class="math inline">\(C_2\)</span> נכנס למודל כדי לשרת את <span class="math inline">\(X\)</span>. סט הפיקוח <strong>לא נבנה</strong> כך שיחסום את ה-confounders של <span class="math inline">\(C_2\)</span> → <span class="math inline">\(Y\)</span>.</li>
+<li class="fragment">יתרה מכך: ה-<span class="math inline">\(X\)</span> שבמודל הוא לפעמים mediator של <span class="math inline">\(C_2\)</span>, כך שהמקדם של <span class="math inline">\(C_2\)</span> הוא אפקט <strong>ישיר</strong>, ולא כולל.</li>
 </ul>
 </div>
 <div class="callout callout-danger callout-captioned callout-style-default">
@@ -477,147 +690,94 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מכונת forking paths</strong></p>
+<p><strong>הכלל</strong></p>
 </div>
 <div class="callout-content">
-<p>בניתוח של שלושת האפקטים הבסיסיים בלבד, אם <span class="math inline">\(H_0\)</span> נכונה בכולם, הסיכוי ל<strong>לפחות אחד</strong> מובהק הוא <span class="math inline">\(1 - .95^3 \approx 14\%\)</span>. הוסיפו ארבעה אפקטים פשוטים, ועוד משתנה תלוי שני, ואתם כבר הרבה מעבר לכך.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>והכשל מהשבוע שעבר</strong></p>
-</div>
-<div class="callout-content">
-<p>“בקבוצה A מובהק ובקבוצה B לא, ולכן יש interaction” הוא בעצמו fork: דרך נוספת “למצוא משהו” מאותם נתונים.</p>
+<p>במודל אחד יש מקדם שהתכנון שלנו הכשיר לפירוש סיבתי, ומקדמים שלא. קוראים אחד ככלי סיבתי, ואת השאר כ<strong>אסוציאציות בהחזקת המשתנים האחרים קבועים</strong> — אלא אם נבנה גרף נפרד ומודל נפרד לכל אחד.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="הדגמה-כמה-false-positives-בלי-שום-אפקט-אמיתי" class="slide level2">
-<h2>הדגמה: כמה false positives בלי שום אפקט אמיתי</h2>
-<p>בכל הרצה: <span class="math inline">\(k\)</span> מבחנים בלתי תלויים, <strong><span class="math inline">\(H_0\)</span> נכונה בכולם</strong>. תאים אדומים הם מבחנים שיצאו “מובהקים”.</p>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>מספר המבחנים (k): <b id="kval_fw">10</b>
-      <input type="range" id="k_fw" min="1" max="60" step="1" value="10"></label>
-    <label>רמת אלפא: <b id="aval_fw">0.05</b>
-      <input type="range" id="a_fw" min="0.01" max="0.20" step="0.01" value="0.05"></label>
-    <label><input type="checkbox" id="bon_fw"> תיקון Bonferroni</label>
-    <button id="go_fw" style="padding:4px 12px; cursor:pointer;">הרצה חדשה</button>
-  </div>
-  <div id="demo-fwer" style="width:100%; height:270px;"></div>
-  <div id="grid_fw" style="display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:8px 0;"></div>
-  <div id="out_fw" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px;"></div>
-</div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  const STUDIES = 2000;
-  function draw() {
-    const k = parseInt(document.getElementById('k_fw').value);
-    const alpha = parseFloat(document.getElementById('a_fw').value);
-    const bon = document.getElementById('bon_fw').checked;
-    document.getElementById('kval_fw').textContent = k;
-    document.getElementById('aval_fw').textContent = alpha.toFixed(2);
-    const thr = bon ? alpha / k : alpha;
-
-    // עקומה תיאורטית
-    const ks = [], plain = [], corrected = [];
-    for (let i = 1; i <= 60; i++) {
-      ks.push(i);
-      plain.push(100 * (1 - Math.pow(1 - alpha, i)));
-      corrected.push(100 * (1 - Math.pow(1 - alpha / i, i)));
-    }
-    const curPoint = 100 * (1 - Math.pow(1 - thr, k));
-    const t1 = { x: ks, y: plain, mode: 'lines', name: 'בלי תיקון', line: { color: '#c0392b', width: 3 } };
-    const t2 = { x: ks, y: corrected, mode: 'lines', name: 'Bonferroni', line: { color: '#27ae60', width: 3, dash: 'dash' } };
-    const t3 = { x: [k], y: [curPoint], mode: 'markers', name: 'המצב הנוכחי',
-                 marker: { size: 13, color: '#2980b9', line: { color: '#fff', width: 2 } } };
-    const layout = {
-      xaxis: { title: 'מספר המבחנים (k)' },
-      yaxis: { title: 'P(לפחות false positive אחד), %', range: [0, 100] },
-      margin: { t: 15, b: 45, l: 55, r: 20 },
-      legend: { orientation: 'h', y: 1.15 }
-    };
-    Plotly.newPlot('demo-fwer', [t1, t2, t3], layout, { displayModeBar: false });
-
-    // הרצה חיה אחת
-    const grid = document.getElementById('grid_fw');
-    grid.innerHTML = '';
-    let hits = 0;
-    for (let i = 0; i < k; i++) {
-      const p = Math.random();
-      const sig = p < thr;
-      if (sig) hits++;
-      const cell = document.createElement('div');
-      cell.style.cssText = 'width:34px; height:26px; font-size:0.6em; display:flex; align-items:center; justify-content:center; border-radius:4px; ' +
-        (sig ? 'background:#c0392b; color:#fff; font-weight:bold;' : 'background:#eef1f4; color:#777;');
-      cell.textContent = p.toFixed(2).replace(/^0/, '');
-      grid.appendChild(cell);
-    }
-
-    // סימולציה של 2000 מחקרים
-    let studiesWithHit = 0;
-    for (let s = 0; s < STUDIES; s++) {
-      for (let i = 0; i < k; i++) { if (Math.random() < thr) { studiesWithHit++; break; } }
-    }
-    const emp = 100 * studiesWithHit / STUDIES;
-
-    const el = document.getElementById('out_fw');
-    el.textContent = 'בהרצה הזו: ' + hits + ' מובהקים מתוך ' + k + '  ·  תיאוריה: ' + curPoint.toFixed(1) +
-                     '%  ·  סימולציה של ' + STUDIES + ' מחקרים: ' + emp.toFixed(1) + '% עם לפחות אחד';
-    if (curPoint < 6) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-    else if (curPoint < 30) { el.style.background = '#fdf3e3'; el.style.color = '#a1690a'; }
-    else { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-  }
-  ['k_fw', 'a_fw', 'bon_fw'].forEach(id => document.getElementById(id).addEventListener('input', draw));
-  document.getElementById('go_fw').addEventListener('click', draw);
-  setTimeout(draw, 400);
-})();
-</script>
-</section>
-<section id="מה-ההדגמה-מראה-ומה-עושים" class="slide level2">
-<h2>מה ההדגמה מראה, ומה עושים</h2>
-<div>
-<ul>
-<li class="fragment">כבר ב-<span class="math inline">\(k = 14\)</span> מבחנים, סיכוי של יותר מ-50% ל-false positive אחד לפחות, <strong>בלי אפקט אמיתי בשום מקום</strong>.</li>
-<li class="fragment">הגדלת ה-<span class="math inline">\(\alpha\)</span> מחמירה את הבעיה; Bonferroni מחזיר את הסיכוי הכולל לכ-<span class="math inline">\(\alpha\)</span>, במחיר עוצמה.</li>
-<li class="fragment">החוקר בפועל לא רואה את ה-60 התאים. הוא רואה את האדום, ומספר סיפור.</li>
-</ul>
-</div>
+<section id="גרסת-המיני-22-עם-מניפולציה-ומשתנה-נמדד" class="slide level2">
+<h2>גרסת המיני: 2×2 עם מניפולציה ומשתנה נמדד</h2>
+<p><span class="math inline">\(A\)</span> = מניפולציה אקראית (למשל עומס קוגניטיבי גבוה/נמוך). <span class="math inline">\(B\)</span> = משתנה נמדד (למשל יכולת זיכרון עבודה גבוהה/נמוכה). המודל: <span class="math inline">\(Y = \beta_0 + \beta_A A + \beta_B B + \beta_{AB}\, A{\cdot}B + \varepsilon\)</span>.</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">מקדם</th>
+<th style="text-align: left;">מה הוא מודד</th>
+<th style="text-align: left;">מעמד סיבתי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\beta_A\)</span></td>
+<td style="text-align: left;">אפקט <span class="math inline">\(A\)</span> בקרב <span class="math inline">\(B=0\)</span></td>
+<td style="text-align: left;"><strong>סיבתי</strong>, בזכות ההקצאה האקראית של <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\beta_B\)</span></td>
+<td style="text-align: left;">ההבדל בין רמות <span class="math inline">\(B\)</span> כש-<span class="math inline">\(A=0\)</span></td>
+<td style="text-align: left;"><strong>אסוציאציה בלבד.</strong> <span class="math inline">\(B\)</span> לא הוקצה אקראית, ולכן הוא מבולבל בכל מה שקשור אליו (מוטיבציה, גיל, השכלה…)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\beta_{AB}\)</span></td>
+<td style="text-align: left;">כמה האפקט של <span class="math inline">\(A\)</span> שונה בין רמות <span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">אפקט <span class="math inline">\(A\)</span> בכל תת-קבוצה של <span class="math inline">\(B\)</span> הוא סיבתי; ההבדל ביניהם הוא <strong>effect modification</strong> — אך לא הוכחה ש-<span class="math inline">\(B\)</span> עצמו הוא הגורם המווסת</td>
+</tr>
+</tbody>
+</table>
 <div class="callout callout-tip callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה באמת עוזר</strong></p>
+<p><strong>הלקח</strong></p>
 </div>
 <div class="callout-content">
-<ul>
-<li><strong>Preregistration</strong>: תוכנית הניתוח נקבעת לפני שרואים נתונים, כך שמספר ה-forks ידוע ומוגבל.</li>
-<li><strong>דיווח מלא</strong>: כל המשתנים, התנאים והניתוחים שנעשו.</li>
-<li><strong>Multiverse / robustness</strong>: להראות שהמסקנה עומדת על פני מגוון בחירות סבירות.</li>
-<li><strong>Bayesian אינו מחסן</strong>: posterior של השערה שנבחרה אחרי הנתונים סובל מאותה בעיה.</li>
-</ul>
+<p>הרגרסיה מדפיסה שלושה מספרים באותו פורמט, עם אותן כוכביות. הגרף (והתכנון) קובע כמה מהם אפשר לקרוא כאפקט. הכוח הסיבתי בא <strong>מהתכנון</strong>, לא מהמודל.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="סיכום-w8.v3" class="slide level2">
-<h2>סיכום W8.V3</h2>
+<section id="residual-confounding-כשהגרף-נכון-והפיקוח-נכשל" class="slide level2">
+<h2>Residual confounding: כשהגרף נכון והפיקוח נכשל</h2>
+<p>נניח שהגרף נכון לגמרי, ו-<span class="math inline">\(C\)</span> הוא המבלבל היחיד. אבל <span class="math inline">\(C\)</span> נמדד עם שגיאה: <span class="math inline">\(C^* = C + u\)</span>, עם reliability של <span class="math inline">\(\lambda = \dfrac{Var(C)}{Var(C^*)}\)</span>.</p>
+<div>
 <ul>
-<li>ב-Open Science Collaboration (2015) כ-36% מהשחזורים הגיעו למובהקות, וגדלי האפקט קטנו בערך בחצי.</li>
-<li><strong>Reproducibility</strong> הוא אותם נתונים ואותו ניתוח; <strong>replicability</strong> הוא נתונים חדשים.</li>
-<li><span class="math inline">\(P(\text{at least one false positive}) = 1 - (1-\alpha)^k\)</span>. <strong>FWER</strong> נשלט על ידי Bonferroni, <strong>FDR</strong> על ידי Benjamini-Hochberg.</li>
-<li><strong>Garden of forking paths</strong>: הבעיה אינה מרמה אלא ממספר הניתוחים שהיו <em>יכולים</em> להתבצע.</li>
-<li>מערך 2×2 מציע A, B, interaction ופילוחים: זו מכונת forking paths שלמדתם בשבוע 7.</li>
-<li>ההגנה: preregistration, דיווח מלא, ובדיקות robustness.</li>
+<li class="fragment">פיקוח על <span class="math inline">\(C^*\)</span> אינו פיקוח על <span class="math inline">\(C\)</span>. חלק מהשונות ב-<span class="math inline">\(C\)</span> עדיין “מחליק” דרך שגיאת המדידה.</li>
+<li class="fragment"><strong>במקרה הפשוט</strong> (מבלבל יחיד, קשרים ליניאריים) נשארת לפחות <span class="math inline">\((1-\lambda)\)</span> מההטיה המקורית. עם <span class="math inline">\(\lambda = 0.6\)</span>: לפחות 40% (בהדגמה: 0.57 ירד ל-0.33).</li>
+<li class="fragment">זה <strong>אותו מנגנון כמו ה-attenuation מ-W11.V3</strong>: שגיאת מדידה מחלישה את הקשר בין המשתנה הנמדד לבין מה שהוא אמור לייצג. שם זה החליש קורלציה; כאן זה מחליש את היכולת של <span class="math inline">\(C^*\)</span> לשמש תחליף ל-<span class="math inline">\(C\)</span>.</li>
+</ul>
+</div>
+<div class="callout callout-important callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>מקורות נוספים לאותה בעיה</strong></p>
+</div>
+<div class="callout-content">
+<p>חלוקה גסה לקטגוריות (median split) של מבלבל רציף, צורה פונקציונלית שגויה, ומבלבל שלא נמדד בכלל. בכולם <strong>הגרף נכון והאומדן מוטה</strong>, ואין מבחן שיגלה זאת. הדרך היחידה היא להעריך את גודל ההטיה האפשרית (sensitivity analysis) ולדווח עליה.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="סיכום-w13.v4" class="slide level2">
+<h2>סיכום W13.V4</h2>
+<ul>
+<li><strong>הגרף אומר על מה לפקח; המודל הוא האיך.</strong> זיהוי נכון אינו מבטיח אמידה נכונה — הרגרסיה מוסיפה הנחות של צורה פונקציונלית, אדיטיביות ומדידה נאמנה.</li>
+<li><strong>Confounder: כן. Mediator: לא (לאפקט כולל). Collider: בשום מצב. מנבא של התוצאה בלבד: לא מזיק ומוסיף דיוק.</strong> הסיווג נקבע לפי מקום המשתנה בגרף.</li>
+<li>“לפקח על הכל” הוא לא אסטרטגיה: הוא יכול לייצר את האומדן הגרוע ביותר.</li>
+<li><strong>Table 2 fallacy:</strong> רק המקדם שסט הפיקוח תוכנן עבורו ניתן לקריאה סיבתית. שאר המקדמים הם אסוציאציות.</li>
+<li><strong>Residual confounding:</strong> מבלבל שנמדד עם שגיאה מפוקח רק חלקית. כל עוד reliability &lt; 1, הפיקוח לא שלם, גם כשהגרף מושלם.</li>
 </ul>
 <div class="footer footer-default">
 
@@ -627,19 +787,19 @@
   </div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="_libs/ea614404db/revealjs/dist/reveal.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="_libs/ea614404db/revealjs/plugin/notes/notes.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/search/search.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/math/math.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/notes/notes.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/search/search.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

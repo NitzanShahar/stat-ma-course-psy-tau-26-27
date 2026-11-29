@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="he"><head>
-<script src="_libs/ea614404db/clipboard/clipboard.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tabby.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/popper.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tippy.umd.min.js"></script>
-<link href="_libs/ea614404db/quarto-html/tippy.css" rel="stylesheet">
-<link href="_libs/ea614404db/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
-<link href="_libs/ea614404db/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<script src="_libs/69e53d53d5/clipboard/clipboard.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tabby.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/popper.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tippy.umd.min.js"></script>
+<link href="_libs/69e53d53d5/quarto-html/tippy.css" rel="stylesheet">
+<link href="_libs/69e53d53d5/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
+<link href="_libs/69e53d53d5/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.2.269">
 
-  <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W7.V2 — Interaction במודל הליניארי</title>
+  <meta name="author" content="עידו בן ארצי · גל עטון · רם אשל">
+  <title>קריאה מונחית: Kruschke ומרחב ערכי הפרמטר</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reveal.css">
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -29,11 +29,11 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/theme/quarto.css" id="theme">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/theme/quarto.css" id="theme">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
 
   .callout {
@@ -323,164 +323,197 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="b" data-practice="1">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W7.V2 — Interaction במודל הליניארי</h1>
-  <p class="subtitle">איבר המכפלה, ‘ההבדל בין ההבדלים’ והכשל הקלאסי בספרות</p>
-  <p class="author">פרופ’ ניצן שחר</p>
+  <p class="practice-label">תרגול</p>
+  <h1 class="title">קריאה מונחית: Kruschke ומרחב ערכי הפרמטר</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">John K. Kruschke, <em>Doing Bayesian Data Analysis</em>, 2015</p>
+  <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להוסיף את איבר המכפלה (Interaction) למודל הליניארי.</li>
-<li>להבין את הגדרת האינטראקציה: <strong>“ההבדל בין ההבדלים”</strong>.</li>
-<li>לזהות ולהימנע מ<strong>הכשל הנפוץ בספרות</strong> (בחינת אינטראקציה לפי אפקטים פשוטים).</li>
-<li>להכיר שלושה דפוסים מורפולוגיים של אינטראקציה.</li>
-</ul>
-</section>
-<section id="המודל-הליניארי-עם-אינטראקציה" class="slide level2">
-<h2>המודל הליניארי עם אינטראקציה</h2>
-<p>אנו מוסיפים למודל את איבר המכפלה <span class="math inline">\(X_1 \cdot X_2\)</span>:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 (X_1 \cdot X_2) + \epsilon_i\]</span></p>
+<section id="לפני-שקוראים" class="slide level2">
+<h2>לפני שקוראים</h2>
+<div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong><span class="math inline">\(\beta_3\)</span>:</strong> פרמטר האינטראקציה!</li>
-<li class="fragment">מודד בכמה יחידות משתנה האפקט של <span class="math inline">\(X_1\)</span> כאשר <span class="math inline">\(X_2\)</span> עולה ביחידה אחת.</li>
-<li class="fragment"><strong>שקילות:</strong> <span class="math inline">\(\beta_3\)</span> מודד גם בכמה משתנה האפקט של <span class="math inline">\(X_2\)</span> כאשר <span class="math inline">\(X_1\)</span> עולה.</li>
+<li class="fragment"><strong>John K. Kruschke</strong> חקר למידה וקשב באוניברסיטת Indiana, וכתב את אחד מספרי הלימוד הנפוצים בניתוח Bayesian.</li>
+<li class="fragment"><strong>הספר יצא ב-2010</strong>, ובמהדורה שנייה ב-2015. הסטודנטים קוראים לו “ספר הכלבלבים”, בגלל הכריכה.</li>
+<li class="fragment"><strong>מה קראנו:</strong> עמוד 15, פתיחת הפרק השני, ועמודים 22 עד 24, סעיף 2.2. הטקסט המסומן בקובץ הקריאה.</li>
+<li class="fragment"><strong>השאלה שמלווה את הקריאה:</strong> מה בעצם ה”אפשרויות” שעליהן אנחנו מחלקים אמינות, כשמשווים שתי קבוצות?</li>
 </ul>
 </div>
-</section>
-<section id="ההגדרה-היסודית-ההבדל-בין-ההבדלים" class="slide level2">
-<h2>ההגדרה היסודית: “ההבדל בין ההבדלים”</h2>
-<p>נביט בהפרש האפקט של <span class="math inline">\(X_1\)</span> בשני התנאים של <span class="math inline">\(X_2\)</span>:</p>
-<p><span class="math display">\[\Delta_1 = \text{Effect of } X_1 \text{ at } X_2=0\]</span> <span class="math display">\[\Delta_2 = \text{Effect of } X_1 \text{ at } X_2=1\]</span></p>
-<p><span class="math display">\[\beta_3 = \Delta_2 - \Delta_1\]</span></p>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>כלל ברזל</strong></p>
-</div>
-<div class="callout-content">
-<p>פרמטר האינטראקציה נאמד ונאמד בדיוק כמו כל פרמטר אחר במודל הליניארי!</p>
-</div>
-</div>
 </div>
 </section>
-<section id="הכשל-הנפוץ-ביותר-בספרות-המדעית" class="slide level2">
-<h2>הכשל הנפוץ ביותר בספרות המדעית!</h2>
-<p>חוקרים רבים טוענים לקיומה של אינטראקציה בדרך השגויה הבאה:</p>
-<div class="callout callout-danger callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="שני-רעיונות-יסוד" class="slide level2 part-gate">
+<h2>שני רעיונות יסוד</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">שני רעיונות יסוד</div>
+  <div class="gate-why">עמוד 15, פתיחת הפרק השני</div>
 </div>
-<p><strong>הטעות הקלאסית</strong></p>
+</section>
+<section id="הרעיון-הראשון" class="slide level2">
+<h2>הרעיון הראשון</h2>
+<div class="centered-content">
+<div class="soft-card" style="max-width:80%; margin-inline:auto;">
+  <h3>הסקה Bayesian</h3>
+  <p class="ltr" lang="en" style="text-align:left;">"Bayesian inference is reallocation of credibility across possibilities."</p>
+  <p>יש אוסף של אפשרויות, ולכל אחת מידה של אמינות. נתונים חדשים מעבירים אמינות מאפשרויות שלא מתאימות להם אל אפשרויות שמתאימות.</p>
 </div>
-<div class="callout-content">
-<p>“בקבוצה A האפקט היה מובהק (<span class="math inline">\(p &lt; 0.05\)</span>), ואילו בקבוצה B האפקט לא היה מובהק (<span class="math inline">\(p &gt; 0.05\)</span>), ולכן יש אינטראקציה!”</p>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> איפה פגשנו כבר את הרעיון הזה בקורס, גם בלי המילה “אמינות”? חשבו על הכד של Bernoulli ועל ה-prior וה-posterior של השבועות הראשונים.</p>
 </div>
 </div>
-</div>
+</section>
+<section id="הרעיון-השני" class="slide level2">
+<h2>הרעיון השני</h2>
+<div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>מדוע זו טעות קשה?</strong> ההבדל בין “מובהק” ל”לא מובהק” אינו כשלעצמו מובהק סטטיסטית!</li>
-<li class="fragment"><strong>הדרך הנכונה:</strong> חובה לבחון ישירות את המובהקות/ה-Posterior של פרמטר האינטראקציה <strong><span class="math inline">\(\beta_3\)</span></strong>!</li>
+<li class="fragment"><strong>Kruschke:</strong> האפשרויות שעליהן מחלקים את האמינות הן <strong>ערכי פרמטר</strong> במודל מתמטי בעל משמעות.</li>
+<li class="fragment"><strong>בלשון הקורס:</strong> הפרמטר החבוי במודל המייצר. האמינות מתחלקת על כל הערכים שהוא יכול לקבל.</li>
+<li class="fragment"><strong>לפי Kruschke</strong>, כל הספר רק ממלא את הפרטים המתמטיים והחישוביים של שני הרעיונות האלה.</li>
 </ul>
 </div>
-</section>
-<section id="שלושה-דפוסים-של-אינטראקציה" class="slide level2">
-<h2>שלושה דפוסים של אינטראקציה</h2>
-<div class="columns">
-<div class="column" style="width:33%;">
-<h3 id="אדיטיבי-טהור">1. אדיטיבי טהור</h3>
-<ul>
-<li>קווים מקבילים לחלוטין.</li>
-<li><span class="math inline">\(\beta_3 = 0\)</span>.</li>
-</ul>
-</div><div class="column" style="width:33%;">
-<h3 id="אינטראקציה-של-הגברה">2. אינטראקציה של הגברה</h3>
-<ul>
-<li>האפקט קיים בשני התנאים, אך עוצמתו שונה.</li>
-<li>הקווים מתרחקים זה מזה.</li>
-</ul>
-</div><div class="column" style="width:33%;">
-<h3 id="crossover-interaction">3. Crossover Interaction</h3>
-<ul>
-<li>האפקט הופך את כיוונו בין התנאים!</li>
-<li>הקווים מצטלבים בצורת X.</li>
-</ul>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> במודל של Loftus מהשיעור יש שלושה פרמטרים, <span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span> ו-<span class="math inline">\(\sigma\)</span>. איזה מהם הוא ה”אפשרויות” שמעניינות אותנו, ולמה דווקא הוא?</p>
 </div>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-שליטה-באינטראקציה-beta_3" class="slide level2">
-<h2>הדגמה אינטראקטיבית: שליטה באינטראקציה (<span class="math inline">\(\beta_3\)</span>)</h2>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>β1 (אפקט A): <b id="b1val_in">2.0</b>
-      <input type="range" id="b1_in" min="-10" max="10" step="0.5" value="2"></label>
-    <label>β2 (אפקט B): <b id="b2val_in">10.0</b>
-      <input type="range" id="b2_in" min="-10" max="10" step="0.5" value="10"></label>
-    <label>β3 (אינטראקציה): <b id="b3val_in">8.0</b>
-      <input type="range" id="b3_in" min="-10" max="10" step="0.5" value="8"></label>
-  </div>
-  <div id="demo-inter" style="width:100%; height:340px;"></div>
-  <div id="pattern_in" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px;"></div>
+<section id="מהן-האפשרויות" class="slide level2 part-gate">
+<h2>מהן האפשרויות</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span></div>
+  <div class="gate-title">מהן האפשרויות</div>
+  <div class="gate-why">עמודים 22 עד 24, סעיף 2.2</div>
 </div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  let b0 = 10;
-  function drawInteractionDemo() {
-    let b1 = parseFloat(document.getElementById('b1_in').value);
-    let b2 = parseFloat(document.getElementById('b2_in').value);
-    let b3 = parseFloat(document.getElementById('b3_in').value);
-    document.getElementById('b1val_in').textContent = b1.toFixed(1);
-    document.getElementById('b2val_in').textContent = b2.toFixed(1);
-    document.getElementById('b3val_in').textContent = b3.toFixed(1);
-
-    let a1b1 = b0, a1b2 = b0 + b2;
-    let a2b1 = b0 + b1, a2b2 = b0 + b1 + b2 + b3;
-
-    let trace1 = { x: ['B1', 'B2'], y: [a1b1, a1b2], mode: 'lines+markers', name: 'A1 (ביקורת)', line: {color: '#2980b9', width: 3}, marker: {size: 9} };
-    let trace2 = { x: ['B1', 'B2'], y: [a2b1, a2b2], mode: 'lines+markers', name: 'A2 (ניסוי)', line: {color: '#c0392b', width: 3}, marker: {size: 9} };
-
-    let layout = {
-      title: `β3 = ${b3.toFixed(1)}`,
-      xaxis: { title: 'גורם B' },
-      yaxis: { title: 'תוצאה מנובאת (Y)', range: [-15, 45] },
-      margin: { t: 40, b: 40, l: 45, r: 20 }
-    };
-    Plotly.newPlot('demo-inter', [trace1, trace2], layout, {displayModeBar:false});
-
-    let effectAtB1 = a2b1 - a1b1, effectAtB2 = a2b2 - a1b2;
-    let pattern = document.getElementById('pattern_in');
-    if (Math.abs(b3) < 0.3) {
-      pattern.textContent = '1. אדיטיבי טהור — הקווים מקבילים (β3 ≈ 0)';
-      pattern.style.background = '#eef5fa'; pattern.style.color = '#185fa5';
-    } else if (effectAtB1 * effectAtB2 < 0) {
-      pattern.textContent = '3. Crossover Interaction — האפקט הופך כיוון בין התנאים!';
-      pattern.style.background = '#fdecea'; pattern.style.color = '#a32d2d';
-    } else {
-      pattern.textContent = '2. אינטראקציה של הגברה — האפקט קיים בשני התנאים, בעוצמה שונה';
-      pattern.style.background = '#fdf3e3'; pattern.style.color = '#a1690a';
-    }
-  }
-  ['b1_in','b2_in','b3_in'].forEach(id => document.getElementById(id).addEventListener('input', drawInteractionDemo));
-  setTimeout(drawInteractionDemo, 400);
-})();
-</script>
 </section>
-<section id="סיכום-w7.v2" class="slide level2">
-<h2>סיכום W7.V2</h2>
+<section id="לבחור-את-אוסף-האפשרויות" class="slide level2">
+<h2>לבחור את אוסף האפשרויות</h2>
+<div class="centered-content">
+<div>
 <ul>
-<li>פרמטר האינטראקציה (<span class="math inline">\(\beta_3\)</span>) מודד את <strong>“ההבדל בין ההבדלים”</strong>.</li>
-<li>חובה לבחון ישירות את <span class="math inline">\(\beta_3\)</span> ולא להסתמך על השוואת אפקטים פשוטים.</li>
-<li>אינטראקציה משנה את מורפולוגיית הקווים במפתח הגרפי (מביאה לחוסר מקבילות או הצטלבות).</li>
+<li class="fragment"><strong>צעד מפתח:</strong> לפני הניתוח מחליטים מה כלול באוסף האפשרויות. זו החלטה של החוקר, והיא לא טריוויאלית.</li>
+<li class="fragment"><strong>תמיד יכולות להיות אפשרויות שלא חשבנו עליהן.</strong> Kruschke מביא כדוגמה מדרכה רטובה, ואפשרות שאיש לא היה מכניס לאוסף: חייזרים שבוכים דמעות גדולות.</li>
+<li class="fragment"><strong>אחרי הניתוח בודקים</strong> אם האפשרויות האמינות ביותר אכן מתארות היטב את הנתונים. אם לא, מרחיבים את האוסף. לבדיקה הזו קוראים posterior predictive check.</li>
 </ul>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> בניסוי של Loftus, אילו ערכים של <span class="math inline">\(b_1\)</span> הייתם מכניסים לאוסף? האם ערך שלילי אפשרי? והבדל של 100 קמ”ש?</p>
+</div>
+</div>
+</section>
+<section id="התרופה-ללחץ-דם" class="slide level2">
+<h2>התרופה ללחץ דם</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>Kruschke חוזר לדוגמה מוקדמת בפרק:</strong> לחץ דם שנמדד בקבוצה שקיבלה תרופה ובקבוצה שקיבלה פלצבו.</li>
+<li class="fragment"><strong>שתי שאלות:</strong> כמה גדול ההבדל בין לחץ הדם הטיפוסי בשתי הקבוצות, וכמה אנחנו בטוחים בו.</li>
+<li class="fragment"><strong>גודל ההבדל מתאר את הנתונים</strong>, והמטרה היא להעריך אילו תיאורים אפשריים אמינים יותר ואילו פחות.</li>
+</ul>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> תרגמו את הדוגמה למודל שלנו. מה כאן <span class="math inline">\(x_1\)</span>, מה <span class="math inline">\(b_0\)</span>, ומה <span class="math inline">\(b_1\)</span>? ובאילו יחידות נמדד <span class="math inline">\(b_1\)</span>?</p>
+</div>
+</div>
+</section>
+<section id="פרמטרים-ככפתורי-בקרה" class="slide level2">
+<h2>פרמטרים ככפתורי בקרה</h2>
+<div class="centered-content">
+<div class="pair-cards">
+  <div class="soft-card"><h3>mean · מיקום</h3><p>הכפתור שמזיז את מרכז הפעמון ימינה ושמאלה. Kruschke קורא לו location parameter.</p></div>
+  <div class="soft-card"><h3>standard deviation · פיזור</h3><p>הכפתור שמרחיב או מצר את הפעמון. Kruschke קורא לו scale parameter.</p></div>
+</div>
+<div style="margin-top:.6em;">
+<ul>
+<li class="fragment"><strong>הדימוי של Kruschke:</strong> פרמטר הוא כמו כפתור עוצמה בנגן מוזיקה. משנים את הערך, והנתונים שהמודל מייצר משתנים.</li>
+</ul>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> כמה כפתורים יש במודל של שתי קבוצות? איזה כפתור מזיז רק את הפעמון של smashed?</p>
+</div>
+</div>
+</section>
+<section id="שני-תיאורים-מועמדים" class="slide level2">
+<h2>שני תיאורים מועמדים</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>באיור 2.4</strong> אותה היסטוגרמה של נתונים מופיעה פעמיים, ועליה שני פעמונים מועמדים.</li>
+<li class="fragment"><strong>למעלה:</strong> ממוצע 10 וסטיית תקן 5, והפעמון מתאר את הנתונים היטב.</li>
+<li class="fragment"><strong>למטה:</strong> ממוצע 8 וסטיית תקן 6. סביר, אבל פחות טוב.</li>
+<li class="fragment"><strong>התפקיד של ההסקה Bayesian:</strong> לחשב את האמינות היחסית של כל מועמד, ולשקלל גם את ה-prior שלו.</li>
+</ul>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> איזה מושג מהשבועות הקודמים מודד “כמה טוב פעמון מסוים מתאר את הנתונים”?</p>
+</div>
+</div>
+</section>
+<section id="רצף-אינסופי" class="slide level2">
+<h2>רצף אינסופי</h2>
+<div class="centered-content">
+<div class="soft-card" style="max-width:80%; margin-inline:auto;">
+  <h3>לא רק כמה אפשרויות בדידות</h3>
+  <p class="ltr" lang="en" style="text-align:left;">"Bayesian inference operates without trouble on infinite continuums."</p>
+  <p>הממוצע יכול לקבל כל ערך, מאינסוף שלילי ועד אינסוף חיובי. כך גם ההבדל בין שתי קבוצות.</p>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> בכד של Bernoulli היו לנו כמה הרכבים אפשריים. מה השתנה כשעברנו לציר רציף של ערכי <span class="math inline">\(b_1\)</span>? איך זה נראה בגרף ה-posterior מהשיעור?</p>
+</div>
+</div>
+</section>
+<section id="מהקריאה-אל-הקהילה" class="slide level2 part-gate">
+<h2>מהקריאה אל הקהילה</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <div class="gate-title">מהקריאה אל הקהילה</div>
+  <div class="gate-why">הקשר לדף ההיסטוריה ולניסוי של Loftus</div>
+</div>
+</section>
+<section id="יחידות-של-העולם" class="slide level2">
+<h2>יחידות של העולם</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>Kruschke מדבר על פרמטרים במודל בעל משמעות.</strong> ב-Loftus, <span class="math inline">\(b_1\)</span> נמדד בקמ”ש.</li>
+<li class="fragment"><strong>ה-d של Cohen</strong> מחלק את ההבדל בסטיית התקן, ומאבד את היחידות.</li>
+<li class="fragment"><strong>בדף ההיסטוריה:</strong> אותו טיפול נותן d גדול במדגם הומוגני ו-d קטן במדגם הטרוגני, אף שההבדל זהה.</li>
+</ul>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה:</strong> בנתוני השיעור ההבדל הוא בערך 4 קמ”ש, וסטיית התקן בתוך הקבוצות בערך 9. מה ה-d? מה קל יותר להסביר לשופט בבית משפט, 4 קמ”ש או d של 0.44?</p>
+</div>
+</div>
+</section>
+<section id="איזה-הבדל-משמעותי" class="slide level2">
+<h2>איזה הבדל משמעותי?</h2>
+<div class="centered-content">
+<div class="r-stack q-stack">
+<div class="discuss fragment fade-in-then-out">
+<p><strong>שאלה לכיתה (1 מתוך 3):</strong> איזה הבדל בקמ”ש בין hit ל-smashed הייתם מגדירים מראש כזניח? כתבו מספר אחד לפני שמדברים.</p>
+</div>
+<div class="discuss fragment fade-in-then-out">
+<p><strong>שאלה לכיתה (2 מתוך 3):</strong> האם התשובה משתנה אם אתם חוקרי זיכרון, עורכי דין, או מהנדסי תנועה? מי צריך לקבוע את הגבול?</p>
+</div>
+<div class="discuss fragment">
+<p><strong>שאלה לכיתה (3 מתוך 3):</strong> ה-posterior של <span class="math inline">\(b_1\)</span> מהשיעור נמצא בערך בין 1 ל-7 קמ”ש. לפי הגבול שבחרתם, מה אפשר לומר, ומה עדיין לא?</p>
+</div>
+</div>
+</div>
+</section>
+<section id="מה-לזכור" class="slide level2 summary-slide">
+<h2>מה לזכור</h2>
+<div>
+<ul>
+<li class="fragment"><strong>הסקה Bayesian</strong> היא העברה של אמינות בין אפשרויות, לאור נתונים.</li>
+<li class="fragment"><strong>האפשרויות הן ערכי פרמטר</strong> במודל בעל משמעות. בשתי קבוצות, הערכים של <span class="math inline">\(b_1\)</span>.</li>
+<li class="fragment"><strong>אוסף האפשרויות</strong> הוא החלטה של החוקר, ובודקים אחרי הניתוח שהוא מתאר את הנתונים.</li>
+<li class="fragment"><strong>ציר רציף:</strong> ההסקה עובדת גם על אינסוף ערכים, כמו ההבדל בקמ”ש.</li>
+<li class="fragment"><strong>יחידות של העולם:</strong> קמ”ש מדבר אל הקהילה. הקהילה מחליטה איזה הבדל משמעותי.</li>
+</ul>
+</div>
 <div class="footer footer-default">
 
 </div>
@@ -489,19 +522,19 @@
   </div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="_libs/ea614404db/revealjs/dist/reveal.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="_libs/ea614404db/revealjs/plugin/notes/notes.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/search/search.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/math/math.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/notes/notes.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/search/search.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="he"><head>
-<script src="_libs/ea614404db/clipboard/clipboard.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tabby.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/popper.min.js"></script>
-<script src="_libs/ea614404db/quarto-html/tippy.umd.min.js"></script>
-<link href="_libs/ea614404db/quarto-html/tippy.css" rel="stylesheet">
-<link href="_libs/ea614404db/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
-<link href="_libs/ea614404db/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<script src="_libs/69e53d53d5/clipboard/clipboard.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tabby.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/popper.min.js"></script>
+<script src="_libs/69e53d53d5/quarto-html/tippy.umd.min.js"></script>
+<link href="_libs/69e53d53d5/quarto-html/tippy.css" rel="stylesheet">
+<link href="_libs/69e53d53d5/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
+<link href="_libs/69e53d53d5/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.2.269">
 
-  <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W7.V1 — רקע מדעי ו-2×2 אדיטיבי</title>
+  <meta name="author" content="עידו בן ארצי · גל עטון · רם אשל">
+  <title>חזרה: הבדל בין שתי קבוצות</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/reveal.css">
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -29,11 +29,11 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="_libs/ea614404db/revealjs/dist/theme/quarto.css" id="theme">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="_libs/ea614404db/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link rel="stylesheet" href="_libs/69e53d53d5/revealjs/dist/theme/quarto.css" id="theme">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="_libs/69e53d53d5/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
 
   .callout {
@@ -323,204 +323,162 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="b" data-practice="1">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W7.V1 — רקע מדעי ו-2×2 אדיטיבי</h1>
-  <p class="subtitle">המערך הפקטוריאלי, מודל אדיטיבי, Dummy Coding vs Effect Coding</p>
-  <p class="author">פרופ’ ניצן שחר</p>
+  <p class="practice-label">תרגול</p>
+  <h1 class="title">חזרה: הבדל בין שתי קבוצות</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">המודל המייצר, dummy coding ודיווח Bayesian, עם תרגול</p>
+  <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להבין מדוע <strong>המערך הפקטוריאלי</strong> הוא מההמצאות החזקות במדע.</li>
-<li>לבנות מודל <span class="math inline">\(2 \times 2\)</span> <strong>אדיטיבי</strong> (ללא אינטראקציה).</li>
-<li>להשוות לעומק בין <strong>Dummy Coding</strong> (<span class="math inline">\(0/1\)</span>) ל-<strong>Effect Coding</strong> (<span class="math inline">\(-1/1\)</span>).</li>
-<li>לראות כיצד משתנה משמעות החותך (<span class="math inline">\(\beta_0\)</span>) בין שיטות הקידוד.</li>
-</ul>
-</section>
-<section id="למה-המערך-הפקטוריאלי-הוא-המצאה-מרכזית" class="slide level2">
-<h2>למה המערך הפקטוריאלי הוא המצאה מרכזית?</h2>
-<div>
-<ol type="1">
-<li class="fragment"><strong>חיסכון במשאבים ונבדקים:</strong> אותם נבדקים מאפשרים לבחון שתי שאלות מחקריות נפרדות במקביל.</li>
-<li class="fragment"><strong>בחינת תלות בין אפקטים:</strong> הדרך היחידה במדע לדעת אם האפקט של משתנה <span class="math inline">\(A\)</span> תלוי בנוכחות משתנה <span class="math inline">\(B\)</span>.</li>
-</ol>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>דוגמה מחקרית</strong></p>
-</div>
-<div class="callout-content">
-<p>בחינת תרופה (קיימת/חדשה) בשילוב סוג טיפול נפשי (CBT/דינמי) על מדד חרדה.</p>
-</div>
-</div>
+<section id="המודל" class="slide level2 part-gate">
+<h2>המודל</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">המודל המייצר של שתי קבוצות</div>
+  <div class="gate-why">ממוצע לכל קבוצה, במשוואה אחת</div>
 </div>
 </section>
-<section id="מודל-22-אדיטיבי-ללא-אינטראקציה" class="slide level2">
-<h2>מודל 2×2 אדיטיבי (ללא אינטראקציה)</h2>
-<p>המודל הליניארי עבור שני מנבאים דיכוטומיים <span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span>:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \epsilon_i\]</span></p>
+<section id="dummy-coding" class="slide level2">
+<h2>Dummy coding</h2>
+<div class="centered-content">
 <div>
 <ul>
-<li class="fragment">המודל מניח שההשפעה של <span class="math inline">\(X_1\)</span> קבועה ואינה תלויה בערכו של <span class="math inline">\(X_2\)</span>.</li>
-<li class="fragment"><strong>אדיטיביות:</strong> התחזית לכל תא היא פשוט סכום ההשפעות הנפרדות.</li>
+<li class="fragment"><strong>קבוצת הייחוס</strong> מקבלת <span class="math inline">\(x_1 = 0\)</span>. ב-Loftus זו hit.</li>
+<li class="fragment"><strong>הקבוצה השנייה</strong> מקבלת <span class="math inline">\(x_1 = 1\)</span>. ב-Loftus זו smashed.</li>
+<li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס.</li>
+<li class="fragment"><strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל בין הממוצע של הקבוצה השנייה לממוצע של קבוצת הייחוס.</li>
 </ul>
+</div>
 </div>
 </section>
-<section id="סוגיית-הקידוד-dummy-coding-01" class="slide level2">
-<h2>סוגיית הקידוד: Dummy Coding (<span class="math inline">\(0/1\)</span>)</h2>
-<p>נניח <span class="math inline">\(X_1 \in \{0, 1\}\)</span> ו-<span class="math inline">\(X_2 \in \{0, 1\}\)</span>:</p>
-<table>
-<thead>
-<tr class="header">
-<th></th>
-<th><span class="math inline">\(X_2 = 0\)</span></th>
-<th><span class="math inline">\(X_2 = 1\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong><span class="math inline">\(X_1 = 0\)</span></strong></td>
-<td><span class="math inline">\(\beta_0\)</span></td>
-<td><span class="math inline">\(\beta_0 + \beta_2\)</span></td>
-</tr>
-<tr class="even">
-<td><strong><span class="math inline">\(X_1 = 1\)</span></strong></td>
-<td><span class="math inline">\(\beta_0 + \beta_1\)</span></td>
-<td><span class="math inline">\(\beta_0 + \beta_1 + \beta_2\)</span></td>
-</tr>
-</tbody>
-</table>
-<div>
-<ul>
-<li class="fragment"><strong><span class="math inline">\(\beta_0\)</span>:</strong> ממוצע תא הייחוס (<span class="math inline">\(X_1=0, X_2=0\)</span>).</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_1\)</span>:</strong> האפקט של <span class="math inline">\(X_1\)</span> כאשר <span class="math inline">\(X_2=0\)</span>.</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_2\)</span>:</strong> האפקט של <span class="math inline">\(X_2\)</span> כאשר <span class="math inline">\(X_1=0\)</span>.</li>
-</ul>
+<section id="המודל-המייצר" class="slide level2">
+<h2>המודל המייצר</h2>
+<div class="centered-content">
+<div class="flow-diagram" style="max-width:80%;">
+<div class="flow-node hidden-node">
+<p><strong><span class="math inline">\(b_0, \quad b_1, \quad \sigma\)</span></strong> · חבויים בטבע</p>
 </div>
-</section>
-<section id="סוגיית-הקידוד-effect-coding--11" class="slide level2">
-<h2>סוגיית הקידוד: Effect Coding (<span class="math inline">\(-1/1\)</span>)</h2>
-<p>נציב כעת <span class="math inline">\(X_1 \in \{-1, 1\}\)</span> ו-<span class="math inline">\(X_2 \in \{-1, 1\}\)</span>:</p>
-<table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th><span class="math inline">\(X_2 = -1\)</span></th>
-<th><span class="math inline">\(X_2 = 1\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong><span class="math inline">\(X_1 = -1\)</span></strong></td>
-<td><span class="math inline">\(\beta_0 - \beta_1 - \beta_2\)</span></td>
-<td><span class="math inline">\(\beta_0 - \beta_1 + \beta_2\)</span></td>
-</tr>
-<tr class="even">
-<td><strong><span class="math inline">\(X_1 = 1\)</span></strong></td>
-<td><span class="math inline">\(\beta_0 + \beta_1 - \beta_2\)</span></td>
-<td><span class="math inline">\(\beta_0 + \beta_1 + \beta_2\)</span></td>
-</tr>
-</tbody>
-</table>
-<div>
-<ul>
-<li class="fragment"><strong><span class="math inline">\(\beta_0\)</span>:</strong> <strong>הממוצע הכללי</strong> של כל התאים (Grand Mean)!</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_1\)</span>:</strong> האפקט הראשי (Main Effect) של <span class="math inline">\(X_1\)</span> ביחס לממוצע הכללי.</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_2\)</span>:</strong> האפקט הראשי (Main Effect) של <span class="math inline">\(X_2\)</span> ביחס לממוצע הכללי.</li>
-</ul>
+<div class="flow-arrow">
+<p>▼</p>
 </div>
-</section>
-<section id="השוואה-בין-הקידודים" class="slide level2">
-<h2>השוואה בין הקידודים</h2>
-<div class="compare-card">
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="dummy-coding-01">Dummy Coding (<span class="math inline">\(0/1\)</span>)</h3>
-<ul>
-<li><span class="math inline">\(\beta_0\)</span> = ממוצע קבוצת הייחוס</li>
-<li>שימושי כשיש קבוצת ביקורת ברורה</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="effect-coding--11">Effect Coding (<span class="math inline">\(-1/1\)</span>)</h3>
-<ul>
-<li><span class="math inline">\(\beta_0\)</span> = הממוצע הכללי (Grand Mean)</li>
-<li>שימושי לניתוח שונות (ANOVA) ואפקטים ראשיים</li>
-</ul>
+<div class="flow-node ltr">
+<p><span class="math display">\[\begin{aligned} y_i &amp;\sim \text{Normal}(\mu_i,\ \sigma) \\ \mu_i &amp;= b_0 + b_1 \cdot x_{1,i} \end{aligned}\]</span></p>
 </div>
+<div class="flow-arrow">
+<p>▼</p>
 </div>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Tip</strong></p>
-</div>
-<div class="callout-content">
-<p>תחזיות המודל לכל ארבעת התאים זהות לחלוטין בשתי השיטות!</p>
+<div class="flow-node seen-node">
+<p><strong><span class="math inline">\(y_1, y_2, \dots, y_n\)</span></strong> · התצפיות</p>
 </div>
 </div>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-מודל-22-אדיטיבי" class="slide level2">
-<h2>הדגמה אינטראקטיבית: מודל 2×2 אדיטיבי</h2>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>β0 (בסיס A1B1): <b id="b0val_22">10.0</b>
-      <input type="range" id="b0_22" min="0" max="20" step="0.5" value="10"></label>
-    <label>β1 (אפקט A): <b id="b1val_22">8.0</b>
-      <input type="range" id="b1_22" min="-10" max="15" step="0.5" value="8"></label>
-    <label>β2 (אפקט B): <b id="b2val_22">5.0</b>
-      <input type="range" id="b2_22" min="-10" max="15" step="0.5" value="5"></label>
-  </div>
-  <div id="demo-2x2-add" style="width:100%; height:340px;"></div>
-</div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  function draw2x2Additive() {
-    let b0 = parseFloat(document.getElementById('b0_22').value);
-    let b1 = parseFloat(document.getElementById('b1_22').value);
-    let b2 = parseFloat(document.getElementById('b2_22').value);
-    document.getElementById('b0val_22').textContent = b0.toFixed(1);
-    document.getElementById('b1val_22').textContent = b1.toFixed(1);
-    document.getElementById('b2val_22').textContent = b2.toFixed(1);
+<section id="תרגיל-מהפרמטרים-אל-הטבלה" class="slide level2">
+<h2>תרגיל: מהפרמטרים אל הטבלה</h2>
+<div class="centered-content">
+<p>נניח שבטבע <span class="math inline">\(b_0 = 13\)</span>, <span class="math inline">\(b_1 = 4\)</span> ו-<span class="math inline">\(\sigma = 9\)</span>. השלימו את עמודת <span class="math inline">\(\mu\)</span>.</p>
 
-    let trace1 = { x: ['B1', 'B2'], y: [b0, b0+b2], mode: 'lines+markers', name: 'A1', line: {color: '#2980b9', width: 3}, marker: {size: 9} };
-    let trace2 = { x: ['B1', 'B2'], y: [b0+b1, b0+b1+b2], mode: 'lines+markers', name: 'A2', line: {color: '#e67e22', width: 3}, marker: {size: 9} };
-
-    let layout = {
-      title: 'מודל 2×2 אדיטיבי: הקווים תמיד מקבילים (אין אינטראקציה)',
-      xaxis: { title: 'גורם B' },
-      yaxis: { title: 'תוצאה מנובאת (Y)', range: [-2, 45] },
-      margin: { t: 40, b: 40, l: 45, r: 20 }
-    };
-    Plotly.newPlot('demo-2x2-add', [trace1, trace2], layout, {displayModeBar:false});
-  }
-  ['b0_22','b1_22','b2_22'].forEach(id => document.getElementById(id).addEventListener('input', draw2x2Additive));
-  setTimeout(draw2x2Additive, 400);
-})();
-</script>
+<div dir="ltr" style="display:flex; justify-content:center; margin-top:.4em;">
+<table style="font-size:.7em; margin:0; direction:ltr; text-align:left;">
+  <thead><tr><th>Participant</th><th>Group</th><th>x<sub>1</sub></th><th style="color:var(--model);"><i>μ</i></th><th style="color:var(--seen);"><i>y</i></th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);">13 + 4 · 0 = <b>13</b></span></td><td style="color:var(--seen);">9</td></tr>
+    <tr><td>2</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);">13 + 4 · 1 = <b>17</b></span></td><td style="color:var(--seen);">25</td></tr>
+    <tr><td>3</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);"><b>13</b></span></td><td style="color:var(--seen);">16</td></tr>
+    <tr><td>4</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);"><b>17</b></span></td><td style="color:var(--seen);">12</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="discuss fragment">
+<p><strong>ועכשיו:</strong> למה נבדק 4 נתן 12 ולא 17? מה במודל אחראי על הפער, ובאיזה פרמטר הוא תלוי?</p>
+</div>
+</div>
 </section>
-<section id="סיכום-w7.v1" class="slide level2">
-<h2>סיכום W7.V1</h2>
+<section id="תרגיל-מהממוצעים-אל-הפרמטרים" class="slide level2">
+<h2>תרגיל: מהממוצעים אל הפרמטרים</h2>
+<div class="centered-content">
+<p>בנתוני השיעור הממוצע של hit הוא 13.08 קמ”ש, והממוצע של smashed הוא 17.04 קמ”ש.</p>
+<div>
 <ul>
-<li>המערך הפקטוריאלי מאפשר לבחון מספר גורמים במקביל ולזהות תלות ביניהם.</li>
-<li><strong>מודל אדיטיבי</strong> מניח שההשפעות של המנבאים פשוט מסתכמות (קווים מקבילים).</li>
-<li><strong>Dummy Coding</strong> מפרש את <span class="math inline">\(\beta_0\)</span> כקבוצת ייחוס.</li>
-<li><strong>Effect Coding</strong> מפרש את <span class="math inline">\(\beta_0\)</span> כהממוצע הכללי.</li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">13.08 קמ”ש, הממוצע של קבוצת הייחוס.</span></li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">17.04 פחות 13.08, כלומר 3.96 קמ”ש.</span></li>
+<li class="fragment"><strong>ואם קבוצת הייחוס הייתה smashed?</strong> <span class="fragment"><span class="math inline">\(b_0 = 17.04\)</span> ו-<span class="math inline">\(b_1 = -3.96\)</span>. אותו מודל, אותו הבדל, סימן הפוך.</span></li>
 </ul>
+</div>
+</div>
+</section>
+<section id="תרגיל-קוראים-דיווח" class="slide level2 part-gate">
+<h2>תרגיל: קוראים דיווח</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span></div>
+  <div class="gate-title">קוראים דיווח Bayesian</div>
+  <div class="gate-why">מה המספרים אומרים, ומה הם לא אומרים</div>
+</div>
+</section>
+<section id="משפט-הדיווח" class="slide level2">
+<h2>משפט הדיווח</h2>
+<div class="centered-content">
+<div class="soft-card" style="max-width:88%; margin-inline:auto;">
+  <p class="ltr" lang="en" style="text-align:left; font-family:'Times New Roman', serif;"><i>Smashed</i> raised the speed estimates by b<sub>1</sub> = 3.96 km/h (posterior median, 90% CI [0.97, 6.95]), and the probability that the difference was positive was 98.5% (pd).</p>
+</div>
+<div>
+<ul>
+<li class="fragment"><strong>כמה גדול ההבדל, ובאילו יחידות?</strong> <span class="fragment">בערך 4 קמ”ש. החציון של ה-posterior של <span class="math inline">\(b_1\)</span>.</span></li>
+<li class="fragment"><strong>מה אומר רווח האמינות?</strong> <span class="fragment">יש 90% סיכוי שההבדל נמצא בין 0.97 ל-6.95 קמ”ש, בהינתן הנתונים וה-prior.</span></li>
+<li class="fragment"><strong>מה אומר pd?</strong> <span class="fragment">98.5% מה-posterior של <span class="math inline">\(b_1\)</span> נמצא מעל 0. כמעט בטוח שהכיוון חיובי.</span></li>
+<li class="fragment"><strong>האם ההבדל חשוב?</strong> <span class="fragment">את זה המספרים לא אומרים. זו שאלה לקהילה, ביחידות של קמ”ש.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="תרגיל-שני-מחקרים" class="slide level2">
+<h2>תרגיל: שני מחקרים</h2>
+<div class="centered-content">
+<div class="pair-cards">
+  <div class="soft-card"><h3>מחקר א</h3><p>10,000 נבדקים. b<sub>1</sub> = 0.6 קמ"ש, 90% CI [0.4, 0.8]</p></div>
+  <div class="soft-card"><h3>מחקר ב</h3><p>40 נבדקים. b<sub>1</sub> = 10 קמ"ש, 90% CI [4, 16]</p></div>
+</div>
+<div style="margin-top:.6em;">
+<ul>
+<li class="fragment"><strong>באיזה מחקר הכי בטוחים שההבדל שונה מ-0?</strong> <span class="fragment">במחקר א. הרווח צר, ורחוק מ-0.</span></li>
+<li class="fragment"><strong>באיזה מחקר ההבדל משנה משהו בעולם?</strong> <span class="fragment">כנראה במחקר ב. חצי קמ”ש לא ישנה עדות בבית משפט.</span></li>
+<li class="fragment"><strong>למה הרווח במחקר א צר כל כך?</strong> <span class="fragment">בגלל מספר הנבדקים. יותר נתונים, posterior צר יותר.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="מה-משנה-את-ה-posterior" class="slide level2 part-gate">
+<h2>מה משנה את ה-posterior</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <div class="gate-title">מה משנה את ה-posterior</div>
+  <div class="gate-why">σ, מספר הנבדקים, וה-prior</div>
+</div>
+</section>
+<section id="תרגיל-מה-יקרה-אם" class="slide level2">
+<h2>תרגיל: מה יקרה אם</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>אותם ממוצעים, אבל <span class="math inline">\(\sigma\)</span> כפול</strong>, 18 קמ”ש במקום 9. מה יקרה ל-posterior של <span class="math inline">\(b_1\)</span>? <span class="fragment">רחב יותר. החציון כמעט לא זז, ורווח האמינות מתרחב.</span></li>
+<li class="fragment"><strong>אותם ממוצעים ואותו פיזור, אבל פי ארבעה נבדקים</strong> בכל קבוצה. <span class="fragment">ה-posterior צר בערך פי שניים.</span></li>
+<li class="fragment"><strong>prior ספקני</strong>, שמרוכז סביב הבדל של 0. <span class="fragment">החציון זז מעט לכיוון 0. עם 100 נבדקים ההשפעה קטנה.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="מה-לזכור" class="slide level2 summary-slide">
+<h2>מה לזכור</h2>
+<div>
+<ul>
+<li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x_1 = 0\)</span> לקבוצת הייחוס, <span class="math inline">\(x_1 = 1\)</span> לקבוצה השנייה.</li>
+<li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס, ו-<strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל, ביחידות של המשתנה הנמדד.</li>
+<li class="fragment"><strong>הדיווח:</strong> חציון, רווח אמינות 90% ו-pd של <span class="math inline">\(b_1\)</span>, עם איור של הנתונים.</li>
+<li class="fragment"><strong><span class="math inline">\(\sigma\)</span> גדול</strong> מרחיב את ה-posterior, <strong>יותר נבדקים</strong> מצרים אותו.</li>
+<li class="fragment"><strong>“שונה מ-0”</strong> ו<strong>“חשוב”</strong> הן שתי שאלות שונות.</li>
+</ul>
+</div>
 <div class="footer footer-default">
 
 </div>
@@ -529,19 +487,19 @@
   </div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="_libs/ea614404db/revealjs/dist/reveal.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="_libs/ea614404db/revealjs/plugin/notes/notes.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/search/search.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="_libs/ea614404db/revealjs/plugin/math/math.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/notes/notes.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/search/search.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="_libs/69e53d53d5/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
