@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W6.K5 סטרופ לא תואם</title>
+<style>
+  :root { --bg:#f6f4ef; --ink:#2b2b2b; --quiet:#8a857c; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font-family:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif; user-select:none; -webkit-user-select:none; }
+  body { display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation; }
+  #stage { text-align:center; padding:16px; }
+  .word { font-weight:800; font-size:clamp(64px, 18vw, 220px); line-height:1; letter-spacing:.02em; }
+  .title { font-size:clamp(32px, 7vw, 64px); font-weight:700; margin:0 0 .4em; }
+  .hint { font-size:clamp(16px, 3.5vw, 22px); color:var(--quiet); margin:0; }
+  .time { font-size:clamp(48px, 12vw, 120px); font-weight:800; margin:.1em 0 .2em; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const MODE = 'incongruent';  // 'congruent' = color names in gray ink; 'incongruent' = color names in a different ink
+const NAMES = ['אדום', 'כחול', 'ירוק', 'צהוב', 'סגול'];
+const INKS  = ['#d62828', '#1f5fd6', '#1a8f3a', '#e0a800', '#7b3fb5'];
+const GRAY  = '#8c8c8c';
+// 15 stimuli, the same words in both decks; each name and each ink 3 times, no immediate repeats, ink never matches the word
+const WORDS = [0, 2, 1, 3, 4, 2, 0, 4, 1, 3, 2, 4, 0, 1, 3];
+const INK   = [2, 4, 3, 0, 1, 3, 1, 2, 4, 1, 0, 3, 4, 0, 2];
+const N = WORDS.length;
+const stage = document.getElementById('stage');
+let i = -1, t0 = null, t1 = null;   // -1 = start screen, 0..N-1 = stimuli, N = end screen
+
+function show() {
+  if (i < 0) {
+    stage.innerHTML = '<p class="title">סטרופ</p><p class="hint">לחיצה או חץ שמאלה כדי להתחיל</p>';
+  } else if (i >= N) {
+    const s = ((t1 - t0) / 1000).toFixed(1);
+    stage.innerHTML = '<p class="hint">סיימתם</p><p class="time">' + s + ' שניות</p>';
+  } else {
+    const color = MODE === 'congruent' ? GRAY : INKS[INK[i]];
+    stage.innerHTML = '<div class="word" style="color:' + color + '">' + NAMES[WORDS[i]] + '</div>';
+  }
+}
+function next() {
+  if (i >= N) return;
+  i++;
+  if (i === 0) t0 = performance.now();
+  if (i === N) t1 = performance.now();
+  show();
+}
+function prev() {
+  if (i <= -1) return;
+  if (i === N) t1 = null;
+  i--;
+  if (i < 0) t0 = null;
+  show();
+}
+// left arrow = forward, right arrow = back (RTL); space / PageDown = forward, PageUp = back
+document.addEventListener('keydown', e => {
+  if (['ArrowLeft', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+});
+document.addEventListener('pointerdown', e => { if (e.button === 0) next(); });
+show();
+</script>
+</body>
+</html>
