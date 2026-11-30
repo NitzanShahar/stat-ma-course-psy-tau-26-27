@@ -407,7 +407,7 @@
     const curve = pts.map(([v, p], i) => (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(p).toFixed(1)).join('');
     const ci = pts.filter(([v]) => v >= a1 && v <= c1), area = ci.map(([v, p], i) => (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(p).toFixed(1)).join('') + `L${X(c1)},${yb}L${X(a1)},${yb}Z`;
     const yMax = P1.ps[P1.xs.findIndex(v => v >= m1)];
-    const Yb = v => yb - v / 50 * (yb - yt), cols = [{ c: 760, d: V.G0, j: V.JIT0, m: m0, P: P0, name: 'hit' }, { c: 900, d: V.G1, j: V.JIT1, m: mS, P: PS, name: 'smashed' }];
+    const Yb = v => yb - v / 200 * (yb - yt), cols = [{ c: 760, d: V.G0, j: V.JIT0, m: m0, P: P0, name: 'hit' }, { c: 900, d: V.G1, j: V.JIT1, m: mS, P: PS, name: 'smashed' }];
     const F = `font-family="Arial, Helvetica, sans-serif"`;
     let s = `<g ${F}>`;
     // (A)
@@ -439,7 +439,7 @@
     });
     s += `<line x1="${bx0}" y1="${yt - 10}" x2="${bx0}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>
       <line x1="${bx0}" y1="${yb}" x2="${965}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>`;
-    [0, 10, 20, 30, 40, 50].forEach(v => { s += `<line x1="${bx0 - 5}" y1="${Yb(v)}" x2="${bx0}" y2="${Yb(v)}" stroke="var(--ink)" stroke-width="1.3"/>
+    [0, 50, 100, 150, 200].forEach(v => { s += `<line x1="${bx0 - 5}" y1="${Yb(v)}" x2="${bx0}" y2="${Yb(v)}" stroke="var(--ink)" stroke-width="1.3"/>
       <text x="${bx0 - 9}" y="${Yb(v) + 5}" text-anchor="end" direction="ltr" font-size="14" fill="var(--ink)">${v}</text>`; });
     s += `<text x="${bx0 - 42}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="15" fill="var(--ink)" transform="rotate(-90 ${bx0 - 42} ${(yt + yb) / 2})">Speed estimate (km/h)</text>
       <text x="${(bx0 + 965) / 2}" y="${yb + 42}" text-anchor="middle" font-size="15" fill="var(--ink)">Condition</text>
@@ -477,7 +477,7 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>Dummy coding:</strong> קבוצה אחת היא <strong>קבוצת הייחוס</strong>, נקודת ההשוואה, והיא מקבלת <span class="math inline">\(x_1 = 0\)</span> (כאן hit). הקבוצה השנייה, smashed, מקבלת <span class="math inline">\(x_1 = 1\)</span>.</li>
+<li class="fragment"><strong>Dummy coding:</strong> קבוצה אחת היא <strong>קבוצת הייחוס</strong>, נקודת ההשוואה, והיא מקבלת <span class="math inline">\(x = 0\)</span> (כאן hit). הקבוצה השנייה, smashed, מקבלת <span class="math inline">\(x = 1\)</span>.</li>
 <li class="fragment"><strong><span class="math inline">\(b_0\)</span>:</strong> הממוצע של קבוצת הייחוס.</li>
 <li class="fragment"><strong><span class="math inline">\(b_1\)</span>:</strong> ההבדל בין הממוצע של smashed לממוצע של קבוצת הייחוס.</li>
 </ul>
@@ -495,7 +495,7 @@
 <p>▼</p>
 </div>
 <div class="flow-node ltr fragment" data-fragment-index="2">
-<p><span class="math display">\[\begin{aligned} y_i &amp;\sim \text{Normal}(\mu_i,\ \sigma) \\ \mu_i &amp;= b_0 + b_1 \cdot x_{1,i} \end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned} y_i &amp;\sim \text{Normal}(\mu_i,\ \sigma) \\ \mu_i &amp;= b_0 + b_1 \cdot x_i \end{aligned}\]</span></p>
 </div>
 <div class="flow-arrow fragment" data-fragment-index="3">
 <p>▼</p>
@@ -513,15 +513,15 @@
 <div id="gt-tab" dir="ltr" style="direction:ltr; text-align:left;">
 <div style="display:flex; justify-content:center;">
 <table style="font-size:.7em; margin:0; direction:ltr; text-align:left;">
-  <thead><tr><th class="fragment" data-fragment-index="1">Participant</th><th class="fragment" data-fragment-index="2">Group</th><th class="fragment" data-fragment-index="3">x<sub>1</sub></th><th class="fragment" data-fragment-index="4" style="color:var(--model);"><i>μ</i></th><th class="fragment" data-fragment-index="5" style="color:var(--seen);"><i>y</i></th></tr></thead>
+  <thead><tr><th class="fragment" data-fragment-index="1">Participant</th><th class="fragment" data-fragment-index="2">Group</th><th class="fragment" data-fragment-index="3"><i>x</i></th><th class="fragment" data-fragment-index="4" style="color:var(--model);"><i>μ</i></th><th class="fragment" data-fragment-index="5" style="color:var(--model);"><i>σ</i></th><th class="fragment" data-fragment-index="6" style="color:var(--seen);"><i>y</i></th></tr></thead>
   <tbody>
-    <tr data-i="1" data-x="0"><td class="fragment" data-fragment-index="1">1</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-y" data-fragment-index="5"></td></tr>
-    <tr data-i="2" data-x="0"><td class="fragment" data-fragment-index="1">2</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-y" data-fragment-index="5"></td></tr>
-    <tr data-i="3" data-x="0"><td class="fragment" data-fragment-index="1">3</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-y" data-fragment-index="5"></td></tr>
-    <tr data-i="4" data-x="1"><td class="fragment" data-fragment-index="1">4</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-y" data-fragment-index="5"></td></tr>
-    <tr data-i="5" data-x="1"><td class="fragment" data-fragment-index="1">5</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-y" data-fragment-index="5"></td></tr>
-    <tr data-i="6" data-x="1"><td class="fragment" data-fragment-index="1">6</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-y" data-fragment-index="5"></td></tr>
-    <tr style="font-family:'Cambria Math', 'Times New Roman', serif; font-size:1.3em; line-height:1;"><td class="fragment" data-fragment-index="1">⋮</td><td class="fragment" data-fragment-index="2">⋮</td><td class="fragment" data-fragment-index="3">⋮</td><td class="fragment" data-fragment-index="4">⋮</td><td class="fragment" data-fragment-index="5">⋮</td></tr>
+    <tr data-i="1" data-x="0"><td class="fragment" data-fragment-index="1">1</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-sd" data-fragment-index="5"></td><td class="fragment gt-y" data-fragment-index="6"></td></tr>
+    <tr data-i="2" data-x="0"><td class="fragment" data-fragment-index="1">2</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-sd" data-fragment-index="5"></td><td class="fragment gt-y" data-fragment-index="6"></td></tr>
+    <tr data-i="3" data-x="0"><td class="fragment" data-fragment-index="1">3</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-sd" data-fragment-index="5"></td><td class="fragment gt-y" data-fragment-index="6"></td></tr>
+    <tr data-i="4" data-x="1"><td class="fragment" data-fragment-index="1">4</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-sd" data-fragment-index="5"></td><td class="fragment gt-y" data-fragment-index="6"></td></tr>
+    <tr data-i="5" data-x="1"><td class="fragment" data-fragment-index="1">5</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-sd" data-fragment-index="5"></td><td class="fragment gt-y" data-fragment-index="6"></td></tr>
+    <tr data-i="6" data-x="1"><td class="fragment" data-fragment-index="1">6</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment gt-mu" data-fragment-index="4"></td><td class="fragment gt-sd" data-fragment-index="5"></td><td class="fragment gt-y" data-fragment-index="6"></td></tr>
+    <tr style="font-family:'Cambria Math', 'Times New Roman', serif; font-size:1.3em; line-height:1;"><td class="fragment" data-fragment-index="1">⋮</td><td class="fragment" data-fragment-index="2">⋮</td><td class="fragment" data-fragment-index="3">⋮</td><td class="fragment" data-fragment-index="4">⋮</td><td class="fragment" data-fragment-index="5">⋮</td><td class="fragment" data-fragment-index="6">⋮</td></tr>
   </tbody>
 </table>
 </div>
@@ -544,8 +544,9 @@
         const i = tr.dataset.i, x = +tr.dataset.x;
         const B0 = b0 === null ? '<i>b</i><sub>0</sub>' : fmt(b0), B1 = b1 === null ? '<i>b</i><sub>1</sub>' : fmt(b1);
         const m = b0 !== null && b1 !== null ? fmt(b0 + b1 * x) : null;
-        tr.querySelector('.gt-mu').innerHTML = `<span style="color:var(--model);">${B0} + ${B1} · ${x}${m === null ? '' : ' = <b>' + m + '</b>'}</span>`;
-        const M = m === null ? `<i>μ</i><sub>${i}</sub>` : m, S = s === null ? '<i>σ</i>' : fmt(s);
+        tr.querySelector('.gt-mu').innerHTML = `<span style="color:var(--model);">${B0} + ${B1} · <i>x</i>${m === null ? '' : ' = <b>' + m + '</b>'}</span>`;
+        const M = m === null ? `<i>μ</i>` : m, S = s === null ? '<i>σ</i>' : fmt(s);
+        tr.querySelector('.gt-sd').innerHTML = `<span style="color:var(--model);">${S}</span>`;
         tr.querySelector('.gt-y').innerHTML = `<span style="color:var(--seen);"><i>y</i><sub>${i}</sub> ~ Normal(${M}, ${S})</span>`;
       });
     }
@@ -560,20 +561,20 @@
 <script>
   // ── הנתונים והחישובים המשותפים לכל המצגת ──
   (function () {
-    // נתונים מדומים במבנה של Loftus & Palmer (1974), ניסוי 2: הערכת מהירות בקמ"ש, 50 נבדקים בכל קבוצה.
-    // אפשר להחליף בנתונים של הכיתה. G0 = hit (x₁ = 0), G1 = smashed (x₁ = 1)
-    const G0 = [16, 16, 10, 22, 15, 16, 12, 5, 3, 13, 7, 42, 14, 7, 2, 8, 6, 3, 8, 9, 22, 14, 6, 7, 19, 4, 15, 8, 17, 24, 2, 26, 6, 16, 15, 3, 8, 22, 16, 13, 13, 13, 3, 30, 13, 14, 32, 6, 10, 23];
-    const G1 = [26, 19, 10, 7, 6, 9, 26, 18, 33, 18, 15, 22, 34, 22, 22, 25, 5, 33, 5, 14, 16, 20, 23, 4, 20, 8, 14, 20, 19, 10, 8, 4, 9, 5, 19, 18, 13, 20, 9, 2, 21, 4, 18, 42, 26, 17, 26, 6, 38, 24];
+    // נתונים מדומים במבנה של Loftus & Palmer (1974), ניסוי 2: הערכת מהירות בקמ"ש, 50 נבדקים בכל קבוצה, סביב b₀ = 50 ו-b₁ = 5 (σ = 10).
+    // אפשר להחליף בנתונים של הכיתה. G0 = hit (x = 0), G1 = smashed (x = 1)
+    const G0 = [38, 65, 57, 53, 32, 77, 49, 37, 39, 68, 50, 42, 47, 48, 48, 60, 54, 56, 44, 43, 55, 64, 48, 54, 52, 40, 64, 58, 56, 51, 41, 58, 53, 48, 40, 68, 37, 49, 40, 36, 57, 43, 38, 45, 40, 50, 48, 68, 42, 50];
+    const G1 = [69, 51, 49, 57, 60, 57, 50, 58, 47, 48, 64, 76, 51, 46, 67, 69, 50, 44, 77, 47, 48, 51, 77, 55, 56, 51, 40, 44, 36, 54, 54, 50, 57, 58, 54, 54, 57, 46, 42, 76, 66, 44, 67, 62, 67, 57, 44, 45, 53, 51];
     const n0 = G0.length, n1 = G1.length, n = n0 + n1, avg = a => a.reduce((s, v) => s + v, 0) / a.length;
     const M0 = avg(G0), M1 = avg(G1);
     const SW = G0.reduce((s, y) => s + (y - M0) ** 2, 0) + G1.reduce((s, y) => s + (y - M1) ** 2, 0);
     // σ ידוע לשם ההדגמה בשקפי ה-likelihood וה-posterior (קרוב לסטיית התקן בתוך הקבוצות)
-    const SDK = 9;
+    const SDK = 10;
     // ה-posterior של המודל המלא (σ לא ידוע), על רשת, עם prior אחיד על b₀, b₁ ו-σ.
     // האינטגרל על σ נותן p(b₀, b₁ | D) ∝ SS(b₀, b₁)^(−(n−1)/2), כש-SS הוא סכום ריבועי הסטיות מהמודל
     const D = .05, B0 = [], B1 = [];
-    for (let k = 0; k <= 360; k++) B0.push(+(4 + k * D).toFixed(2));
-    for (let k = 0; k <= 480; k++) B1.push(+(-8 + k * D).toFixed(2));
+    for (let k = 0; k <= 360; k++) B0.push(+(41 + k * D).toFixed(2));
+    for (let k = 0; k <= 480; k++) B1.push(+(-7 + k * D).toFixed(2));
     const lp = (b0, b1) => -(n - 1) / 2 * Math.log(SW + n0 * (M0 - b0) ** 2 + n1 * (M1 - b0 - b1) ** 2);
     let top = -Infinity; B0.forEach(a => B1.forEach(c => { top = Math.max(top, lp(a, c)); }));
     const p0 = B0.map(() => 0), p1 = B1.map(() => 0), pS = new Array(B0.length + B1.length - 1).fill(0);
@@ -583,7 +584,7 @@
       pr.reduce((a, p, i) => (cum[i] = a + p), 0);
       return { xs, ps: pr, q: q => xs[cum.findIndex(v => v >= q)] };
     };
-    const post0 = marg(B0, p0), post1 = marg(B1, p1), postS = marg(pS.map((_, k) => +(4 - 8 + k * D).toFixed(2)), pS);
+    const post0 = marg(B0, p0), post1 = marg(B1, p1), postS = marg(pS.map((_, k) => +(41 - 7 + k * D).toFixed(2)), pS);
     const pd = post1.ps.reduce((a, p, j) => a + (B1[j] > 0 ? p : B1[j] === 0 ? p / 2 : 0), 0);
     // jitter קבוע לנקודות באיור הדיווח (כדי שהאיור לא יקפוץ בין צעדים)
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -601,6 +602,11 @@
   <svg id="gm-svg" viewbox="0 0 1000 360" style="width:100%; height:auto; display:block;" aria-label="המודל המייצר: שתי קבוצות, פעמון לכל קבוצה סביב b₀ ו-b₀ + b₁, והערכות מהירות שנוצרות מהם">
     <g id="gm-static"></g><g id="gm-fly"></g>
   </svg>
+  <div dir="ltr" style="display:flex; gap:1.2em; justify-content:center; align-items:center; margin-top:2px; font-size:.55em; color:var(--hidden); font-weight:700;">
+    <label><i>b</i><sub>0</sub> = <input id="gm-b0" type="number" step="any" value="50" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+    <label><i>b</i><sub>1</sub> = <input id="gm-b1" type="number" step="any" value="5" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+    <label><i>σ</i> = <input id="gm-s" type="number" step="any" min="0.1" value="10" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+  </div>
   <div class="demo-readout" id="gm-out" style="text-align:center; font-size:.5em; margin-top:4px; min-height:1.4em;"></div>
 </div>
 <script>
@@ -609,8 +615,9 @@
     if (!svg) return;
     const $ = id => document.getElementById(id), fly = $('gm-fly');
     // המודל המייצר: b₀, b₁ ו-σ קבועים וחבויים. הציר האנכי הוא הערכת המהירות, ולכל קבוצה פעמון שוכב על הצד
-    const B0 = 13, B1 = 4, SD = 9;
-    const lo = 0, hi = 50, yt = 14, yb = 296, Y = v => yb - (v - lo) / (hi - lo) * (yb - yt);
+    // הערכים מגיעים מהתיבות שמתחת לגרף. שינוי של פרמטר מאפס את הנבדקים, כי הם נוצרו מהמודל הקודם
+    let B0 = 50, B1 = 5, SD = 10;
+    const lo = 0, hi = 200, yt = 14, yb = 296, Y = v => yb - (v - lo) / (hi - lo) * (yb - yt);
     const axX = 110, bW = 120;
     // לכל קבוצה: עמודת הנבדקים, והרצפה של הפעמון מימין לה
     const G = [{ x0: 150, x1: 330, floor: 350, name: 'hit', x: 0 }, { x0: 590, x1: 770, floor: 790, name: 'smashed', x: 1 }];
@@ -629,14 +636,14 @@
     }
     function draw() {
       let s = '';
-      for (let v = 0; v <= 50; v += 10) s += `<line x1="${axX}" y1="${Y(v)}" x2="${G[1].floor + bW}" y2="${Y(v)}" stroke="var(--rule)"/>
+      for (let v = 0; v <= 200; v += 50) s += `<line x1="${axX}" y1="${Y(v)}" x2="${G[1].floor + bW}" y2="${Y(v)}" stroke="var(--rule)"/>
         <text x="${axX - 12}" y="${Y(v) + 5}" text-anchor="end" direction="ltr" font-size="15" fill="var(--ink-soft)">${v}</text>`;
       s += `<line x1="${axX}" y1="${yt}" x2="${axX}" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>
             <text x="${axX - 56}" y="${(yt + yb) / 2}" text-anchor="middle" direction="rtl" font-size="16" fill="var(--ink-soft)" transform="rotate(-90 ${axX - 56} ${(yt + yb) / 2})">הערכת המהירות (קמ"ש)</text>`;
-      // שם הקבוצה וה-x₁ שלה, מתחת לעמודה
+      // שם הקבוצה וה-x שלה, מתחת לעמודה
       G.forEach(g => { const c = (g.x0 + g.floor + bW) / 2;
         s += `<text x="${c}" y="${yb + 30}" text-anchor="middle" direction="ltr" font-size="18" font-weight="700" fill="var(--ink)">${g.name}</text>
-              <text x="${c}" y="${yb + 54}" text-anchor="middle" direction="ltr" font-size="15" fill="var(--ink-soft)">x₁ = ${g.x}</text>`; });
+              <text x="${c}" y="${yb + 54}" text-anchor="middle" direction="ltr" font-size="15" fill="var(--ink-soft)">x = ${g.x}</text>`; });
       if (show) {
         s += bell(0) + bell(1);
         // b₀: קו מקווקו בגובה הממוצע של hit, לאורך שתי הקבוצות. b₁: המרחק ממנו עד הממוצע של smashed
@@ -696,7 +703,7 @@
       fly.innerHTML = ''; gen0++; ys.forEach((_, i) => landed.add(i)); fresh = ys.length;
       for (let i = 0; i < 2 * k; i++) {
         const g = i % 2;
-        ys.push({ g, y: Math.max(1, Math.min(49, Math.round(MU(g) + SD * randn()))), j: Math.random() });
+        ys.push({ g, y: Math.max(1, Math.min(199, Math.round(MU(g) + SD * randn()))), j: Math.random() });
         drop(ys.length - 1, i * 120, gen0);
       }
       draw();
@@ -704,6 +711,12 @@
     function reset() { gen0++; fly.innerHTML = ''; ys = []; landed = new Set(); fresh = 0; draw(); }
     svg.closest('.demo-panel').querySelectorAll('[data-g]').forEach(b => b.onclick = () => gen(+b.dataset.g));
     $('gm-reset').onclick = reset;
+    ['gm-b0', 'gm-b1', 'gm-s'].forEach(id => $(id).addEventListener('input', () => {
+      const v = id => $(id).value.trim() === '' ? NaN : +$(id).value;
+      const b0 = v('gm-b0'), b1 = v('gm-b1'), s = v('gm-s');
+      if (!isFinite(b0) || !isFinite(b1) || !(s > 0)) return;
+      B0 = b0; B1 = b1; SD = s; reset();
+    }));
     $('gm-model').onclick = function () {
       show = !show;
       this.textContent = show ? 'הסתרת המודל' : 'הצגת המודל';
@@ -729,6 +742,9 @@
 <h2>נראות של שני פרמטרים</h2>
 <div class="centered-content">
 <p>לכל זוג ערכים של <span class="math inline">\(b_0\)</span> ו-<span class="math inline">\(b_1\)</span> בודקים כמה סביר לקבל את הנתונים שלנו, וכך מקבלים <strong>מפה</strong> של <span class="term">likelihood</span>.</p>
+<div style="font-size:1.6em; margin-top:.4em;">
+<p><span class="math display">\[P(Y \mid \theta = [b_0,\ b_1,\ \sigma])\]</span></p>
+</div>
 </div>
 </section>
 <section id="נראות-הדגמה-עם-טבלה" class="slide level2">
@@ -738,22 +754,22 @@
 <div id="lk-tab" dir="ltr" style="direction:ltr; text-align:left;">
 <div style="display:flex; justify-content:center;">
 <table style="font-size:.7em; margin:0; direction:ltr; text-align:left;">
-  <thead><tr><th class="fragment" data-fragment-index="1">Participant</th><th class="fragment" data-fragment-index="2">Group</th><th class="fragment" data-fragment-index="3">x<sub>1</sub></th><th class="fragment" data-fragment-index="5" style="color:var(--model);"><i>μ</i></th><th class="fragment" data-fragment-index="6" style="color:var(--model);"><i>y</i> ~ Normal(<i>μ</i>, <i>σ</i>)</th><th class="fragment" data-fragment-index="7" style="color:var(--curve);">likelihood</th><th class="fragment" data-fragment-index="4" style="color:var(--seen);"><i>y</i></th></tr></thead>
+  <thead><tr><th class="fragment" data-fragment-index="1">Participant</th><th class="fragment" data-fragment-index="2">Group</th><th class="fragment" data-fragment-index="3"><i>x</i></th><th class="fragment" data-fragment-index="5" style="color:var(--model);"><i>μ</i></th><th class="fragment" data-fragment-index="6" style="color:var(--model);"><i>σ</i></th><th class="fragment" data-fragment-index="7" style="color:var(--model);"><i>P</i>(<i>y</i> | Normal(<i>μ</i>, <i>σ</i>))</th><th class="fragment" data-fragment-index="8" style="color:var(--curve);">likelihood</th><th class="fragment" data-fragment-index="4" style="color:var(--seen);"><i>y</i></th></tr></thead>
   <tbody>
-    <tr data-x="0" data-y="12"><td class="fragment" data-fragment-index="1">1</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-dist" data-fragment-index="6"></td><td class="fragment lk-lik" data-fragment-index="7"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">12</td></tr>
-    <tr data-x="0" data-y="8"><td class="fragment" data-fragment-index="1">2</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-dist" data-fragment-index="6"></td><td class="fragment lk-lik" data-fragment-index="7"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">8</td></tr>
-    <tr data-x="0" data-y="15"><td class="fragment" data-fragment-index="1">3</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-dist" data-fragment-index="6"></td><td class="fragment lk-lik" data-fragment-index="7"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">15</td></tr>
-    <tr data-x="1" data-y="20"><td class="fragment" data-fragment-index="1">4</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-dist" data-fragment-index="6"></td><td class="fragment lk-lik" data-fragment-index="7"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">20</td></tr>
-    <tr data-x="1" data-y="14"><td class="fragment" data-fragment-index="1">5</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-dist" data-fragment-index="6"></td><td class="fragment lk-lik" data-fragment-index="7"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">14</td></tr>
-    <tr data-x="1" data-y="17"><td class="fragment" data-fragment-index="1">6</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-dist" data-fragment-index="6"></td><td class="fragment lk-lik" data-fragment-index="7"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">17</td></tr>
-    <tr style="font-family:'Cambria Math', 'Times New Roman', serif; font-size:1.3em; line-height:1;"><td class="fragment" data-fragment-index="1">⋮</td><td class="fragment" data-fragment-index="2">⋮</td><td class="fragment" data-fragment-index="3">⋮</td><td class="fragment" data-fragment-index="5">⋮</td><td class="fragment" data-fragment-index="6">⋮</td><td class="fragment" data-fragment-index="7">⋮</td><td class="fragment" data-fragment-index="4">⋮</td></tr>
+    <tr data-x="0" data-y="48"><td class="fragment" data-fragment-index="1">1</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-sd" data-fragment-index="6"></td><td class="fragment lk-dist" data-fragment-index="7"></td><td class="fragment lk-lik" data-fragment-index="8"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">48</td></tr>
+    <tr data-x="0" data-y="39"><td class="fragment" data-fragment-index="1">2</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-sd" data-fragment-index="6"></td><td class="fragment lk-dist" data-fragment-index="7"></td><td class="fragment lk-lik" data-fragment-index="8"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">39</td></tr>
+    <tr data-x="0" data-y="57"><td class="fragment" data-fragment-index="1">3</td><td class="fragment" data-fragment-index="2">hit</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-sd" data-fragment-index="6"></td><td class="fragment lk-dist" data-fragment-index="7"></td><td class="fragment lk-lik" data-fragment-index="8"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">57</td></tr>
+    <tr data-x="1" data-y="62"><td class="fragment" data-fragment-index="1">4</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-sd" data-fragment-index="6"></td><td class="fragment lk-dist" data-fragment-index="7"></td><td class="fragment lk-lik" data-fragment-index="8"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">62</td></tr>
+    <tr data-x="1" data-y="51"><td class="fragment" data-fragment-index="1">5</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-sd" data-fragment-index="6"></td><td class="fragment lk-dist" data-fragment-index="7"></td><td class="fragment lk-lik" data-fragment-index="8"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">51</td></tr>
+    <tr data-x="1" data-y="58"><td class="fragment" data-fragment-index="1">6</td><td class="fragment" data-fragment-index="2">smashed</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment lk-mu" data-fragment-index="5"></td><td class="fragment lk-sd" data-fragment-index="6"></td><td class="fragment lk-dist" data-fragment-index="7"></td><td class="fragment lk-lik" data-fragment-index="8"></td><td class="fragment" data-fragment-index="4" style="color:var(--seen);">58</td></tr>
+    <tr style="font-family:'Cambria Math', 'Times New Roman', serif; font-size:1.3em; line-height:1;"><td class="fragment" data-fragment-index="1">⋮</td><td class="fragment" data-fragment-index="2">⋮</td><td class="fragment" data-fragment-index="3">⋮</td><td class="fragment" data-fragment-index="5">⋮</td><td class="fragment" data-fragment-index="6">⋮</td><td class="fragment" data-fragment-index="7">⋮</td><td class="fragment" data-fragment-index="8">⋮</td><td class="fragment" data-fragment-index="4">⋮</td></tr>
   </tbody>
 </table>
 </div>
 <div class="fragment" data-fragment-index="5" style="display:flex; gap:1.2em; justify-content:center; align-items:center; margin-top:.6em; font-size:.7em; color:var(--hidden); font-weight:700;">
   <label><i>b</i><sub>0</sub> = <input id="lk-b0" type="number" step="any" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
   <label><i>b</i><sub>1</sub> = <input id="lk-b1" type="number" step="any" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
-  <label><i>σ</i> = <input id="lk-s" type="number" step="any" min="0.1" value="9" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+  <label><i>σ</i> = <input id="lk-s" type="number" step="any" min="0.1" value="10" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
 </div>
 </div>
 <script>
@@ -768,9 +784,10 @@
         const x = +tr.dataset.x, y = +tr.dataset.y, mu = tr.querySelector('.lk-mu'), lk = tr.querySelector('.lk-lik'), ds = tr.querySelector('.lk-dist');
         const B0 = b0 === null ? '<i>b</i><sub>0</sub>' : fmt(b0), B1 = b1 === null ? '<i>b</i><sub>1</sub>' : fmt(b1);
         const m = b0 !== null && b1 !== null ? b0 + b1 * x : null;
-        mu.innerHTML = `<span style="color:var(--model);">${B0} + ${B1} · ${x}${m === null ? '' : ' = <b>' + fmt(m) + '</b>'}</span>`;
+        mu.innerHTML = `<span style="color:var(--model);">${B0} + ${B1} · <i>x</i>${m === null ? '' : ' = <b>' + fmt(m) + '</b>'}</span>`;
         const i = tr.querySelector('td').textContent.trim(), S = s === null ? '<i>σ</i>' : fmt(s);
-        ds.innerHTML = `<span style="color:var(--model);">Normal(${m === null ? `<i>μ</i><sub>${i}</sub>` : fmt(m)}, ${S})</span>`;
+        tr.querySelector('.lk-sd').innerHTML = `<span style="color:var(--model);">${S}</span>`;
+        ds.innerHTML = `<span style="color:var(--model);"><i>P</i>(${y} | Normal(${m === null ? `<i>μ</i>` : fmt(m)}, ${S}))</span>`;
         if (m === null || !(s > 0)) { lk.innerHTML = ''; return; }
         const d = Math.exp(-.5 * ((y - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
         lk.innerHTML = `<span style="color:var(--curve);">${d < .001 ? '&lt;0.001' : d.toFixed(3)}</span>`;
@@ -803,9 +820,9 @@
       <button id="l2-b0-up" class="demo-btn" style="white-space:nowrap; direction:ltr; background:var(--ink-soft);">b₀ ▶</button>
       <button id="l2-b0-down" class="demo-btn" style="white-space:nowrap; direction:ltr; background:var(--ink-soft);">◀ b₀</button>
     </div>
-    <input type="range" id="l2-b0" min="5" max="21" step="0.1" aria-label="b₀" style="position:absolute; left:57%; width:31%; top:13.5%; height:24px; margin:0; direction:ltr; accent-color:var(--ink-soft);">
+    <input type="range" id="l2-b0" min="0" max="200" step="1" aria-label="b₀" style="position:absolute; left:57%; width:31%; top:13.5%; height:24px; margin:0; direction:ltr; accent-color:var(--ink-soft);">
     <!-- b₁: הפס לכל גובה המפה, והכפתורים זה מעל זה מימין לאמצע שלו -->
-    <input type="range" id="l2-b1" min="-6" max="14" step="0.1" aria-label="b₁" style="position:absolute; left:90.5%; top:19.5%; height:67.1%; width:24px; margin:0; transform:translateX(-50%); writing-mode:vertical-lr; direction:rtl; accent-color:var(--ink-soft);">
+    <input type="range" id="l2-b1" min="-20" max="20" step="0.1" aria-label="b₁" style="position:absolute; left:90.5%; top:19.5%; height:67.1%; width:24px; margin:0; transform:translateX(-50%); writing-mode:vertical-lr; direction:rtl; accent-color:var(--ink-soft);">
     <div style="position:absolute; left:96.5%; top:53%; transform:translate(-50%, -50%); display:flex; flex-direction:column; gap:6px; font-size:.5em;">
       <button id="l2-b1-up" class="demo-btn" style="white-space:nowrap; background:var(--ink-soft);">b₁ ▲</button>
       <button id="l2-b1-down" class="demo-btn" style="white-space:nowrap; background:var(--ink-soft);">b₁ ▼</button>
@@ -819,16 +836,16 @@
     if (!svg || !V) return;
     const $ = id => document.getElementById(id);
     // אותו מנגנון כמו במפה של μ ו-σ (W5.V2), עם b₀ ו-b₁. σ ידוע לשם ההדגמה
-    const SD = V.SDK, yb = 355, yt = 80, Yd = v => yb - v / 50 * (yb - yt), axX = 64, bW = 92;
+    const SD = V.SDK, yb = 355, yt = 80, Yd = v => yb - v / 200 * (yb - yt), axX = 64, bW = 92;
     const G = [{ x0: 80, x1: 160, floor: 172, name: 'hit', d: V.G0 }, { x0: 290, x1: 370, floor: 382, name: 'smashed', d: V.G1 }];
-    const mX0 = 570, mX1 = 880, a0 = 5, a1 = 21, c0 = -6, c1 = 14;
+    const mX0 = 570, mX1 = 880, a0 = 0, a1 = 200, c0 = -20, c1 = 20;
     const MX = v => mX0 + (v - a0) / (a1 - a0) * (mX1 - mX0), SY = v => yb - (v - c0) / (c1 - c0) * (yb - yt);
     const GW = 220, GH = 200, cv = document.createElement('canvas'); cv.width = GW; cv.height = GH;
     const g = cv.getContext('2d');
     // כמה תצפיות מכל קבוצה מוצגות, ו-jitter קבוע לכל תצפית
     // מתחילים עם הנתונים בלבד; קליק (fragment) חושף את ההתפלגויות המשוערות
     const K0 = 5;
-    let k = K0, URL = '', TOP = 0, MG0 = [], MG1 = [], seen = new Map(), pb0 = 18, pb1 = -4;
+    let k = K0, URL = '', TOP = 0, MG0 = [], MG1 = [], seen = new Map(), pb0 = 80, pb1 = -10;
     const modelOn = () => document.getElementById('l2-model').checked;
     // הקליק במצגת (fragment) מסמן את התיבה, ואפשר גם לסמן אותה ביד
     const syncFrag = () => { const sec = svg.closest('section'); if (sec) document.getElementById('l2-model').checked = !!sec.querySelector('.fragment.visible'); draw(); };
@@ -868,10 +885,10 @@
         const P = pts => pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('');
         s += `<path d="${P(px)}L${mX1},${yb}L${mX0},${yb}Z" fill="var(--curve)" opacity=".14"/><path d="${P(px)}" fill="none" stroke="var(--curve)" stroke-width="2.5"/>
               <path d="${P(py)}L${mX0},${yb}L${mX0},${yt}Z" fill="var(--curve)" opacity=".14"/><path d="${P(py)}" fill="none" stroke="var(--curve)" stroke-width="2.5"/>`; }
-      [5, 10, 15, 20].forEach(v => { s += `<text x="${MX(v)}" y="${yb + 24}" text-anchor="middle" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
-      [-5, 0, 5, 10].forEach(v => { s += `<text x="${mX0 - 10}" y="${SY(v) + 5}" text-anchor="end" direction="ltr" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
+      [0, 50, 100, 150, 200].forEach(v => { s += `<text x="${MX(v)}" y="${yb + 24}" text-anchor="middle" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
+      [-20, -10, 0, 10, 20].forEach(v => { s += `<text x="${mX0 - 10}" y="${SY(v) + 5}" text-anchor="end" direction="ltr" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
       s += `<line x1="${mX0}" y1="${SY(0)}" x2="${mX1}" y2="${SY(0)}" stroke="var(--ink-faint)" stroke-dasharray="2 4"/>
-            <text x="${mX1 + 16}" y="${yb + 24}" text-anchor="middle" font-size="18" font-weight="700" fill="var(--hidden)">b₀</text>
+            <text x="${mX1 + 36}" y="${yb + 24}" text-anchor="middle" font-size="18" font-weight="700" fill="var(--hidden)">b₀</text>
             <text x="${mX0 - 50}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="18" font-weight="700" fill="var(--hidden)">b₁</text>`;
       if ($('l2-peak').checked && k) { const pa = mean(0), pc = mean(1) - mean(0);
         s += `<line x1="${MX(pa)}" y1="${yt}" x2="${MX(pa)}" y2="${yb}" stroke="var(--ink)" stroke-dasharray="5 5"/>
@@ -886,7 +903,7 @@
             <text x="${mX0 - 28}" y="${SY(pb1) + 5}" text-anchor="middle" direction="ltr" font-size="14" font-weight="700" fill="#fff">${pb1.toFixed(1)}</text>
             <circle cx="${MX(pb0)}" cy="${SY(pb1)}" r="9" fill="none" stroke="var(--hidden)" stroke-width="4"/>`;
       // ציר המהירות
-      [0, 10, 20, 30, 40, 50].forEach(v => { s += `<line x1="${axX}" y1="${Yd(v)}" x2="${G[1].floor + bW}" y2="${Yd(v)}" stroke="var(--rule)"/>
+      [0, 50, 100, 150, 200].forEach(v => { s += `<line x1="${axX}" y1="${Yd(v)}" x2="${G[1].floor + bW}" y2="${Yd(v)}" stroke="var(--rule)"/>
         <text x="${axX - 8}" y="${Yd(v) + 5}" text-anchor="end" direction="ltr" font-size="15" fill="var(--ink-soft)">${v}</text>`; });
       s += `<line x1="${axX}" y1="${yt}" x2="${axX}" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>
             <text x="16" y="${(yt + yb) / 2}" text-anchor="middle" direction="rtl" font-size="15" fill="var(--ink-soft)" transform="rotate(-90 16 ${(yt + yb) / 2})">הערכת המהירות (קמ"ש)</text>`;
@@ -895,11 +912,11 @@
       G.forEach((q, gi) => {
         const m = mu[gi], f = q.floor;
         let b = '', y0 = null, y1 = null;
-        for (let i = 0; i <= 120; i++) { const v = m - 3.2 * SD + i / 120 * 6.4 * SD; if (v < 0 || v > 50) continue; if (y0 === null) y0 = Yd(v); y1 = Yd(v); b += (b ? 'L' : 'M') + (f + Math.exp(-.5 * ((v - m) / SD) ** 2) * bW).toFixed(1) + ',' + Yd(v).toFixed(1); }
+        for (let i = 0; i <= 120; i++) { const v = m - 3.2 * SD + i / 120 * 6.4 * SD; if (v < 0 || v > 200) continue; if (y0 === null) y0 = Yd(v); y1 = Yd(v); b += (b ? 'L' : 'M') + (f + Math.exp(-.5 * ((v - m) / SD) ** 2) * bW).toFixed(1) + ',' + Yd(v).toFixed(1); }
         if (b && on) s += `<path d="M${f},${y0.toFixed(1)}${b.replace('M', 'L')}L${f},${y1.toFixed(1)}Z" fill="var(--model-bg)" stroke="none"/>
               <path d="${b}" fill="none" stroke="var(--model)" stroke-width="2.5"/>
               <line x1="${f}" y1="${y0}" x2="${f}" y2="${y1}" stroke="var(--ink)" stroke-width="3"/>`;
-        if (on && m >= 0 && m <= 50) s += `<line x1="${q.x0 - 8}" y1="${Yd(m)}" x2="${f + bW}" y2="${Yd(m)}" stroke="var(--model)" stroke-width="2" stroke-dasharray="6 5"/>`;
+        if (on && m >= 0 && m <= 200) s += `<line x1="${q.x0 - 8}" y1="${Yd(m)}" x2="${f + bW}" y2="${Yd(m)}" stroke="var(--model)" stroke-width="2" stroke-dasharray="6 5"/>`;
         if ($('l2-means').checked && k) s += `<line x1="${q.x0 - 8}" y1="${Yd(mean(gi))}" x2="${f + bW}" y2="${Yd(mean(gi))}" stroke="var(--seen)" stroke-width="2.5"/>`;
         s += `<text x="${(q.x0 + f + bW) / 2}" y="${yb + 26}" text-anchor="middle" direction="ltr" font-size="16" font-weight="700" fill="var(--ink)">${q.name}</text>
               ${on ? `<text x="${(q.x0 + f + bW) / 2}" y="${yb + 46}" text-anchor="middle" direction="ltr" font-size="14" fill="var(--model)">${gi ? 'μ = b₀ + b₁' : 'μ = b₀'}</text>` : ''}`;
@@ -923,10 +940,10 @@
       $('l2-five').disabled = $('l2-all').disabled = k >= V.n0;
     }
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), snap = v => Math.round(v * 2) / 2;
-    $('l2-b0-up').onclick = () => { pb0 = clamp(snap(pb0 + .5), a0, a1); draw(); };
-    $('l2-b0-down').onclick = () => { pb0 = clamp(snap(pb0 - .5), a0, a1); draw(); };
-    $('l2-b1-up').onclick = () => { pb1 = clamp(snap(pb1 + .5), c0, c1); draw(); };
-    $('l2-b1-down').onclick = () => { pb1 = clamp(snap(pb1 - .5), c0, c1); draw(); };
+    $('l2-b0-up').onclick = () => { pb0 = clamp(Math.round(pb0 / 5) * 5 + 5, a0, a1); draw(); };
+    $('l2-b0-down').onclick = () => { pb0 = clamp(Math.round(pb0 / 5) * 5 - 5, a0, a1); draw(); };
+    $('l2-b1-up').onclick = () => { pb1 = clamp(Math.round(pb1) + 1, c0, c1); draw(); };
+    $('l2-b1-down').onclick = () => { pb1 = clamp(Math.round(pb1) - 1, c0, c1); draw(); };
     $('l2-b0').oninput = () => { pb0 = +$('l2-b0').value; draw(); };
     $('l2-b1').oninput = () => { pb1 = +$('l2-b1').value; draw(); };
     svg.addEventListener('click', e => {
@@ -938,7 +955,7 @@
     $('l2-five').onclick = () => { k = Math.min(V.n0, k + 5); rebuild(); draw(); };
     $('l2-all').onclick = () => { k = V.n0; rebuild(); draw(); };
     ['l2-model', 'l2-peak', 'l2-means', 'l2-map', 'l2-marg'].forEach(id => $(id).onchange = draw);
-    $('l2-reset').onclick = () => { k = K0; pb0 = 18; pb1 = -4; seen = new Map(); ['l2-model', 'l2-peak', 'l2-means', 'l2-map', 'l2-marg'].forEach(id => $(id).checked = false); rebuild(); draw(); };
+    $('l2-reset').onclick = () => { k = K0; pb0 = 80; pb1 = -10; seen = new Map(); ['l2-model', 'l2-peak', 'l2-means', 'l2-map', 'l2-marg'].forEach(id => $(id).checked = false); rebuild(); draw(); };
     rebuild(); draw();
     const hook = () => { ['fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, ev => { if (ev.fragment && svg.closest('section').contains(ev.fragment)) syncFrag(); })); ['slidechanged', 'ready'].forEach(e => Reveal.on(e, draw)); };
     if (window.Reveal && Reveal.on) hook(); else window.addEventListener('load', () => { if (window.Reveal) hook(); draw(); });
@@ -975,7 +992,7 @@
     const W = 1000, H = 420, DPR = 2;
     cv.width = W * DPR; cv.height = H * DPR;
     // הרשת: b₀ ו-b₁ סביב השיא, וכל התצפיות. σ ידוע לשם ההדגמה, כמו במפה
-    const N = 40, A0 = 8.5, A1 = 17.5, C0 = -3.5, C1 = 11.5, SD = V.SDK;
+    const N = 40, A0 = 45, A1 = 55, C0 = -3, C1 = 13, SD = V.SDK;
     const b0 = i => A0 + i / N * (A1 - A0), b1 = j => C0 + j / N * (C1 - C0);
     const ll = (a, c) => { let s = 0; V.G0.forEach(y => s += (y - a) ** 2); V.G1.forEach(y => s += (y - a - c) ** 2); return -s / (2 * SD * SD) - V.n * Math.log(SD * Math.sqrt(2 * Math.PI)); };
     const LL = [], L = [];
@@ -1104,8 +1121,8 @@
         ctx.font = '700 18px Arial, sans-serif'; ctx.fillStyle = rgb(HID, al);
         ctx.fillText(name, m[0] + ox * 46, m[1] + oy * 46 + 6);
       }
-      axis([9, 11, 13, 15, 17], v => -1 + 2 * (v - A0) / (A1 - A0), 'b₀', true);
-      axis([-2, 0, 2, 4, 6, 8, 10], v => -1 + 2 * (v - C0) / (C1 - C0), 'b₁', false);
+      axis([46, 48, 50, 52, 54], v => -1 + 2 * (v - A0) / (A1 - A0), 'b₀', true);
+      axis([-2, 0, 2, 4, 6, 8, 10, 12], v => -1 + 2 * (v - C0) / (C1 - C0), 'b₁', false);
       text();
     }
     function text() {
@@ -1155,7 +1172,7 @@
   })();
 </script>
 <div class="demo-note">
-<p>כמו בשבוע שעבר, <span class="term">posterior</span> = <span class="term">prior</span> × <span class="term">likelihood</span> ÷ P(D), רק שעכשיו לכל זוג <span class="math inline">\((b_0, b_1)\)</span>. השאלה שלנו היא רק על ההבדל, <span class="math inline">\(b_1\)</span>, ולכן בסוף סוכמים על <span class="math inline">\(b_0\)</span>. לשם ההדגמה <span class="math inline">\(\sigma = 9\)</span> קמ”ש ידוע.</p>
+<p>כמו בשבוע שעבר, <span class="term">posterior</span> = <span class="term">prior</span> × <span class="term">likelihood</span> ÷ P(D), רק שעכשיו לכל זוג <span class="math inline">\((b_0, b_1)\)</span>. השאלה שלנו היא רק על ההבדל, <span class="math inline">\(b_1\)</span>, ולכן בסוף סוכמים על <span class="math inline">\(b_0\)</span>. לשם ההדגמה <span class="math inline">\(\sigma = 10\)</span> קמ”ש ידוע.</p>
 </div>
 </section>
 <section id="דיווח-bayesian-1" class="slide level2 example-slide">
@@ -1193,7 +1210,7 @@
     const curve = pts.map(([v, p], i) => (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(p).toFixed(1)).join('');
     const ci = pts.filter(([v]) => v >= a1 && v <= c1), area = ci.map(([v, p], i) => (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(p).toFixed(1)).join('') + `L${X(c1)},${yb}L${X(a1)},${yb}Z`;
     const yMax = P1.ps[P1.xs.findIndex(v => v >= m1)];
-    const Yb = v => yb - v / 50 * (yb - yt), cols = [{ c: 760, d: V.G0, j: V.JIT0, m: m0, P: P0, name: 'hit' }, { c: 900, d: V.G1, j: V.JIT1, m: mS, P: PS, name: 'smashed' }];
+    const Yb = v => yb - v / 200 * (yb - yt), cols = [{ c: 760, d: V.G0, j: V.JIT0, m: m0, P: P0, name: 'hit' }, { c: 900, d: V.G1, j: V.JIT1, m: mS, P: PS, name: 'smashed' }];
     const F = `font-family="Arial, Helvetica, sans-serif"`;
     let s = `<g ${F}>`;
     // (A)
@@ -1225,7 +1242,7 @@
     });
     s += `<line x1="${bx0}" y1="${yt - 10}" x2="${bx0}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>
       <line x1="${bx0}" y1="${yb}" x2="${965}" y2="${yb}" stroke="var(--ink)" stroke-width="1.3"/>`;
-    [0, 10, 20, 30, 40, 50].forEach(v => { s += `<line x1="${bx0 - 5}" y1="${Yb(v)}" x2="${bx0}" y2="${Yb(v)}" stroke="var(--ink)" stroke-width="1.3"/>
+    [0, 50, 100, 150, 200].forEach(v => { s += `<line x1="${bx0 - 5}" y1="${Yb(v)}" x2="${bx0}" y2="${Yb(v)}" stroke="var(--ink)" stroke-width="1.3"/>
       <text x="${bx0 - 9}" y="${Yb(v) + 5}" text-anchor="end" direction="ltr" font-size="14" fill="var(--ink)">${v}</text>`; });
     s += `<text x="${bx0 - 42}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="15" fill="var(--ink)" transform="rotate(-90 ${bx0 - 42} ${(yt + yb) / 2})">Speed estimate (km/h)</text>
       <text x="${(bx0 + 965) / 2}" y="${yb + 42}" text-anchor="middle" font-size="15" fill="var(--ink)">Condition</text>
@@ -1255,8 +1272,8 @@
 <div>
 <ul>
 <li class="fragment"><strong>Loftus ו-Palmer:</strong> מילה אחת בשאלה, hit או smashed, שינתה את המהירות שהנבדקים זכרו.</li>
-<li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x_1 = 0\)</span> לקבוצת הייחוס ו-<span class="math inline">\(x_1 = 1\)</span> לקבוצה השנייה.</li>
-<li class="fragment"><strong>המודל המייצר:</strong> <span class="math inline">\(y_i \sim \text{Normal}(b_0 + b_1 x_{1,i},\ \sigma)\)</span>. <span class="math inline">\(b_0\)</span> הוא הממוצע של hit, ו-<span class="math inline">\(b_1\)</span> הוא ההבדל.</li>
+<li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x = 0\)</span> לקבוצת הייחוס ו-<span class="math inline">\(x = 1\)</span> לקבוצה השנייה.</li>
+<li class="fragment"><strong>המודל המייצר:</strong> <span class="math inline">\(y_i \sim \text{Normal}(b_0 + b_1 x_i,\ \sigma)\)</span>. <span class="math inline">\(b_0\)</span> הוא הממוצע של hit, ו-<span class="math inline">\(b_1\)</span> הוא ההבדל.</li>
 <li class="fragment"><strong>likelihood:</strong> מפה של זוגות <span class="math inline">\((b_0, b_1)\)</span>. השיא בממוצעי הקבוצות, והמפה נוטה כי <span class="math inline">\(b_0\)</span> משותף לשתי הקבוצות.</li>
 <li class="fragment"><strong>Bayesian:</strong> <span class="term">posterior</span> ∝ <span class="term">prior</span> × <span class="term">likelihood</span> לכל זוג, ואז סוכמים על <span class="math inline">\(b_0\)</span> כדי לקבל את ה-<span class="term">posterior</span> של ההבדל.</li>
 <li class="fragment"><strong>דיווח:</strong> <span class="math inline">\(b_1\)</span> עם חציון, רווח אמינות 90% ו-pd, ואיור של הנתונים בשתי הקבוצות.</li>

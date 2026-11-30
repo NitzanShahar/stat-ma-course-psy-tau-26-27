@@ -337,7 +337,7 @@
   <ol>
     <li>מורידים מאתר הקורס את <span class="ui">W6_T3 נתוני Loftus.csv</span>, ופותחים ב-JASP (☰ ← <span class="ui">Open</span>).</li>
     <li>כל שורה היא נבדק. <span class="ui">condition</span> היא השאלה שקיבל, hit או smashed.</li>
-    <li><span class="ui">x1</span> הוא ה-dummy. 0 ל-hit, קבוצת הייחוס, ו-1 ל-smashed.</li>
+    <li><span class="ui">x</span> הוא ה-dummy. 0 ל-hit, קבוצת הייחוס, ו-1 ל-smashed.</li>
     <li><span class="ui">speed</span> היא הערכת המהירות בקמ"ש.</li>
     <li>בודקים סוגי משתנים. <span class="ui">condition</span> הוא <span class="ui">Nominal</span>, ו-<span class="ui">speed</span> הוא <span class="ui">Scale</span>.</li>
   </ol>
@@ -352,8 +352,8 @@
 <ul>
 <li class="fragment"><strong>כמו בשבוע 4:</strong> <span class="ui">Descriptives</span>, משתנה <span class="ui">speed</span>, ופיצול לפי <span class="ui">condition</span> (<span class="ui">Split</span>).</li>
 <li class="fragment"><strong>מסמנים גרף:</strong> box plot או raincloud לכל קבוצה.</li>
-<li class="fragment"><strong>מה הממוצע בכל קבוצה?</strong> <span class="fragment">hit 13.08, smashed 17.04.</span></li>
-<li class="fragment"><strong>מה סטיית התקן בכל קבוצה?</strong> <span class="fragment">8.41 ו-9.56. כמעט אותו פיזור.</span></li>
+<li class="fragment"><strong>מה הממוצע בכל קבוצה?</strong> <span class="fragment">hit 50.00, smashed 55.06.</span></li>
+<li class="fragment"><strong>מה סטיית התקן בכל קבוצה?</strong> <span class="fragment">9.96 ו-10.02. כמעט אותו פיזור.</span></li>
 </ul>
 </div>
 </div>
@@ -385,7 +385,7 @@
 <div>
 <ul>
 <li class="fragment"><strong>למה ההבדל שלילי?</strong> <span class="fragment">JASP מחסר את הקבוצה השנייה מהראשונה, לפי סדר האלף-בית. hit פחות smashed.</span></li>
-<li class="fragment"><strong>Mean Difference</strong> הוא אותו 3.96 קמ”ש מהשיעור, עם רווח סמך 95%.</li>
+<li class="fragment"><strong>Mean Difference</strong> הוא אותו 5.06 קמ”ש מהשיעור, עם רווח סמך 95%.</li>
 <li class="fragment"><strong>Cohen’s d</strong> הוא ההבדל חלקי סטיית התקן המשותפת, בלי יחידות.</li>
 </ul>
 </div>
@@ -404,11 +404,11 @@
 <div class="screen-steps">
   <ol>
     <li><span class="ui">Regression</span> ← <span class="ui">Linear Regression</span> (תחת Classical).</li>
-    <li><span class="ui">speed</span> אל <span class="ui">Dependent Variable</span>, ו-<span class="ui">x1</span> אל <span class="ui">Covariates</span>.</li>
+    <li><span class="ui">speed</span> אל <span class="ui">Dependent Variable</span>, ו-<span class="ui">x</span> אל <span class="ui">Covariates</span>.</li>
     <li>בטבלת <span class="ui">Coefficients</span> קוראים את השורות של <span class="ui">H₁</span>.</li>
-    <li><span class="ui">(Intercept)</span> הוא $b_0$, ו-<span class="ui">x1</span> הוא $b_1$.</li>
+    <li><span class="ui">(Intercept)</span> הוא <i>b</i><sub>0</sub>, ו-<span class="ui">x</span> הוא <i>b</i><sub>1</sub>.</li>
   </ol>
-  <img class="screen-shot" src="W6_T3 פלט רגרסיה.webp" alt="טבלת Coefficients של Linear Regression עם x1 (הדמיה)">
+  <img class="screen-shot" src="W6_T3 פלט רגרסיה.webp" alt="טבלת Coefficients של Linear Regression עם x (הדמיה)">
 </div>
 </section>
 <section id="אותו-מודל" class="slide level2">
@@ -416,9 +416,9 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">13.08, הממוצע של hit.</span></li>
-<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">3.96, ההבדל. הפעם חיובי, כי x1 = 1 הוא smashed.</span></li>
-<li class="fragment"><strong>השוו את t ו-p לפלט של ה-t-test.</strong> <span class="fragment"><span dir="ltr">t = 2.200</span> ו-<span dir="ltr">p = .030</span> בשניהם. t-test של שתי קבוצות הוא רגרסיה עם dummy אחד.</span></li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">50.00, הממוצע של hit.</span></li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">5.06, ההבדל. הפעם חיובי, כי x = 1 הוא smashed.</span></li>
+<li class="fragment"><strong>השוו את t ו-p לפלט של ה-t-test.</strong> <span class="fragment"><span dir="ltr">t = 2.533</span> ו-<span dir="ltr">p = .013</span> בשניהם. t-test של שתי קבוצות הוא רגרסיה עם dummy אחד.</span></li>
 </ul>
 </div>
 <div class="discuss fragment">
@@ -451,9 +451,9 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>δ הוא כמו ה-d של Cohen.</strong> החציון שלו כאן <span dir="ltr">−0.395</span>, כלומר hit נמוך מ-smashed.</li>
-<li class="fragment"><strong>כדי לחזור לקמ”ש</strong> מכפילים בסטיית התקן המשותפת, בערך 9 קמ”ש. <span class="fragment"><span dir="ltr">0.395 · 9.0 ≈ 3.6</span> קמ”ש.</span></li>
-<li class="fragment"><strong>למה פחות מ-3.96?</strong> <span class="fragment">ה-prior של JASP מרוכז סביב 0, ומושך את ההערכה מעט לכיוונו. בשיעור השתמשנו ב-prior אחיד.</span></li>
+<li class="fragment"><strong>δ הוא כמו ה-d של Cohen.</strong> החציון שלו כאן <span dir="ltr">−0.458</span>, כלומר hit נמוך מ-smashed.</li>
+<li class="fragment"><strong>כדי לחזור לקמ”ש</strong> מכפילים בסטיית התקן המשותפת, בערך 10 קמ”ש. <span class="fragment"><span dir="ltr">0.458 · 10.0 ≈ 4.6</span> קמ”ש.</span></li>
+<li class="fragment"><strong>למה פחות מ-5.06?</strong> <span class="fragment">ה-prior של JASP מרוכז סביב 0, ומושך את ההערכה מעט לכיוונו. בשיעור השתמשנו ב-prior אחיד.</span></li>
 </ul>
 </div>
 <div class="discuss fragment">
@@ -466,8 +466,8 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>בפלט של ה-t-test</strong>, שנו את רווח הסמך ל-90%, כמו בדיווח של השיעור. מה הגבולות? <span class="fragment">בערך 0.97 עד 6.95 קמ”ש, בערך מוחלט.</span></li>
-<li class="fragment"><strong>החליפו את קבוצת הייחוס.</strong> צרו עמודה חדשה, x2, שבה smashed = 0 ו-hit = 1, והריצו שוב את הרגרסיה. מה השתנה? <span class="fragment"><span class="math inline">\(b_0 = 17.04\)</span> ו-<span class="math inline">\(b_1 = -3.96\)</span>. אותו הבדל, סימן הפוך.</span></li>
+<li class="fragment"><strong>בפלט של ה-t-test</strong>, שנו את רווח הסמך ל-90%, כמו בדיווח של השיעור. מה הגבולות? <span class="fragment">בערך 1.74 עד 8.38 קמ”ש, בערך מוחלט.</span></li>
+<li class="fragment"><strong>החליפו את קבוצת הייחוס.</strong> צרו עמודה חדשה, x2, שבה smashed = 0 ו-hit = 1, והריצו שוב את הרגרסיה. מה השתנה? <span class="fragment"><span class="math inline">\(b_0 = 55.06\)</span> ו-<span class="math inline">\(b_1 = -5.06\)</span>. אותו הבדל, סימן הפוך.</span></li>
 <li class="fragment"><strong>כתבו הערה במחברת</strong> מתחת לכל ניתוח, במשפט אחד בעברית, ושמרו כ-<code>.jasp</code>.</li>
 </ul>
 </div>

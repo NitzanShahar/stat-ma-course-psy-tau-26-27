@@ -344,8 +344,8 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>קבוצת הייחוס</strong> מקבלת <span class="math inline">\(x_1 = 0\)</span>. ב-Loftus זו hit.</li>
-<li class="fragment"><strong>הקבוצה השנייה</strong> מקבלת <span class="math inline">\(x_1 = 1\)</span>. ב-Loftus זו smashed.</li>
+<li class="fragment"><strong>קבוצת הייחוס</strong> מקבלת <span class="math inline">\(x = 0\)</span>. ב-Loftus זו hit.</li>
+<li class="fragment"><strong>הקבוצה השנייה</strong> מקבלת <span class="math inline">\(x = 1\)</span>. ב-Loftus זו smashed.</li>
 <li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס.</li>
 <li class="fragment"><strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל בין הממוצע של הקבוצה השנייה לממוצע של קבוצת הייחוס.</li>
 </ul>
@@ -363,7 +363,7 @@
 <p>▼</p>
 </div>
 <div class="flow-node ltr">
-<p><span class="math display">\[\begin{aligned} y_i &amp;\sim \text{Normal}(\mu_i,\ \sigma) \\ \mu_i &amp;= b_0 + b_1 \cdot x_{1,i} \end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned} y_i &amp;\sim \text{Normal}(\mu_i,\ \sigma) \\ \mu_i &amp;= b_0 + b_1 \cdot x_i \end{aligned}\]</span></p>
 </div>
 <div class="flow-arrow">
 <p>▼</p>
@@ -377,33 +377,33 @@
 <section id="תרגיל-מהפרמטרים-אל-הטבלה" class="slide level2">
 <h2>תרגיל: מהפרמטרים אל הטבלה</h2>
 <div class="centered-content">
-<p>נניח שבטבע <span class="math inline">\(b_0 = 13\)</span>, <span class="math inline">\(b_1 = 4\)</span> ו-<span class="math inline">\(\sigma = 9\)</span>. השלימו את עמודת <span class="math inline">\(\mu\)</span>.</p>
+<p>נניח שבטבע <span class="math inline">\(b_0 = 50\)</span>, <span class="math inline">\(b_1 = 5\)</span> ו-<span class="math inline">\(\sigma = 10\)</span>. השלימו את עמודת <span class="math inline">\(\mu\)</span>.</p>
 
 <div dir="ltr" style="display:flex; justify-content:center; margin-top:.4em;">
 <table style="font-size:.7em; margin:0; direction:ltr; text-align:left;">
-  <thead><tr><th>Participant</th><th>Group</th><th>x<sub>1</sub></th><th style="color:var(--model);"><i>μ</i></th><th style="color:var(--seen);"><i>y</i></th></tr></thead>
+  <thead><tr><th>Participant</th><th>Group</th><th><i>x</i></th><th style="color:var(--model);"><i>μ</i></th><th style="color:var(--seen);"><i>y</i></th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);">13 + 4 · 0 = <b>13</b></span></td><td style="color:var(--seen);">9</td></tr>
-    <tr><td>2</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);">13 + 4 · 1 = <b>17</b></span></td><td style="color:var(--seen);">25</td></tr>
-    <tr><td>3</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);"><b>13</b></span></td><td style="color:var(--seen);">16</td></tr>
-    <tr><td>4</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);"><b>17</b></span></td><td style="color:var(--seen);">12</td></tr>
+    <tr><td>1</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);">50 + 5 · 0 = <b>50</b></span></td><td style="color:var(--seen);">41</td></tr>
+    <tr><td>2</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);">50 + 5 · 1 = <b>55</b></span></td><td style="color:var(--seen);">68</td></tr>
+    <tr><td>3</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);"><b>50</b></span></td><td style="color:var(--seen);">57</td></tr>
+    <tr><td>4</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);"><b>55</b></span></td><td style="color:var(--seen);">46</td></tr>
   </tbody>
 </table>
 </div>
 <div class="discuss fragment">
-<p><strong>ועכשיו:</strong> למה נבדק 4 נתן 12 ולא 17? מה במודל אחראי על הפער, ובאיזה פרמטר הוא תלוי?</p>
+<p><strong>ועכשיו:</strong> למה נבדק 4 נתן 46 ולא 55? מה במודל אחראי על הפער, ובאיזה פרמטר הוא תלוי?</p>
 </div>
 </div>
 </section>
 <section id="תרגיל-מהממוצעים-אל-הפרמטרים" class="slide level2">
 <h2>תרגיל: מהממוצעים אל הפרמטרים</h2>
 <div class="centered-content">
-<p>בנתוני השיעור הממוצע של hit הוא 13.08 קמ”ש, והממוצע של smashed הוא 17.04 קמ”ש.</p>
+<p>בנתוני השיעור הממוצע של hit הוא 50.00 קמ”ש, והממוצע של smashed הוא 55.06 קמ”ש.</p>
 <div>
 <ul>
-<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">13.08 קמ”ש, הממוצע של קבוצת הייחוס.</span></li>
-<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">17.04 פחות 13.08, כלומר 3.96 קמ”ש.</span></li>
-<li class="fragment"><strong>ואם קבוצת הייחוס הייתה smashed?</strong> <span class="fragment"><span class="math inline">\(b_0 = 17.04\)</span> ו-<span class="math inline">\(b_1 = -3.96\)</span>. אותו מודל, אותו הבדל, סימן הפוך.</span></li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">50.00 קמ”ש, הממוצע של קבוצת הייחוס.</span></li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">55.06 פחות 50.00, כלומר 5.06 קמ”ש.</span></li>
+<li class="fragment"><strong>ואם קבוצת הייחוס הייתה smashed?</strong> <span class="fragment"><span class="math inline">\(b_0 = 55.06\)</span> ו-<span class="math inline">\(b_1 = -5.06\)</span>. אותו מודל, אותו הבדל, סימן הפוך.</span></li>
 </ul>
 </div>
 </div>
@@ -420,13 +420,13 @@
 <h2>משפט הדיווח</h2>
 <div class="centered-content">
 <div class="soft-card" style="max-width:88%; margin-inline:auto;">
-  <p class="ltr" lang="en" style="text-align:left; font-family:'Times New Roman', serif;"><i>Smashed</i> raised the speed estimates by b<sub>1</sub> = 3.96 km/h (posterior median, 90% CI [0.97, 6.95]), and the probability that the difference was positive was 98.5% (pd).</p>
+  <p class="ltr" lang="en" style="text-align:left; font-family:'Times New Roman', serif;"><i>Smashed</i> raised the speed estimates by b<sub>1</sub> = 5.06 km/h (posterior median, 90% CI [1.74, 8.38]), and the probability that the difference was positive was 99.4% (pd).</p>
 </div>
 <div>
 <ul>
-<li class="fragment"><strong>כמה גדול ההבדל, ובאילו יחידות?</strong> <span class="fragment">בערך 4 קמ”ש. החציון של ה-posterior של <span class="math inline">\(b_1\)</span>.</span></li>
-<li class="fragment"><strong>מה אומר רווח האמינות?</strong> <span class="fragment">יש 90% סיכוי שההבדל נמצא בין 0.97 ל-6.95 קמ”ש, בהינתן הנתונים וה-prior.</span></li>
-<li class="fragment"><strong>מה אומר pd?</strong> <span class="fragment">98.5% מה-posterior של <span class="math inline">\(b_1\)</span> נמצא מעל 0. כמעט בטוח שהכיוון חיובי.</span></li>
+<li class="fragment"><strong>כמה גדול ההבדל, ובאילו יחידות?</strong> <span class="fragment">בערך 5 קמ”ש. החציון של ה-posterior של <span class="math inline">\(b_1\)</span>.</span></li>
+<li class="fragment"><strong>מה אומר רווח האמינות?</strong> <span class="fragment">יש 90% סיכוי שההבדל נמצא בין 1.74 ל-8.38 קמ”ש, בהינתן הנתונים וה-prior.</span></li>
+<li class="fragment"><strong>מה אומר pd?</strong> <span class="fragment">99.4% מה-posterior של <span class="math inline">\(b_1\)</span> נמצא מעל 0. כמעט בטוח שהכיוון חיובי.</span></li>
 <li class="fragment"><strong>האם ההבדל חשוב?</strong> <span class="fragment">את זה המספרים לא אומרים. זו שאלה לקהילה, ביחידות של קמ”ש.</span></li>
 </ul>
 </div>
@@ -461,7 +461,7 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>אותם ממוצעים, אבל <span class="math inline">\(\sigma\)</span> כפול</strong>, 18 קמ”ש במקום 9. מה יקרה ל-posterior של <span class="math inline">\(b_1\)</span>? <span class="fragment">רחב יותר. החציון כמעט לא זז, ורווח האמינות מתרחב.</span></li>
+<li class="fragment"><strong>אותם ממוצעים, אבל <span class="math inline">\(\sigma\)</span> כפול</strong>, 20 קמ”ש במקום 10. מה יקרה ל-posterior של <span class="math inline">\(b_1\)</span>? <span class="fragment">רחב יותר. החציון כמעט לא זז, ורווח האמינות מתרחב.</span></li>
 <li class="fragment"><strong>אותם ממוצעים ואותו פיזור, אבל פי ארבעה נבדקים</strong> בכל קבוצה. <span class="fragment">ה-posterior צר בערך פי שניים.</span></li>
 <li class="fragment"><strong>prior ספקני</strong>, שמרוכז סביב הבדל של 0. <span class="fragment">החציון זז מעט לכיוון 0. עם 100 נבדקים ההשפעה קטנה.</span></li>
 </ul>
@@ -472,7 +472,7 @@
 <h2>מה לזכור</h2>
 <div>
 <ul>
-<li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x_1 = 0\)</span> לקבוצת הייחוס, <span class="math inline">\(x_1 = 1\)</span> לקבוצה השנייה.</li>
+<li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x = 0\)</span> לקבוצת הייחוס, <span class="math inline">\(x = 1\)</span> לקבוצה השנייה.</li>
 <li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס, ו-<strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל, ביחידות של המשתנה הנמדד.</li>
 <li class="fragment"><strong>הדיווח:</strong> חציון, רווח אמינות 90% ו-pd של <span class="math inline">\(b_1\)</span>, עם איור של הנתונים.</li>
 <li class="fragment"><strong><span class="math inline">\(\sigma\)</span> גדול</strong> מרחיב את ה-posterior, <strong>יותר נבדקים</strong> מצרים אותו.</li>
