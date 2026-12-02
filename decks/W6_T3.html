@@ -328,147 +328,99 @@
   <p class="practice-label">תרגול</p>
   <h1 class="title">עבודה עם JASP: הבדל בין שתי קבוצות</h1>
   <div class="title-rule"></div>
-  <p class="subtitle">t-test, רגרסיה עם dummy, ו-t-test Bayesian על נתוני Loftus</p>
+  <p class="subtitle">רגרסיה לינארית Bayesian, וה-posterior של ההבדל</p>
   <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
 <section id="הנתונים" class="slide level2">
 <h2>הנתונים</h2>
 <div class="screen-steps">
   <ol>
-    <li>מורידים מאתר הקורס את <span class="ui">W6_T3 נתוני Loftus.csv</span>, ופותחים ב-JASP (☰ ← <span class="ui">Open</span>).</li>
-    <li>כל שורה היא נבדק. <span class="ui">condition</span> היא השאלה שקיבל, hit או smashed.</li>
-    <li><span class="ui">x</span> הוא ה-dummy. 0 ל-hit, קבוצת הייחוס, ו-1 ל-smashed.</li>
-    <li><span class="ui">speed</span> היא הערכת המהירות בקמ"ש.</li>
-    <li>בודקים סוגי משתנים. <span class="ui">condition</span> הוא <span class="ui">Nominal</span>, ו-<span class="ui">speed</span> הוא <span class="ui">Scale</span>.</li>
+    <li>מורידים מאתר הקורס את <span class="ui">W6_K1 נתוני הכיתה.csv</span>, ופותחים ב-JASP (☰ ← <span class="ui">Open</span>).</li>
+    <li>כל שורה היא סטודנט מהכיתה. <span class="ui">condition</span> היא השאלה שקיבל, hit או smashed.</li>
+    <li><span class="ui">speed_kmh</span> היא הערכת המהירות בקמ"ש.</li>
+    <li>עדיין אין עמודת dummy. בשקף הבא הופכים את <span class="ui">condition</span> ל-0 ו-1.</li>
   </ol>
-  <img class="screen-shot" src="W6_T3 מסך נתונים.webp" alt="טבלת הנתונים של Loftus ב-JASP (הדמיה)">
+  <img class="screen-shot" src="W6_T3 נתונים ב-JASP.webp" alt="טבלת נתונים ב-JASP עם העמודות StartDate, speed_kmh, realism ו-condition">
 </div>
-<p><span class="demo-note">המסכים במצגת הם הדמיה של JASP, והמספרים חושבו מאותם נתונים. ב-JASP עצמו המסך יכול להיראות מעט אחרת.</span></p>
 </section>
 <section id="קודם-מסתכלים" class="slide level2">
 <h2>קודם מסתכלים</h2>
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>כמו בשבוע 4:</strong> <span class="ui">Descriptives</span>, משתנה <span class="ui">speed</span>, ופיצול לפי <span class="ui">condition</span> (<span class="ui">Split</span>).</li>
-<li class="fragment"><strong>מסמנים גרף:</strong> box plot או raincloud לכל קבוצה.</li>
-<li class="fragment"><strong>מה הממוצע בכל קבוצה?</strong> <span class="fragment">hit 50.00, smashed 55.06.</span></li>
-<li class="fragment"><strong>מה סטיית התקן בכל קבוצה?</strong> <span class="fragment">9.96 ו-10.02. כמעט אותו פיזור.</span></li>
+<li class="fragment"><strong>כמו בשבוע 4:</strong> <span class="ui">Descriptives</span>, משתנה <span class="ui">speed_kmh</span>, ופיצול לפי <span class="ui">condition</span> (<span class="ui">Split</span>).</li>
+<li class="fragment"><strong>מה הממוצע בכל קבוצה?</strong> <span class="fragment">hit 52.73, smashed 61.15.</span></li>
+<li class="fragment"><strong>מה סטיית התקן בכל קבוצה?</strong> <span class="fragment">13.48 ו-22.00. ב-smashed הפיזור גדול יותר.</span></li>
 </ul>
 </div>
 </div>
 </section>
-<section id="שלוש-דרכים-לאותו-הבדל" class="slide level2 part-gate">
-<h2>שלוש דרכים לאותו הבדל</h2>
-<div class="gate">
-  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span></div>
-  <div class="gate-title">t-test של Student</div>
-  <div class="gate-why">הניתוח השכיחותני המוכר, והמספרים שבו</div>
-</div>
-</section>
-<section id="independent-samples-t-test" class="slide level2">
-<h2>Independent Samples T-Test</h2>
+<section id="קידוד-dummy-ב-jasp" class="slide level2">
+<h2>קידוד dummy ב-JASP</h2>
 <div class="screen-steps">
   <ol>
-    <li><span class="ui">T-Tests</span> ← <span class="ui">Independent Samples T-Test</span> (תחת Classical).</li>
-    <li><span class="ui">speed</span> אל <span class="ui">Dependent Variables</span>, ו-<span class="ui">condition</span> אל <span class="ui">Grouping Variable</span>.</li>
-    <li>מסמנים <span class="ui">Location parameter</span>. זה ההבדל בין הממוצעים, בקמ"ש.</li>
-    <li>מסמנים גם <span class="ui">Effect size</span>, <span class="ui">Descriptives</span> ו-<span class="ui">Raincloud plots</span>.</li>
+    <li>לוחצים פעמיים על כותרת העמודה <span class="ui">condition</span>.</li>
+    <li>בלשונית <span class="ui">Label editor</span>, בעמודה <span class="ui">Value</span>, מחליפים את הערכים. 0 ל-hit, קבוצת הייחוס, ו-1 ל-smashed. ה-<span class="ui">Label</span> נשאר.</li>
   </ol>
-  <img class="screen-shot" src="W6_T3 מסך t-test.webp" alt="חלון האפשרויות של Independent Samples T-Test (הדמיה)">
+  <img class="screen-shot" src="W6_T3 קידוד dummy.webp" alt="ה-Label editor של JASP: ל-Hit כבר הוקצה הערך 0, ו-Smash עדיין בלי ערך מספרי">
 </div>
+<p><span class="demo-note">בצילום, Hit כבר קיבל את הערך 0, ו-Smash עוד מחכה ל-1.</span></p>
 </section>
-<section id="הפלט" class="slide level2">
-<h2>הפלט</h2>
-<div class="centered-content">
-<img class="screen-shot" src="W6_T3 פלט t-test.webp" alt="פלט Independent Samples T-Test (הדמיה)" style="max-height:330px;">
-<div>
-<ul>
-<li class="fragment"><strong>למה ההבדל שלילי?</strong> <span class="fragment">JASP מחסר את הקבוצה השנייה מהראשונה, לפי סדר האלף-בית. hit פחות smashed.</span></li>
-<li class="fragment"><strong>Mean Difference</strong> הוא אותו 5.06 קמ”ש מהשיעור, עם רווח סמך 95%.</li>
-<li class="fragment"><strong>Cohen’s d</strong> הוא ההבדל חלקי סטיית התקן המשותפת, בלי יחידות.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="רגרסיה-עם-dummy" class="slide level2 part-gate">
-<h2>רגרסיה עם dummy</h2>
-<div class="gate">
-  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span></div>
-  <div class="gate-title">רגרסיה עם dummy</div>
-  <div class="gate-why">אותו הבדל, במודל של השיעור</div>
-</div>
-</section>
-<section id="linear-regression" class="slide level2">
-<h2>Linear Regression</h2>
+<section id="איפה-הרגרסיה" class="slide level2">
+<h2>איפה הרגרסיה</h2>
 <div class="screen-steps">
   <ol>
-    <li><span class="ui">Regression</span> ← <span class="ui">Linear Regression</span> (תחת Classical).</li>
-    <li><span class="ui">speed</span> אל <span class="ui">Dependent Variable</span>, ו-<span class="ui">x</span> אל <span class="ui">Covariates</span>.</li>
-    <li>בטבלת <span class="ui">Coefficients</span> קוראים את השורות של <span class="ui">H₁</span>.</li>
-    <li><span class="ui">(Intercept)</span> הוא <i>b</i><sub>0</sub>, ו-<span class="ui">x</span> הוא <i>b</i><sub>1</sub>.</li>
+    <li>בסרגל העליון לוחצים על <span class="ui">Regression</span>.</li>
+    <li>בתפריט יש שני חלקים. בוחרים את התחתון, <span class="ui">Bayesian</span>.</li>
+    <li>תחתיו לוחצים על <span class="ui">Linear Regression</span>.</li>
   </ol>
-  <img class="screen-shot" src="W6_T3 פלט רגרסיה.webp" alt="טבלת Coefficients של Linear Regression עם x (הדמיה)">
+  <img class="screen-shot" src="W6_T3 תפריט רגרסיה.webp" alt="התפריט Regression ב-JASP, עם Linear Regression תחת Bayesian">
 </div>
 </section>
-<section id="אותו-מודל" class="slide level2">
-<h2>אותו מודל</h2>
-<div class="centered-content">
-<div>
-<ul>
-<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">50.00, הממוצע של hit.</span></li>
-<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">5.06, ההבדל. הפעם חיובי, כי x = 1 הוא smashed.</span></li>
-<li class="fragment"><strong>השוו את t ו-p לפלט של ה-t-test.</strong> <span class="fragment"><span dir="ltr">t = 2.533</span> ו-<span dir="ltr">p = .013</span> בשניהם. t-test של שתי קבוצות הוא רגרסיה עם dummy אחד.</span></li>
-</ul>
-</div>
-<div class="discuss fragment">
-<p><strong>שאלה לכיתה:</strong> ומה זה <span class="ui">H₀</span> בטבלה? איזה מספר מופיע שם בתור <span class="ui">(Intercept)</span>, ולמה?</p>
-</div>
-</div>
-</section>
-<section id="t-test-bayesian" class="slide level2 part-gate">
-<h2>t-test Bayesian</h2>
-<div class="gate">
-  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span></div>
-  <div class="gate-title">t-test Bayesian</div>
-  <div class="gate-why">posterior של ההבדל, ביחידות של סטיית תקן</div>
-</div>
-</section>
-<section id="bayesian-independent-samples-t-test" class="slide level2">
-<h2>Bayesian Independent Samples T-Test</h2>
+<section id="המשתנים" class="slide level2">
+<h2>המשתנים</h2>
 <div class="screen-steps">
   <ol>
-    <li><span class="ui">T-Tests</span> ← <span class="ui">Independent Samples T-Test</span> (תחת Bayesian).</li>
-    <li>אותם משתנים כמו קודם.</li>
-    <li><span class="ui">Plots</span> ← <span class="ui">Prior and posterior</span>.</li>
-    <li>ה-prior של JASP הוא על δ, ההבדל חלקי סטיית התקן, ולא על ההבדל בקמ"ש.</li>
+    <li><span class="ui">speed_kmh</span> אל <span class="ui">Dependent Variable</span>.</li>
+    <li><span class="ui">condition</span> אל <span class="ui">Covariates</span>.</li>
   </ol>
-  <img class="screen-shot" src="W6_T3 פלט Bayesian.webp" alt="פלט Bayesian Independent Samples T-Test עם גרף prior ו-posterior של δ (הדמיה)">
+  <img class="screen-shot" src="W6_T3 משתנים.webp" alt="התיבות Dependent Variable ו-Covariates (בדוגמה: y ו-group_dummy)" style="max-height:220px;">
+</div>
+<p><span class="demo-note">בצילום המסך המשתנים נקראים y ו-group_dummy. אצלכם הם speed_kmh ו-condition.</span></p>
+</section>
+<section id="מה-מבקשים-לראות" class="slide level2">
+<h2>מה מבקשים לראות</h2>
+<div class="screen-steps">
+  <ol>
+    <li>תחת <span class="ui">Output</span> מסמנים <span class="ui">Posterior summary</span>.</li>
+    <li>ב-<span class="ui">Credible interval</span> כותבים 90, כמו בדיווח של השיעור.</li>
+    <li>תחת <span class="ui">Plots</span> מסמנים <span class="ui">Marginal posterior distributions</span>.</li>
+  </ol>
+  <img class="screen-shot" src="W6_T3 אפשרויות פלט.webp" alt="האפשרויות תחת Output: Posterior summary, Model averaged, Credible interval" style="max-height:330px;">
 </div>
 </section>
-<section id="בחזרה-לקמש" class="slide level2">
-<h2>בחזרה לקמ”ש</h2>
-<div class="centered-content">
+<section id="קוראים-את-ה-posterior" class="slide level2">
+<h2>קוראים את ה-posterior</h2>
+<img class="screen-shot" src="W6_T3 posterior.webp" alt="Marginal Posterior Distributions: עקומה ל-Intercept ועקומה ל-group_dummy (נתונים אחרים)" style="max-height:300px;">
 <div>
 <ul>
-<li class="fragment"><strong>δ הוא כמו ה-d של Cohen.</strong> החציון שלו כאן <span dir="ltr">−0.458</span>, כלומר hit נמוך מ-smashed.</li>
-<li class="fragment"><strong>כדי לחזור לקמ”ש</strong> מכפילים בסטיית התקן המשותפת, בערך 10 קמ”ש. <span class="fragment"><span dir="ltr">0.458 · 10.0 ≈ 4.6</span> קמ”ש.</span></li>
-<li class="fragment"><strong>למה פחות מ-5.06?</strong> <span class="fragment">ה-prior של JASP מרוכז סביב 0, ומושך את ההערכה מעט לכיוונו. בשיעור השתמשנו ב-prior אחיד.</span></li>
+<li class="fragment"><strong>העקומה של <span class="ui">Intercept</span> היא <span class="math inline">\(b_0\)</span></strong>, הממוצע של קבוצת הייחוס.</li>
+<li class="fragment"><strong>העקומה של <span class="ui">condition</span> היא <span class="math inline">\(b_1\)</span></strong>, ההבדל בין הקבוצות בקמ”ש. זה ה-posterior שחיפשנו.</li>
+<li class="fragment"><strong>הקו שמעל העקומה</strong> הוא רווח האמינות, והמספרים בקצותיו הם גבולותיו.</li>
 </ul>
 </div>
-<div class="discuss fragment">
-<p><strong>שאלה לכיתה:</strong> בדף ההיסטוריה Kruschke מעדיף לדווח ביחידות של העולם. מה הייתם כותבים בדוח, את δ או את ההבדל בקמ”ש? ומה צריך כדי לעבור מאחד לשני?</p>
-</div>
-</div>
+<p><span class="demo-note">הגרף מנתונים אחרים, ושם ה-dummy נקרא group_dummy.</span></p>
 </section>
 <section id="עכשיו-אתם" class="slide level2">
 <h2>עכשיו אתם</h2>
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>בפלט של ה-t-test</strong>, שנו את רווח הסמך ל-90%, כמו בדיווח של השיעור. מה הגבולות? <span class="fragment">בערך 1.74 עד 8.38 קמ”ש, בערך מוחלט.</span></li>
-<li class="fragment"><strong>החליפו את קבוצת הייחוס.</strong> צרו עמודה חדשה, x2, שבה smashed = 0 ו-hit = 1, והריצו שוב את הרגרסיה. מה השתנה? <span class="fragment"><span class="math inline">\(b_0 = 55.06\)</span> ו-<span class="math inline">\(b_1 = -5.06\)</span>. אותו הבדל, סימן הפוך.</span></li>
-<li class="fragment"><strong>כתבו הערה במחברת</strong> מתחת לכל ניתוח, במשפט אחד בעברית, ושמרו כ-<code>.jasp</code>.</li>
+<li class="fragment"><strong>הריצו על נתוני הכיתה</strong> ומצאו את ה-posterior של <span class="math inline">\(b_1\)</span>.</li>
+<li class="fragment"><strong>איפה השיא שלו?</strong> השוו להבדל בין הממוצעים, 8.42 קמ”ש.</li>
+<li class="fragment"><strong>מה רווח האמינות 90%?</strong> האם 0 בתוכו?</li>
+<li class="fragment"><strong>ומה <span class="math inline">\(b_0\)</span>?</strong> השוו לממוצע של hit.</li>
+<li class="fragment"><strong>כתבו הערה במחברת</strong> מתחת לניתוח, במשפט אחד בעברית, ושמרו כ-<code>.jasp</code>.</li>
 </ul>
 </div>
 </div>
@@ -477,10 +429,11 @@
 <h2>מה לזכור</h2>
 <div>
 <ul>
-<li class="fragment"><strong>t-test של Student</strong> נותן את ההבדל בקמ”ש (<span class="ui">Location parameter</span>), עם רווח סמך.</li>
-<li class="fragment"><strong>רגרסיה עם dummy</strong> נותנת את אותו הבדל בתור <span class="math inline">\(b_1\)</span>, ואותם t ו-p.&nbsp;זה אותו מודל.</li>
-<li class="fragment"><strong>ה-t-test Bayesian של JASP</strong> מדווח על δ, ביחידות של סטיית תקן. כדי לחזור לקמ”ש מכפילים בסטיית התקן.</li>
-<li class="fragment"><strong>בודקים את הסימן:</strong> מי קבוצת הייחוס, ומה מחסרים ממה.</li>
+<li class="fragment"><span class="ui">Regression</span> ← <span class="ui">Bayesian</span> ← <span class="ui">Linear Regression</span>.</li>
+<li class="fragment">קידוד dummy: <span class="ui">Label editor</span>, ערכים 0 ו-1 ב-<span class="ui">Value</span>.</li>
+<li class="fragment">המשתנה התלוי ל-<span class="ui">Dependent Variable</span>, ה-dummy ל-<span class="ui">Covariates</span>.</li>
+<li class="fragment"><span class="ui">Posterior summary</span> ו-<span class="ui">Marginal posterior distributions</span>.</li>
+<li class="fragment">ה-posterior של ה-dummy הוא ההבדל בין הקבוצות, ביחידות של המשתנה התלוי.</li>
 </ul>
 </div>
 <div class="footer footer-default">
