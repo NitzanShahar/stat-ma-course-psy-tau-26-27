@@ -334,22 +334,9 @@
 <section id="המודל" class="slide level2 part-gate">
 <h2>המודל</h2>
 <div class="gate">
-  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-dots"><span class="now"></span><span class="later"></span></div>
   <div class="gate-title">המודל המייצר של שתי קבוצות</div>
   <div class="gate-why">ממוצע לכל קבוצה, במשוואה אחת</div>
-</div>
-</section>
-<section id="dummy-coding" class="slide level2">
-<h2>Dummy coding</h2>
-<div class="centered-content">
-<div>
-<ul>
-<li class="fragment"><strong>קבוצת הייחוס</strong> מקבלת <span class="math inline">\(x = 0\)</span>. ב-Loftus זו hit.</li>
-<li class="fragment"><strong>הקבוצה השנייה</strong> מקבלת <span class="math inline">\(x = 1\)</span>. ב-Loftus זו smashed.</li>
-<li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס.</li>
-<li class="fragment"><strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל בין הממוצע של הקבוצה השנייה לממוצע של קבוצת הייחוס.</li>
-</ul>
-</div>
 </div>
 </section>
 <section id="המודל-המייצר" class="slide level2">
@@ -374,6 +361,19 @@
 </div>
 </div>
 </section>
+<section id="dummy-coding" class="slide level2">
+<h2>Dummy coding</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>קבוצת הייחוס</strong> מקבלת <span class="math inline">\(x = 0\)</span>. ב-Loftus זו hit.</li>
+<li class="fragment"><strong>הקבוצה השנייה</strong> מקבלת <span class="math inline">\(x = 1\)</span>. ב-Loftus זו smashed.</li>
+<li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס.</li>
+<li class="fragment"><strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל בין הממוצע של הקבוצה השנייה לממוצע של קבוצת הייחוס.</li>
+</ul>
+</div>
+</div>
+</section>
 <section id="תרגיל-מהפרמטרים-אל-הטבלה" class="slide level2">
 <h2>תרגיל: מהפרמטרים אל הטבלה</h2>
 <div class="centered-content">
@@ -383,35 +383,47 @@
 <table style="font-size:.7em; margin:0; direction:ltr; text-align:left;">
   <thead><tr><th>Participant</th><th>Group</th><th><i>x</i></th><th style="color:var(--model);"><i>μ</i></th><th style="color:var(--seen);"><i>y</i></th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);">50 + 5 · 0 = <b>50</b></span></td><td style="color:var(--seen);">41</td></tr>
-    <tr><td>2</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);">50 + 5 · 1 = <b>55</b></span></td><td style="color:var(--seen);">68</td></tr>
-    <tr><td>3</td><td>hit</td><td>0</td><td><span class="fragment" style="color:var(--model);"><b>50</b></span></td><td style="color:var(--seen);">57</td></tr>
-    <tr><td>4</td><td>smashed</td><td>1</td><td><span class="fragment" style="color:var(--model);"><b>55</b></span></td><td style="color:var(--seen);">46</td></tr>
+    <tr><td>1</td><td>hit</td><td>0</td><td><span class="fragment" data-fragment-index="1" style="color:var(--model);">50 + 5 · 0 = <b>50</b></span></td><td style="color:var(--seen); white-space:nowrap;">41<span class="fragment" data-fragment-index="5"> ∼ Normal(50, 10)</span></td></tr>
+    <tr><td>2</td><td>smashed</td><td>1</td><td><span class="fragment" data-fragment-index="2" style="color:var(--model);">50 + 5 · 1 = <b>55</b></span></td><td style="color:var(--seen); white-space:nowrap;">68<span class="fragment" data-fragment-index="5"> ∼ Normal(55, 10)</span></td></tr>
+    <tr><td>3</td><td>hit</td><td>0</td><td><span class="fragment" data-fragment-index="3" style="color:var(--model);"><b>50</b></span></td><td style="color:var(--seen); white-space:nowrap;">57<span class="fragment" data-fragment-index="5"> ∼ Normal(50, 10)</span></td></tr>
+    <tr><td>4</td><td>smashed</td><td>1</td><td><span class="fragment" data-fragment-index="4" style="color:var(--model);"><b>55</b></span></td><td style="color:var(--seen); white-space:nowrap;">46<span class="fragment" data-fragment-index="5"> ∼ Normal(55, 10)</span></td></tr>
   </tbody>
 </table>
 </div>
-<div class="discuss fragment">
+<div class="discuss fragment" data-fragment-index="6">
 <p><strong>ועכשיו:</strong> למה נבדק 4 נתן 46 ולא 55? מה במודל אחראי על הפער, ובאיזה פרמטר הוא תלוי?</p>
 </div>
 </div>
 </section>
-<section id="תרגיל-מהממוצעים-אל-הפרמטרים" class="slide level2">
-<h2>תרגיל: מהממוצעים אל הפרמטרים</h2>
+<section id="הערך-האמיתי-וה-posterior" class="slide level2">
+<h2>הערך האמיתי וה-posterior</h2>
 <div class="centered-content">
-<p>בנתוני השיעור הממוצע של hit הוא 50.00 קמ”ש, והממוצע של smashed הוא 55.06 קמ”ש.</p>
-<div>
-<ul>
-<li class="fragment"><strong>מה <span class="math inline">\(b_0\)</span>?</strong> <span class="fragment">50.00 קמ”ש, הממוצע של קבוצת הייחוס.</span></li>
-<li class="fragment"><strong>מה <span class="math inline">\(b_1\)</span>?</strong> <span class="fragment">55.06 פחות 50.00, כלומר 5.06 קמ”ש.</span></li>
-<li class="fragment"><strong>ואם קבוצת הייחוס הייתה smashed?</strong> <span class="fragment"><span class="math inline">\(b_0 = 55.06\)</span> ו-<span class="math inline">\(b_1 = -5.06\)</span>. אותו מודל, אותו הבדל, סימן הפוך.</span></li>
-</ul>
-</div>
+<div dir="ltr" style="display:flex; justify-content:center;"><svg viewbox="0 0 1000 360" style="width:100%; max-width:1000px; direction:ltr;" xmlns="http://www.w3.org/2000/svg">
+
+<text direction="rtl" style="unicode-bidi:isolate;" x="220" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="var(--hidden)">b₀ · פרמטר ה-μ</text>
+<line x1="40" y1="290" x2="400" y2="290" stroke="#5a6572" stroke-width="1.5"></line>
+<g class="fragment" data-fragment-index="1"><line x1="40.0" y1="290" x2="40.0" y2="296" stroke="#5a6572"></line><text x="40.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">0</text><line x1="130.0" y1="290" x2="130.0" y2="296" stroke="#5a6572"></line><text x="130.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">50</text><line x1="220.0" y1="290" x2="220.0" y2="296" stroke="#5a6572"></line><text x="220.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">100</text><line x1="310.0" y1="290" x2="310.0" y2="296" stroke="#5a6572"></line><text x="310.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">150</text><line x1="400.0" y1="290" x2="400.0" y2="296" stroke="#5a6572"></line><text x="400.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">200</text><text direction="rtl" style="unicode-bidi:isolate;" x="220" y="342" text-anchor="middle" font-size="16" fill="#5a6572">קמ"ש</text></g>
+<g class="fragment" data-fragment-index="2"><g class="fragment fade-out" data-fragment-index="3"><line x1="132.7" y1="112" x2="132.7" y2="290" stroke="#ff8a00" stroke-width="3.5" stroke-dasharray="8 6" style="filter:drop-shadow(0 0 4px #ff8a00);"></line>
+<g transform="translate(132.7,0)"><rect x="-130" y="68" width="260" height="34" rx="10" fill="#fff" stroke="#ff8a00" stroke-width="2"></rect><path d="M-7 102 L0 112 L7 102" fill="#fff" stroke="#ff8a00" stroke-width="2"></path><rect x="-9" y="99" width="18" height="5" fill="#fff"></rect><text direction="rtl" style="unicode-bidi:isolate;" x="0" y="90" text-anchor="middle" font-size="15" fill="#b35f00">הערך האמיתי שממנו נוצרות התצפיות</text></g></g></g>
+<g class="fragment" data-fragment-index="4"><path d="M40.0,290.0 L40.9,290.0 L41.8,290.0 L42.7,290.0 L43.6,290.0 L44.5,290.0 L45.4,290.0 L46.3,290.0 L47.2,290.0 L48.1,290.0 L49.0,290.0 L49.9,290.0 L50.8,290.0 L51.7,290.0 L52.6,290.0 L53.5,290.0 L54.4,290.0 L55.3,290.0 L56.2,290.0 L57.1,290.0 L58.0,290.0 L58.9,290.0 L59.8,290.0 L60.7,290.0 L61.6,290.0 L62.5,290.0 L63.4,290.0 L64.3,290.0 L65.2,290.0 L66.1,290.0 L67.0,290.0 L67.9,290.0 L68.8,290.0 L69.7,290.0 L70.6,290.0 L71.5,290.0 L72.4,290.0 L73.3,290.0 L74.2,290.0 L75.1,290.0 L76.0,290.0 L76.9,290.0 L77.8,290.0 L78.7,290.0 L79.6,290.0 L80.5,290.0 L81.4,290.0 L82.3,290.0 L83.2,290.0 L84.1,290.0 L85.0,290.0 L85.9,290.0 L86.8,290.0 L87.7,290.0 L88.6,290.0 L89.5,290.0 L90.4,290.0 L91.3,290.0 L92.2,290.0 L93.1,290.0 L94.0,290.0 L94.9,290.0 L95.8,290.0 L96.7,290.0 L97.6,290.0 L98.5,290.0 L99.4,290.0 L100.3,290.0 L101.2,290.0 L102.1,290.0 L103.0,290.0 L103.9,290.0 L104.8,290.0 L105.7,290.0 L106.6,290.0 L107.5,290.0 L108.4,290.0 L109.3,290.0 L110.2,290.0 L111.1,290.0 L112.0,290.0 L112.9,290.0 L113.8,290.0 L114.7,290.0 L115.6,290.0 L116.5,290.0 L117.4,290.0 L118.3,290.0 L119.2,290.0 L120.1,289.9 L121.0,289.7 L121.9,289.1 L122.8,287.3 L123.7,283.1 L124.6,274.4 L125.5,258.9 L126.4,235.1 L127.3,204.8 L128.2,173.4 L129.1,149.1 L130.0,140.0 L130.9,149.1 L131.8,173.4 L132.7,204.8 L133.6,235.1 L134.5,258.9 L135.4,274.4 L136.3,283.1 L137.2,287.3 L138.1,289.1 L139.0,289.7 L139.9,289.9 L140.8,290.0 L141.7,290.0 L142.6,290.0 L143.5,290.0 L144.4,290.0 L145.3,290.0 L146.2,290.0 L147.1,290.0 L148.0,290.0 L148.9,290.0 L149.8,290.0 L150.7,290.0 L151.6,290.0 L152.5,290.0 L153.4,290.0 L154.3,290.0 L155.2,290.0 L156.1,290.0 L157.0,290.0 L157.9,290.0 L158.8,290.0 L159.7,290.0 L160.6,290.0 L161.5,290.0 L162.4,290.0 L163.3,290.0 L164.2,290.0 L165.1,290.0 L166.0,290.0 L166.9,290.0 L167.8,290.0 L168.7,290.0 L169.6,290.0 L170.5,290.0 L171.4,290.0 L172.3,290.0 L173.2,290.0 L174.1,290.0 L175.0,290.0 L175.9,290.0 L176.8,290.0 L177.7,290.0 L178.6,290.0 L179.5,290.0 L180.4,290.0 L181.3,290.0 L182.2,290.0 L183.1,290.0 L184.0,290.0 L184.9,290.0 L185.8,290.0 L186.7,290.0 L187.6,290.0 L188.5,290.0 L189.4,290.0 L190.3,290.0 L191.2,290.0 L192.1,290.0 L193.0,290.0 L193.9,290.0 L194.8,290.0 L195.7,290.0 L196.6,290.0 L197.5,290.0 L198.4,290.0 L199.3,290.0 L200.2,290.0 L201.1,290.0 L202.0,290.0 L202.9,290.0 L203.8,290.0 L204.7,290.0 L205.6,290.0 L206.5,290.0 L207.4,290.0 L208.3,290.0 L209.2,290.0 L210.1,290.0 L211.0,290.0 L211.9,290.0 L212.8,290.0 L213.7,290.0 L214.6,290.0 L215.5,290.0 L216.4,290.0 L217.3,290.0 L218.2,290.0 L219.1,290.0 L220.0,290.0 L220.9,290.0 L221.8,290.0 L222.7,290.0 L223.6,290.0 L224.5,290.0 L225.4,290.0 L226.3,290.0 L227.2,290.0 L228.1,290.0 L229.0,290.0 L229.9,290.0 L230.8,290.0 L231.7,290.0 L232.6,290.0 L233.5,290.0 L234.4,290.0 L235.3,290.0 L236.2,290.0 L237.1,290.0 L238.0,290.0 L238.9,290.0 L239.8,290.0 L240.7,290.0 L241.6,290.0 L242.5,290.0 L243.4,290.0 L244.3,290.0 L245.2,290.0 L246.1,290.0 L247.0,290.0 L247.9,290.0 L248.8,290.0 L249.7,290.0 L250.6,290.0 L251.5,290.0 L252.4,290.0 L253.3,290.0 L254.2,290.0 L255.1,290.0 L256.0,290.0 L256.9,290.0 L257.8,290.0 L258.7,290.0 L259.6,290.0 L260.5,290.0 L261.4,290.0 L262.3,290.0 L263.2,290.0 L264.1,290.0 L265.0,290.0 L265.9,290.0 L266.8,290.0 L267.7,290.0 L268.6,290.0 L269.5,290.0 L270.4,290.0 L271.3,290.0 L272.2,290.0 L273.1,290.0 L274.0,290.0 L274.9,290.0 L275.8,290.0 L276.7,290.0 L277.6,290.0 L278.5,290.0 L279.4,290.0 L280.3,290.0 L281.2,290.0 L282.1,290.0 L283.0,290.0 L283.9,290.0 L284.8,290.0 L285.7,290.0 L286.6,290.0 L287.5,290.0 L288.4,290.0 L289.3,290.0 L290.2,290.0 L291.1,290.0 L292.0,290.0 L292.9,290.0 L293.8,290.0 L294.7,290.0 L295.6,290.0 L296.5,290.0 L297.4,290.0 L298.3,290.0 L299.2,290.0 L300.1,290.0 L301.0,290.0 L301.9,290.0 L302.8,290.0 L303.7,290.0 L304.6,290.0 L305.5,290.0 L306.4,290.0 L307.3,290.0 L308.2,290.0 L309.1,290.0 L310.0,290.0 L310.9,290.0 L311.8,290.0 L312.7,290.0 L313.6,290.0 L314.5,290.0 L315.4,290.0 L316.3,290.0 L317.2,290.0 L318.1,290.0 L319.0,290.0 L319.9,290.0 L320.8,290.0 L321.7,290.0 L322.6,290.0 L323.5,290.0 L324.4,290.0 L325.3,290.0 L326.2,290.0 L327.1,290.0 L328.0,290.0 L328.9,290.0 L329.8,290.0 L330.7,290.0 L331.6,290.0 L332.5,290.0 L333.4,290.0 L334.3,290.0 L335.2,290.0 L336.1,290.0 L337.0,290.0 L337.9,290.0 L338.8,290.0 L339.7,290.0 L340.6,290.0 L341.5,290.0 L342.4,290.0 L343.3,290.0 L344.2,290.0 L345.1,290.0 L346.0,290.0 L346.9,290.0 L347.8,290.0 L348.7,290.0 L349.6,290.0 L350.5,290.0 L351.4,290.0 L352.3,290.0 L353.2,290.0 L354.1,290.0 L355.0,290.0 L355.9,290.0 L356.8,290.0 L357.7,290.0 L358.6,290.0 L359.5,290.0 L360.4,290.0 L361.3,290.0 L362.2,290.0 L363.1,290.0 L364.0,290.0 L364.9,290.0 L365.8,290.0 L366.7,290.0 L367.6,290.0 L368.5,290.0 L369.4,290.0 L370.3,290.0 L371.2,290.0 L372.1,290.0 L373.0,290.0 L373.9,290.0 L374.8,290.0 L375.7,290.0 L376.6,290.0 L377.5,290.0 L378.4,290.0 L379.3,290.0 L380.2,290.0 L381.1,290.0 L382.0,290.0 L382.9,290.0 L383.8,290.0 L384.7,290.0 L385.6,290.0 L386.5,290.0 L387.4,290.0 L388.3,290.0 L389.2,290.0 L390.1,290.0 L391.0,290.0 L391.9,290.0 L392.8,290.0 L393.7,290.0 L394.6,290.0 L395.5,290.0 L396.4,290.0 L397.3,290.0 L398.2,290.0 L399.1,290.0 L400.0,290.0" fill="var(--curve-bg)" fill-opacity=".8" stroke="var(--curve)" stroke-width="3"></path>
+<g transform="translate(130.0,118)"><rect x="-62" y="-30" width="124" height="34" rx="10" fill="#fff" stroke="var(--curve)" stroke-width="2"></rect><path d="M-7 4 L0 14 L7 4" fill="#fff" stroke="var(--curve)" stroke-width="2"></path><rect x="-9" y="1" width="18" height="5" fill="#fff"></rect><text x="0" y="-8" text-anchor="middle" font-size="19" fill="var(--curve)">P(b₀ | y)</text></g></g>
+
+<text direction="rtl" style="unicode-bidi:isolate;" x="720" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="var(--hidden)">b₁ · ההבדל בין פרמטר ה-μ של קבוצת smashed</text><text direction="rtl" style="unicode-bidi:isolate;" x="720" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="var(--hidden)">לפרמטר ה-μ של קבוצת hit</text>
+<line x1="540" y1="290" x2="900" y2="290" stroke="#5a6572" stroke-width="1.5"></line>
+<g class="fragment" data-fragment-index="1"><line x1="540.0" y1="290" x2="540.0" y2="296" stroke="#5a6572"></line><text x="540.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">-50</text><line x1="630.0" y1="290" x2="630.0" y2="296" stroke="#5a6572"></line><text x="630.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">-25</text><line x1="720.0" y1="290" x2="720.0" y2="296" stroke="#5a6572"></line><text x="720.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">0</text><line x1="810.0" y1="290" x2="810.0" y2="296" stroke="#5a6572"></line><text x="810.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">25</text><line x1="900.0" y1="290" x2="900.0" y2="296" stroke="#5a6572"></line><text x="900.0" y="316" text-anchor="middle" font-size="17" fill="#3a4450">50</text><text direction="rtl" style="unicode-bidi:isolate;" x="720" y="342" text-anchor="middle" font-size="16" fill="#5a6572">קמ"ש</text></g>
+<g class="fragment" data-fragment-index="2"><g class="fragment fade-out" data-fragment-index="3"><line x1="732.6" y1="112" x2="732.6" y2="290" stroke="#ff8a00" stroke-width="3.5" stroke-dasharray="8 6" style="filter:drop-shadow(0 0 4px #ff8a00);"></line>
+<g transform="translate(732.6,0)"><rect x="-130" y="68" width="260" height="34" rx="10" fill="#fff" stroke="#ff8a00" stroke-width="2"></rect><path d="M-7 102 L0 112 L7 102" fill="#fff" stroke="#ff8a00" stroke-width="2"></path><rect x="-9" y="99" width="18" height="5" fill="#fff"></rect><text direction="rtl" style="unicode-bidi:isolate;" x="0" y="90" text-anchor="middle" font-size="15" fill="#b35f00">הערך האמיתי שממנו נוצרות התצפיות</text></g></g></g>
+<g class="fragment" data-fragment-index="4"><path d="M540.0,290.0 L540.9,290.0 L541.8,290.0 L542.7,290.0 L543.6,290.0 L544.5,290.0 L545.4,290.0 L546.3,290.0 L547.2,290.0 L548.1,290.0 L549.0,290.0 L549.9,290.0 L550.8,290.0 L551.7,290.0 L552.6,290.0 L553.5,290.0 L554.4,290.0 L555.3,290.0 L556.2,290.0 L557.1,290.0 L558.0,290.0 L558.9,290.0 L559.8,290.0 L560.7,290.0 L561.6,290.0 L562.5,290.0 L563.4,290.0 L564.3,290.0 L565.2,290.0 L566.1,290.0 L567.0,290.0 L567.9,290.0 L568.8,290.0 L569.7,290.0 L570.6,290.0 L571.5,290.0 L572.4,290.0 L573.3,290.0 L574.2,290.0 L575.1,290.0 L576.0,290.0 L576.9,290.0 L577.8,290.0 L578.7,290.0 L579.6,290.0 L580.5,290.0 L581.4,290.0 L582.3,290.0 L583.2,290.0 L584.1,290.0 L585.0,290.0 L585.9,290.0 L586.8,290.0 L587.7,290.0 L588.6,290.0 L589.5,290.0 L590.4,290.0 L591.3,290.0 L592.2,290.0 L593.1,290.0 L594.0,290.0 L594.9,290.0 L595.8,290.0 L596.7,290.0 L597.6,290.0 L598.5,290.0 L599.4,290.0 L600.3,290.0 L601.2,290.0 L602.1,290.0 L603.0,290.0 L603.9,290.0 L604.8,290.0 L605.7,290.0 L606.6,290.0 L607.5,290.0 L608.4,290.0 L609.3,290.0 L610.2,290.0 L611.1,290.0 L612.0,290.0 L612.9,290.0 L613.8,290.0 L614.7,290.0 L615.6,290.0 L616.5,290.0 L617.4,290.0 L618.3,290.0 L619.2,290.0 L620.1,290.0 L621.0,290.0 L621.9,290.0 L622.8,290.0 L623.7,290.0 L624.6,290.0 L625.5,290.0 L626.4,290.0 L627.3,290.0 L628.2,290.0 L629.1,290.0 L630.0,290.0 L630.9,290.0 L631.8,290.0 L632.7,290.0 L633.6,290.0 L634.5,290.0 L635.4,290.0 L636.3,290.0 L637.2,290.0 L638.1,290.0 L639.0,290.0 L639.9,290.0 L640.8,290.0 L641.7,290.0 L642.6,290.0 L643.5,290.0 L644.4,290.0 L645.3,290.0 L646.2,290.0 L647.1,290.0 L648.0,290.0 L648.9,290.0 L649.8,290.0 L650.7,290.0 L651.6,290.0 L652.5,290.0 L653.4,290.0 L654.3,290.0 L655.2,290.0 L656.1,290.0 L657.0,290.0 L657.9,290.0 L658.8,290.0 L659.7,290.0 L660.6,290.0 L661.5,290.0 L662.4,290.0 L663.3,290.0 L664.2,290.0 L665.1,290.0 L666.0,290.0 L666.9,290.0 L667.8,290.0 L668.7,290.0 L669.6,290.0 L670.5,290.0 L671.4,290.0 L672.3,290.0 L673.2,290.0 L674.1,290.0 L675.0,290.0 L675.9,290.0 L676.8,290.0 L677.7,290.0 L678.6,290.0 L679.5,290.0 L680.4,290.0 L681.3,290.0 L682.2,290.0 L683.1,290.0 L684.0,290.0 L684.9,290.0 L685.8,290.0 L686.7,290.0 L687.6,290.0 L688.5,290.0 L689.4,290.0 L690.3,290.0 L691.2,290.0 L692.1,290.0 L693.0,290.0 L693.9,290.0 L694.8,290.0 L695.7,290.0 L696.6,290.0 L697.5,290.0 L698.4,290.0 L699.3,290.0 L700.2,290.0 L701.1,290.0 L702.0,290.0 L702.9,290.0 L703.8,290.0 L704.7,290.0 L705.6,290.0 L706.5,290.0 L707.4,290.0 L708.3,290.0 L709.2,290.0 L710.1,289.9 L711.0,289.9 L711.9,289.9 L712.8,289.8 L713.7,289.7 L714.6,289.5 L715.5,289.3 L716.4,288.9 L717.3,288.4 L718.2,287.8 L719.1,286.9 L720.0,285.7 L720.9,284.1 L721.8,282.1 L722.7,279.6 L723.6,276.5 L724.5,272.7 L725.4,268.3 L726.3,263.1 L727.2,257.1 L728.1,250.5 L729.0,243.3 L729.9,235.6 L730.8,227.6 L731.7,219.6 L732.6,211.8 L733.5,204.5 L734.4,197.9 L735.3,192.3 L736.2,188.1 L737.1,185.3 L738.0,184.0 L738.9,184.5 L739.8,186.5 L740.7,190.1 L741.6,195.1 L742.5,201.2 L743.4,208.2 L744.3,215.8 L745.2,223.8 L746.1,231.8 L747.0,239.6 L747.9,247.1 L748.8,254.0 L749.7,260.3 L750.6,265.9 L751.5,270.7 L752.4,274.8 L753.3,278.2 L754.2,281.0 L755.1,283.2 L756.0,285.0 L756.9,286.3 L757.8,287.4 L758.7,288.1 L759.6,288.7 L760.5,289.1 L761.4,289.4 L762.3,289.6 L763.2,289.7 L764.1,289.8 L765.0,289.9 L765.9,289.9 L766.8,290.0 L767.7,290.0 L768.6,290.0 L769.5,290.0 L770.4,290.0 L771.3,290.0 L772.2,290.0 L773.1,290.0 L774.0,290.0 L774.9,290.0 L775.8,290.0 L776.7,290.0 L777.6,290.0 L778.5,290.0 L779.4,290.0 L780.3,290.0 L781.2,290.0 L782.1,290.0 L783.0,290.0 L783.9,290.0 L784.8,290.0 L785.7,290.0 L786.6,290.0 L787.5,290.0 L788.4,290.0 L789.3,290.0 L790.2,290.0 L791.1,290.0 L792.0,290.0 L792.9,290.0 L793.8,290.0 L794.7,290.0 L795.6,290.0 L796.5,290.0 L797.4,290.0 L798.3,290.0 L799.2,290.0 L800.1,290.0 L801.0,290.0 L801.9,290.0 L802.8,290.0 L803.7,290.0 L804.6,290.0 L805.5,290.0 L806.4,290.0 L807.3,290.0 L808.2,290.0 L809.1,290.0 L810.0,290.0 L810.9,290.0 L811.8,290.0 L812.7,290.0 L813.6,290.0 L814.5,290.0 L815.4,290.0 L816.3,290.0 L817.2,290.0 L818.1,290.0 L819.0,290.0 L819.9,290.0 L820.8,290.0 L821.7,290.0 L822.6,290.0 L823.5,290.0 L824.4,290.0 L825.3,290.0 L826.2,290.0 L827.1,290.0 L828.0,290.0 L828.9,290.0 L829.8,290.0 L830.7,290.0 L831.6,290.0 L832.5,290.0 L833.4,290.0 L834.3,290.0 L835.2,290.0 L836.1,290.0 L837.0,290.0 L837.9,290.0 L838.8,290.0 L839.7,290.0 L840.6,290.0 L841.5,290.0 L842.4,290.0 L843.3,290.0 L844.2,290.0 L845.1,290.0 L846.0,290.0 L846.9,290.0 L847.8,290.0 L848.7,290.0 L849.6,290.0 L850.5,290.0 L851.4,290.0 L852.3,290.0 L853.2,290.0 L854.1,290.0 L855.0,290.0 L855.9,290.0 L856.8,290.0 L857.7,290.0 L858.6,290.0 L859.5,290.0 L860.4,290.0 L861.3,290.0 L862.2,290.0 L863.1,290.0 L864.0,290.0 L864.9,290.0 L865.8,290.0 L866.7,290.0 L867.6,290.0 L868.5,290.0 L869.4,290.0 L870.3,290.0 L871.2,290.0 L872.1,290.0 L873.0,290.0 L873.9,290.0 L874.8,290.0 L875.7,290.0 L876.6,290.0 L877.5,290.0 L878.4,290.0 L879.3,290.0 L880.2,290.0 L881.1,290.0 L882.0,290.0 L882.9,290.0 L883.8,290.0 L884.7,290.0 L885.6,290.0 L886.5,290.0 L887.4,290.0 L888.3,290.0 L889.2,290.0 L890.1,290.0 L891.0,290.0 L891.9,290.0 L892.8,290.0 L893.7,290.0 L894.6,290.0 L895.5,290.0 L896.4,290.0 L897.3,290.0 L898.2,290.0 L899.1,290.0 L900.0,290.0" fill="var(--curve-bg)" fill-opacity=".8" stroke="var(--curve)" stroke-width="3"></path>
+<g transform="translate(738.2,162)"><rect x="-62" y="-30" width="124" height="34" rx="10" fill="#fff" stroke="var(--curve)" stroke-width="2"></rect><path d="M-7 4 L0 14 L7 4" fill="#fff" stroke="var(--curve)" stroke-width="2"></path><rect x="-9" y="1" width="18" height="5" fill="#fff"></rect><text x="0" y="-8" text-anchor="middle" font-size="19" fill="var(--curve)">P(b₁ | y)</text></g></g>
+</svg></div>
+<p class="fragment fade-in-then-out" data-fragment-index="3" style="text-align:center; margin:.2em 0 0;">אנחנו <b>אף פעם לא יודעים</b> את הערך האמיתי שהטבע השתמש בו כדי לייצר את הנתונים.</p>
+<div class="discuss fragment" data-fragment-index="5" style="margin-top:.4em;"><b>אם קבוצת הייחוס הייתה smashed ולא hit, מה היה שונה</b>?</div>
 </div>
 </section>
 <section id="תרגיל-קוראים-דיווח" class="slide level2 part-gate">
 <h2>תרגיל: קוראים דיווח</h2>
 <div class="gate">
-  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span></div>
+  <div class="gate-dots"><span class="done"></span><span class="now"></span></div>
   <div class="gate-title">קוראים דיווח Bayesian</div>
   <div class="gate-why">מה המספרים אומרים, ומה הם לא אומרים</div>
 </div>
@@ -426,44 +438,8 @@
 <ul>
 <li class="fragment"><strong>כמה גדול ההבדל, ובאילו יחידות?</strong> <span class="fragment">בערך 5 קמ”ש. החציון של ה-posterior של <span class="math inline">\(b_1\)</span>.</span></li>
 <li class="fragment"><strong>מה אומר רווח האמינות?</strong> <span class="fragment">יש 90% סיכוי שההבדל נמצא בין 1.74 ל-8.38 קמ”ש, בהינתן הנתונים וה-prior.</span></li>
-<li class="fragment"><strong>מה אומר pd?</strong> <span class="fragment">99.4% מה-posterior של <span class="math inline">\(b_1\)</span> נמצא מעל 0. כמעט בטוח שהכיוון חיובי.</span></li>
+<li class="fragment"><strong>מה pd אומר?</strong> <span class="fragment">99.4% מה-posterior של <span class="math inline">\(b_1\)</span> נמצא מעל 0. כמעט בטוח שהכיוון חיובי.</span></li>
 <li class="fragment"><strong>האם ההבדל חשוב?</strong> <span class="fragment">את זה המספרים לא אומרים. זו שאלה לקהילה, ביחידות של קמ”ש.</span></li>
-</ul>
-</div>
-</div>
-</section>
-<section id="תרגיל-שני-מחקרים" class="slide level2">
-<h2>תרגיל: שני מחקרים</h2>
-<div class="centered-content">
-<div class="pair-cards">
-  <div class="soft-card"><h3>מחקר א</h3><p>10,000 נבדקים. b<sub>1</sub> = 0.6 קמ"ש, 90% CI [0.4, 0.8]</p></div>
-  <div class="soft-card"><h3>מחקר ב</h3><p>40 נבדקים. b<sub>1</sub> = 10 קמ"ש, 90% CI [4, 16]</p></div>
-</div>
-<div style="margin-top:.6em;">
-<ul>
-<li class="fragment"><strong>באיזה מחקר הכי בטוחים שההבדל שונה מ-0?</strong> <span class="fragment">במחקר א. הרווח צר, ורחוק מ-0.</span></li>
-<li class="fragment"><strong>באיזה מחקר ההבדל משנה משהו בעולם?</strong> <span class="fragment">כנראה במחקר ב. חצי קמ”ש לא ישנה עדות בבית משפט.</span></li>
-<li class="fragment"><strong>למה הרווח במחקר א צר כל כך?</strong> <span class="fragment">בגלל מספר הנבדקים. יותר נתונים, posterior צר יותר.</span></li>
-</ul>
-</div>
-</div>
-</section>
-<section id="מה-משנה-את-ה-posterior" class="slide level2 part-gate">
-<h2>מה משנה את ה-posterior</h2>
-<div class="gate">
-  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span></div>
-  <div class="gate-title">מה משנה את ה-posterior</div>
-  <div class="gate-why">σ, מספר הנבדקים, וה-prior</div>
-</div>
-</section>
-<section id="תרגיל-מה-יקרה-אם" class="slide level2">
-<h2>תרגיל: מה יקרה אם</h2>
-<div class="centered-content">
-<div>
-<ul>
-<li class="fragment"><strong>אותם ממוצעים, אבל <span class="math inline">\(\sigma\)</span> כפול</strong>, 20 קמ”ש במקום 10. מה יקרה ל-posterior של <span class="math inline">\(b_1\)</span>? <span class="fragment">רחב יותר. החציון כמעט לא זז, ורווח האמינות מתרחב.</span></li>
-<li class="fragment"><strong>אותם ממוצעים ואותו פיזור, אבל פי ארבעה נבדקים</strong> בכל קבוצה. <span class="fragment">ה-posterior צר בערך פי שניים.</span></li>
-<li class="fragment"><strong>prior ספקני</strong>, שמרוכז סביב הבדל של 0. <span class="fragment">החציון זז מעט לכיוון 0. עם 100 נבדקים ההשפעה קטנה.</span></li>
 </ul>
 </div>
 </div>
@@ -475,8 +451,6 @@
 <li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x = 0\)</span> לקבוצת הייחוס, <span class="math inline">\(x = 1\)</span> לקבוצה השנייה.</li>
 <li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא הממוצע של קבוצת הייחוס, ו-<strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל, ביחידות של המשתנה הנמדד.</li>
 <li class="fragment"><strong>הדיווח:</strong> חציון, רווח אמינות 90% ו-pd של <span class="math inline">\(b_1\)</span>, עם איור של הנתונים.</li>
-<li class="fragment"><strong><span class="math inline">\(\sigma\)</span> גדול</strong> מרחיב את ה-posterior, <strong>יותר נבדקים</strong> מצרים אותו.</li>
-<li class="fragment"><strong>“שונה מ-0”</strong> ו<strong>“חשוב”</strong> הן שתי שאלות שונות.</li>
 </ul>
 </div>
 <div class="footer footer-default">
