@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W8.V1 — רקע מדעי ו-2×2 אדיטיבי</title>
+  <title>למה מערך פקטוריאלי</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -323,204 +323,295 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="b">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W8.V1 — רקע מדעי ו-2×2 אדיטיבי</h1>
-  <p class="subtitle">המערך הפקטוריאלי, מודל אדיטיבי, Dummy Coding vs Effect Coding</p>
+  <p class="week-label">שבוע 8</p>
+  <h1 class="title">למה מערך פקטוריאלי</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">מהחסרת זמנים להצלבת גורמים</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להבין מדוע <strong>המערך הפקטוריאלי</strong> הוא מההמצאות החזקות במדע.</li>
-<li>לבנות מודל <span class="math inline">\(2 \times 2\)</span> <strong>אדיטיבי</strong> (ללא אינטראקציה).</li>
-<li>להשוות לעומק בין <strong>Dummy Coding</strong> (<span class="math inline">\(0/1\)</span>) ל-<strong>Effect Coding</strong> (<span class="math inline">\(-1/1\)</span>).</li>
-<li>לראות כיצד משתנה משמעות החותך (<span class="math inline">\(\beta_0\)</span>) בין שיטות הקידוד.</li>
-</ul>
-</section>
-<section id="למה-המערך-הפקטוריאלי-הוא-המצאה-מרכזית" class="slide level2">
-<h2>למה המערך הפקטוריאלי הוא המצאה מרכזית?</h2>
-<div>
-<ol type="1">
-<li class="fragment"><strong>חיסכון במשאבים ונבדקים:</strong> אותם נבדקים מאפשרים לבחון שתי שאלות מחקריות נפרדות במקביל.</li>
-<li class="fragment"><strong>בחינת תלות בין אפקטים:</strong> הדרך היחידה במדע לדעת אם האפקט של משתנה <span class="math inline">\(A\)</span> תלוי בנוכחות משתנה <span class="math inline">\(B\)</span>.</li>
-</ol>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>דוגמה מחקרית</strong></p>
-</div>
-<div class="callout-content">
-<p>בחינת תרופה (קיימת/חדשה) בשילוב סוג טיפול נפשי (CBT/דינמי) על מדד חרדה.</p>
-</div>
-</div>
+<section id="להחסיר-זמנים" class="slide level2 part-gate">
+<h2>להחסיר זמנים</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">להחסיר זמנים</div>
+  <div class="gate-why">השיטה של Donders משנת 1868</div>
 </div>
 </section>
-<section id="מודל-22-אדיטיבי-ללא-אינטראקציה" class="slide level2">
-<h2>מודל 2×2 אדיטיבי (ללא אינטראקציה)</h2>
-<p>המודל הליניארי עבור שני מנבאים דיכוטומיים <span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span>:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \epsilon_i\]</span></p>
-<div>
-<ul>
-<li class="fragment">המודל מניח שההשפעה של <span class="math inline">\(X_1\)</span> קבועה ואינה תלויה בערכו של <span class="math inline">\(X_2\)</span>.</li>
-<li class="fragment"><strong>אדיטיביות:</strong> התחזית לכל תא היא פשוט סכום ההשפעות הנפרדות.</li>
-</ul>
+<section id="בשבוע-שעבר" class="slide level2">
+<h2>בשבוע שעבר</h2>
+<div class="centered-content">
+<div class="pair-cards">
+  <div class="soft-card"><h3>תואם</h3><p>המילה והצבע שבו היא כתובה זהים.</p></div>
+  <div class="soft-card"><h3>לא תואם</h3><p>המילה אומרת צבע אחר.</p></div>
 </div>
-</section>
-<section id="סוגיית-הקידוד-dummy-coding-01" class="slide level2">
-<h2>סוגיית הקידוד: Dummy Coding (<span class="math inline">\(0/1\)</span>)</h2>
-<p>נניח <span class="math inline">\(X_1 \in \{0, 1\}\)</span> ו-<span class="math inline">\(X_2 \in \{0, 1\}\)</span>:</p>
-<table>
-<thead>
-<tr class="header">
-<th></th>
-<th><span class="math inline">\(X_2 = 0\)</span></th>
-<th><span class="math inline">\(X_2 = 1\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong><span class="math inline">\(X_1 = 0\)</span></strong></td>
-<td><span class="math inline">\(\beta_0\)</span></td>
-<td><span class="math inline">\(\beta_0 + \beta_2\)</span></td>
-</tr>
-<tr class="even">
-<td><strong><span class="math inline">\(X_1 = 1\)</span></strong></td>
-<td><span class="math inline">\(\beta_0 + \beta_1\)</span></td>
-<td><span class="math inline">\(\beta_0 + \beta_1 + \beta_2\)</span></td>
-</tr>
-</tbody>
-</table>
-<div>
+<div style="margin-top:.6em;">
 <ul>
-<li class="fragment"><strong><span class="math inline">\(\beta_0\)</span>:</strong> ממוצע תא הייחוס (<span class="math inline">\(X_1=0, X_2=0\)</span>).</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_1\)</span>:</strong> האפקט של <span class="math inline">\(X_1\)</span> כאשר <span class="math inline">\(X_2=0\)</span>.</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_2\)</span>:</strong> האפקט של <span class="math inline">\(X_2\)</span> כאשר <span class="math inline">\(X_1=0\)</span>.</li>
-</ul>
-</div>
-</section>
-<section id="סוגיית-הקידוד-effect-coding--11" class="slide level2">
-<h2>סוגיית הקידוד: Effect Coding (<span class="math inline">\(-1/1\)</span>)</h2>
-<p>נציב כעת <span class="math inline">\(X_1 \in \{-1, 1\}\)</span> ו-<span class="math inline">\(X_2 \in \{-1, 1\}\)</span>:</p>
-<table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th><span class="math inline">\(X_2 = -1\)</span></th>
-<th><span class="math inline">\(X_2 = 1\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong><span class="math inline">\(X_1 = -1\)</span></strong></td>
-<td><span class="math inline">\(\beta_0 - \beta_1 - \beta_2\)</span></td>
-<td><span class="math inline">\(\beta_0 - \beta_1 + \beta_2\)</span></td>
-</tr>
-<tr class="even">
-<td><strong><span class="math inline">\(X_1 = 1\)</span></strong></td>
-<td><span class="math inline">\(\beta_0 + \beta_1 - \beta_2\)</span></td>
-<td><span class="math inline">\(\beta_0 + \beta_1 + \beta_2\)</span></td>
-</tr>
-</tbody>
-</table>
-<div>
-<ul>
-<li class="fragment"><strong><span class="math inline">\(\beta_0\)</span>:</strong> <strong>הממוצע הכללי</strong> של כל התאים (Grand Mean)!</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_1\)</span>:</strong> האפקט הראשי (Main Effect) של <span class="math inline">\(X_1\)</span> ביחס לממוצע הכללי.</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_2\)</span>:</strong> האפקט הראשי (Main Effect) של <span class="math inline">\(X_2\)</span> ביחס לממוצע הכללי.</li>
-</ul>
-</div>
-</section>
-<section id="השוואה-בין-הקידודים" class="slide level2">
-<h2>השוואה בין הקידודים</h2>
-<div class="compare-card">
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="dummy-coding-01">Dummy Coding (<span class="math inline">\(0/1\)</span>)</h3>
-<ul>
-<li><span class="math inline">\(\beta_0\)</span> = ממוצע קבוצת הייחוס</li>
-<li>שימושי כשיש קבוצת ביקורת ברורה</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="effect-coding--11">Effect Coding (<span class="math inline">\(-1/1\)</span>)</h3>
-<ul>
-<li><span class="math inline">\(\beta_0\)</span> = הממוצע הכללי (Grand Mean)</li>
-<li>שימושי לניתוח שונות (ANOVA) ואפקטים ראשיים</li>
+<li class="fragment">כמה זמן מוסיף חוסר ההתאמה? זה <span class="math inline">\(b_1\)</span>: <strong>ההבדל בין שני תנאים</strong>.</li>
+<li class="fragment">הרעיון למדוד תהליך נפשי בהפרש של זמני תגובה הוא בן כמעט 160 שנה.</li>
 </ul>
 </div>
 </div>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Tip</strong></p>
-</div>
-<div class="callout-content">
-<p>תחזיות המודל לכל ארבעת התאים זהות לחלוטין בשתי השיטות!</p>
-</div>
-</div>
-</div>
 </section>
-<section id="הדגמה-אינטראקטיבית-מודל-22-אדיטיבי" class="slide level2">
-<h2>הדגמה אינטראקטיבית: מודל 2×2 אדיטיבי</h2>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>β0 (בסיס A1B1): <b id="b0val_22">10.0</b>
-      <input type="range" id="b0_22" min="0" max="20" step="0.5" value="10"></label>
-    <label>β1 (אפקט A): <b id="b1val_22">8.0</b>
-      <input type="range" id="b1_22" min="-10" max="15" step="0.5" value="8"></label>
-    <label>β2 (אפקט B): <b id="b2val_22">5.0</b>
-      <input type="range" id="b2_22" min="-10" max="15" step="0.5" value="5"></label>
+<section id="השיטה-של-donders" class="slide level2">
+<h2>השיטה של Donders</h2>
+<div class="centered-content">
+<div dir="rtl" style="display:grid; grid-template-columns:auto 1fr; gap:.7em 1em; align-items:center; font-size:.85em; max-width:1100px; margin:0 auto;">
+  <div class="fragment" data-fragment-index="1" style="font-weight:700;">תגובה פשוטה</div>
+  <div class="fragment" data-fragment-index="1" style="display:flex; align-items:center; gap:.4em;">
+    <span>גירוי</span><span style="color:var(--ink-faint);">←</span>
+    <span style="border:1.5px solid var(--rule); border-radius:8px; padding:.2em .7em; background:#fff;">קליטה</span><span style="color:var(--ink-faint);">←</span>
+    <span style="border:1.5px solid var(--rule); border-radius:8px; padding:.2em .7em; background:#fff;">ביצוע התגובה</span><span style="color:var(--ink-faint);">←</span>
+    <span>לחיצה</span>
   </div>
-  <div id="demo-2x2-add" style="width:100%; height:340px;"></div>
+  <div class="fragment" data-fragment-index="2" style="font-weight:700;">תגובת בחירה</div>
+  <div class="fragment" data-fragment-index="2" style="display:flex; align-items:center; gap:.4em;">
+    <span>גירוי</span><span style="color:var(--ink-faint);">←</span>
+    <span style="border:1.5px solid var(--rule); border-radius:8px; padding:.2em .7em; background:#fff;">קליטה</span><span style="color:var(--ink-faint);">←</span>
+    <span style="border:2px solid var(--hidden); border-radius:8px; padding:.2em .7em; background:var(--hidden-bg); font-weight:700;">הבחנה ובחירה</span><span style="color:var(--ink-faint);">←</span>
+    <span style="border:1.5px solid var(--rule); border-radius:8px; padding:.2em .7em; background:#fff;">ביצוע התגובה</span><span style="color:var(--ink-faint);">←</span>
+    <span>לחיצה</span>
+  </div>
 </div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<div class="fragment" data-fragment-index="3" style="text-align:center; font-size:1.05em; margin-top:1em;">
+  משך השלב הנוסף = <span class="ltr">RT<sub>בחירה</sub> − RT<sub>פשוטה</sub></span>
+</div>
+</div>
+<div class="fig-caption ltr" style="font-size:.45em; color:var(--ink-soft); text-align:center; margin-top:.4em;">
+<p>Donders, F. C. (1868). Over de snelheid van psychische processen. English translation: On the speed of mental processes. <em>Acta Psychologica, 30</em> (1969), 412–431.</p>
+</div>
+</section>
+<section id="ההנחה-החבויה" class="slide level2">
+<h2>ההנחה החבויה</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>הכנסה טהורה (pure insertion):</strong> מוסיפים שלב אחד, ושאר השלבים נשארים בדיוק כפי שהיו.</li>
+<li class="fragment">כבר בסביבות 1900 טענו מבקרים (למשל Külpe) שמשימה אחרת משנה את כל העיבוד, ולא רק מוסיפה לו שלב.</li>
+<li class="fragment">משני תנאים בלבד <strong>אי אפשר לבדוק</strong> את ההנחה. ההפרש יוצא מספר, בכל מקרה.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="להצליב-גורמים" class="slide level2 part-gate">
+<h2>להצליב גורמים</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">להצליב גורמים</div>
+  <div class="gate-why">השיטה של Sternberg משנות ה-60</div>
+</div>
+</section>
+<section id="סריקת-זיכרון" class="slide level2">
+<h2>סריקת זיכרון</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>Sternberg (1966):</strong> משננים רשימה קצרה של ספרות. מופיעה ספרה אחת: הייתה ברשימה?</li>
+<li class="fragment">כל ספרה נוספת ברשימה מוסיפה לזמן התגובה כמות קבועה.</li>
+</ul>
+</div>
+<div class="fragment" style="font-size:1.5em; margin-top:.4em;">
+<p><span class="math display">\[RT \approx 400 + 38 \cdot s \quad \text{ms}\]</span></p>
+</div>
+<div class="fragment" style="text-align:center; font-size:.8em; color:var(--ink-soft);">
+<p>מספר הספרות ברשימה: <span class="math inline">\(s\)</span></p>
+</div>
+</div>
+<div class="fig-caption ltr" style="font-size:.45em; color:var(--ink-soft); text-align:center; margin-top:.4em;">
+<p>Sternberg, S. (1966). High-speed scanning in human memory. <em>Science, 153</em>(3736), 652–654. <a href="https://doi.org/10.1126/science.153.3736.652" target="_blank">doi.org/10.1126/science.153.3736.652</a></p>
+</div>
+</section>
+<section id="להצליב-במקום-להחסיר" class="slide level2">
+<h2>להצליב במקום להחסיר</h2>
+<div class="centered-content">
+
+<div style="display:flex; justify-content:center;">
+<table style="font-size:1.05em; margin:0; text-align:center;">
+  <thead><tr><th></th><th>2 ספרות</th><th>4 ספרות</th></tr></thead>
+  <tbody>
+    <tr><th style="text-align:right;">ספרה נקייה</th><td style="color:var(--ink-faint);">RT</td><td style="color:var(--ink-faint);">RT</td></tr>
+    <tr><th style="text-align:right;">ספרה מטושטשת</th><td style="color:var(--ink-faint);">RT</td><td style="color:var(--ink-faint);">RT</td></tr>
+  </tbody>
+</table>
+</div>
+<div style="margin-top:.8em;">
+<ul>
+<li class="fragment"><strong>Sternberg (1969):</strong> לא מכניסים שלב. משנים <strong>שני גורמים</strong>, כל אחד בשתי רמות, ובודקים את כל הצירופים.</li>
+<li class="fragment">הטשטוש אמור להאט את <strong>קליטת</strong> הספרה. מספר הספרות מאריך את <strong>ההשוואה</strong> לזיכרון.</li>
+<li class="fragment">השאלה: האם האפקט של הטשטוש תלוי במספר הספרות?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="שתי-אפשרויות" class="slide level2">
+<h2>שתי אפשרויות</h2>
+<div class="pair-cards" style="margin-top:.6em;">
+  <div class="soft-card">
+    <h3>שלבים נפרדים</h3>
+    <svg class="w8v1-lines" data-kind="par" viewbox="0 0 420 300" style="width:100%; max-width:470px; height:auto; display:block; margin:0 auto;" aria-label="שני קווים מקבילים: הטשטוש מוסיף אותו זמן בשני גדלי הרשימה"></svg>
+    <p style="text-align:center;">הטשטוש מוסיף <b>אותו זמן</b> בכל עמודה. הקווים מקבילים, והאפקטים <b>מתחברים</b>.</p>
+  </div>
+  <div class="soft-card fragment">
+    <h3>שלב משותף</h3>
+    <svg class="w8v1-lines" data-kind="int" viewbox="0 0 420 300" style="width:100%; max-width:470px; height:auto; display:block; margin:0 auto;" aria-label="שני קווים שנפתחים: הטשטוש מוסיף יותר זמן כשיש יותר ספרות"></svg>
+    <p style="text-align:center;">הטשטוש מאט כל השוואה, ולכן מוסיף <b>יותר</b> כשיש יותר ספרות: <span class="term">interaction</span>.</p>
+  </div>
+</div>
 <script>
-(function() {
-  function draw2x2Additive() {
-    let b0 = parseFloat(document.getElementById('b0_22').value);
-    let b1 = parseFloat(document.getElementById('b1_22').value);
-    let b2 = parseFloat(document.getElementById('b2_22').value);
-    document.getElementById('b0val_22').textContent = b0.toFixed(1);
-    document.getElementById('b1val_22').textContent = b1.toFixed(1);
-    document.getElementById('b2val_22').textContent = b2.toFixed(1);
-
-    let trace1 = { x: ['B1', 'B2'], y: [b0, b0+b2], mode: 'lines+markers', name: 'A1', line: {color: '#2980b9', width: 3}, marker: {size: 9} };
-    let trace2 = { x: ['B1', 'B2'], y: [b0+b1, b0+b1+b2], mode: 'lines+markers', name: 'A2', line: {color: '#e67e22', width: 3}, marker: {size: 9} };
-
-    let layout = {
-      title: 'מודל 2×2 אדיטיבי: הקווים תמיד מקבילים (אין אינטראקציה)',
-      xaxis: { title: 'גורם B' },
-      yaxis: { title: 'תוצאה מנובאת (Y)', range: [-2, 45] },
-      margin: { t: 40, b: 40, l: 45, r: 20 }
+  // קווי 2×2: זמן התגובה לפי מספר הספרות, קו לכל רמה של איכות הספרה.
+  // data-kind: par / int = תחזיות (צבע המודל), s1 / s2 = הנתונים של Sternberg (1969), פגישה 1 ו-2 (צבע הנצפה)
+  window.addEventListener('DOMContentLoaded', function () {
+    const SETS = {
+      par: { c: [100, 160], d: [150, 210], lo: 60, hi: 260, col: 'var(--model)' },
+      int: { c: [100, 160], d: [130, 250], lo: 60, hi: 260, col: 'var(--model)' },
+      // RT = a + b·s, מהקווים שהותאמו באיור 11 של Sternberg (1969), ב-s = 2 ו-s = 4
+      s1: { c: [442.9, 514.1], d: [525.2, 611.6], lo: 380, hi: 640, col: 'var(--seen)', ticks: [400, 500, 600], gaps: true },
+      s2: { c: [406.1, 480.5], d: [475.2, 555.0], lo: 380, hi: 640, col: 'var(--seen)', ticks: [400, 500, 600], gaps: true }
     };
-    Plotly.newPlot('demo-2x2-add', [trace1, trace2], layout, {displayModeBar:false});
-  }
-  ['b0_22','b1_22','b2_22'].forEach(id => document.getElementById(id).addEventListener('input', draw2x2Additive));
-  setTimeout(draw2x2Additive, 400);
-})();
+    document.querySelectorAll('svg.w8v1-lines').forEach(function (svg) {
+      const o = SETS[svg.dataset.kind]; if (!o) return;
+      // כיוון LTR בתוך האיור, כדי ש-text-anchor יתנהג כרגיל (המילים בעברית עדיין נכתבות מימין לשמאל)
+      svg.style.direction = 'ltr';
+      const x2 = 175, x4 = 335, ax = 80, yb = 240, yt = 24, Y = v => yb - (v - o.lo) / (o.hi - o.lo) * (yb - yt);
+      let s = `<line x1="${ax}" y1="${yb}" x2="390" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>
+        <line x1="${ax}" y1="${yt}" x2="${ax}" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>
+        <text x="${x2}" y="${yb + 26}" text-anchor="middle" font-size="20" fill="var(--ink)">2</text>
+        <text x="${x4}" y="${yb + 26}" text-anchor="middle" font-size="20" fill="var(--ink)">4</text>
+        <text x="${(x2 + x4) / 2}" y="${yb + 52}" text-anchor="middle" font-size="18" fill="var(--ink-soft)">ספרות ברשימה</text>
+        <text x="${ax - (o.ticks ? 52 : 18)}" y="${(yt + yb) / 2}" text-anchor="middle" font-size="18" fill="var(--ink-soft)" transform="rotate(-90 ${ax - (o.ticks ? 52 : 18)} ${(yt + yb) / 2})">${o.ticks ? 'זמן תגובה (ms)' : 'זמן תגובה'}</text>`;
+      (o.ticks || []).forEach(t => { s += `<line x1="${ax - 5}" y1="${Y(t)}" x2="${ax}" y2="${Y(t)}" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="${ax - 9}" y="${Y(t) + 6}" text-anchor="end" font-size="16" fill="var(--ink-soft)">${t}</text>`; });
+      // הפער בין הקווים בכל עמודה: סוגר קטן והמספר
+      if (o.gaps) [0, 1].forEach(i => { const x = (i ? x4 : x2) + 22, a = Y(o.c[i]), b = Y(o.d[i]);
+        s += `<line x1="${x}" y1="${a}" x2="${x}" y2="${b}" stroke="var(--ink-faint)" stroke-width="1.5"/>
+          <text x="${x + 6}" y="${(a + b) / 2 + 6}" text-anchor="start" font-size="17" font-weight="700" fill="var(--ink)">${Math.round(o.d[i] - o.c[i])}</text>`; });
+      [['c', 'נקייה'], ['d', 'מטושטשת']].forEach(([k, name]) => {
+        const v = o[k], f = k === 'd';
+        s += `<line x1="${x2}" y1="${Y(v[0])}" x2="${x4}" y2="${Y(v[1])}" stroke="${o.col}" stroke-width="3.5"/>`;
+        v.forEach((q, i) => { s += `<circle cx="${i ? x4 : x2}" cy="${Y(q)}" r="7" fill="${f ? o.col : '#fff'}" stroke="${o.col}" stroke-width="3"/>`; });
+        s += `<text x="${x2 - 14}" y="${Y(v[0]) + 6}" text-anchor="end" font-size="17" fill="var(--ink)">${name}</text>`;
+      });
+      svg.innerHTML = s;
+    });
+  });
 </script>
 </section>
-<section id="סיכום-w8.v1" class="slide level2">
-<h2>סיכום W8.V1</h2>
+<section id="מה-sternberg-מצא" class="slide level2">
+<h2>מה Sternberg מצא</h2>
+<div class="pair-cards" style="margin-top:.4em;">
+  <div class="soft-card">
+    <h3>אחרי אימון</h3>
+    <svg class="w8v1-lines" data-kind="s2" viewbox="0 0 420 300" style="width:100%; max-width:470px; height:auto; display:block; margin:0 auto;" aria-label="פגישה 2: הקווים כמעט מקבילים, הטשטוש מוסיף 69 ו-75 אלפיות שנייה"></svg>
+    <p style="text-align:center;">כמעט מקבילים: הטשטוש פוגע בקליטה בלבד.</p>
+  </div>
+  <div class="soft-card fragment">
+    <h3>בפגישה הראשונה</h3>
+    <svg class="w8v1-lines" data-kind="s1" viewbox="0 0 420 300" style="width:100%; max-width:470px; height:auto; display:block; margin:0 auto;" aria-label="פגישה 1: הקווים נפתחים, הטשטוש מוסיף 82 ו-98 אלפיות שנייה"></svg>
+    <p style="text-align:center;">הקווים נפתחים: לפני האימון, הטשטוש האט גם את ההשוואה.</p>
+  </div>
+</div>
+<div class="fig-caption ltr" style="font-size:.45em; color:var(--ink-soft); text-align:center; margin-top:.5em;">
+<p>Fitted lines at s = 2 and 4 (12 participants). Sternberg, S. (1969). Memory-scanning: Mental processes revealed by reaction-time experiments. <em>American Scientist, 57</em>(4), 421–457, Fig. 11.</p>
+</div>
+</section>
+<section id="מה-המערך-נותן" class="slide level2 part-gate">
+<h2>מה המערך נותן</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span><span class="later"></span></div>
+  <div class="gate-title">מה המערך הפקטוריאלי נותן</div>
+  <div class="gate-why">ולמה הוא נעשה מרכזי בפסיכולוגיה ובמדעי המוח</div>
+</div>
+</section>
+<section id="שלוש-שאלות-מאותם-נבדקים" class="slide level2">
+<h2>שלוש שאלות מאותם נבדקים</h2>
+<div class="centered-content">
+<div>
 <ul>
-<li>המערך הפקטוריאלי מאפשר לבחון מספר גורמים במקביל ולזהות תלות ביניהם.</li>
-<li><strong>מודל אדיטיבי</strong> מניח שההשפעות של המנבאים פשוט מסתכמות (קווים מקבילים).</li>
-<li><strong>Dummy Coding</strong> מפרש את <span class="math inline">\(\beta_0\)</span> כקבוצת ייחוס.</li>
-<li><strong>Effect Coding</strong> מפרש את <span class="math inline">\(\beta_0\)</span> כהממוצע הכללי.</li>
+<li class="fragment"><strong>האפקט של A:</strong> טשטוש, מכל הנבדקים.</li>
+<li class="fragment"><strong>האפקט של B:</strong> מספר הספרות, <strong>מאותם</strong> נבדקים. שני ניסויים במחיר של אחד.</li>
+<li class="fragment"><strong>האם האפקט של A תלוי ב-B?</strong> את השאלה הזו אפשר לשאול רק כשמצליבים. זו ה-<span class="term">interaction</span>.</li>
 </ul>
+</div>
+</div>
+</section>
+<section id="שאלון-לטבע" class="slide level2">
+<h2>שאלון לטבע</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment">העצה המקובלת: לשאול את הטבע שאלה אחת בכל פעם, ולשנות גורם אחד בכל ניסוי.</li>
+<li class="fragment"><strong>Fisher (1926):</strong> זו טעות. כל תצפית עונה על כל השאלות.</li>
+<li class="fragment">בספר <em>The Design of Experiments</em> משנת 1935, Fisher קרא לזה <strong>מערך פקטוריאלי</strong>.</li>
+</ul>
+</div>
+<div class="soft-card fragment ltr" style="text-align:center; font-family:'Frank Ruhl Libre', serif; margin:.8em auto 0;">
+  “Nature … will best respond to a logical and carefully thought out questionnaire”
+  <span class="quote-src">R. A. Fisher (1926). The arrangement of field experiments. <i>Journal of the Ministry of Agriculture, 33</i>, 503–513.</span>
+</div>
+</div>
+</section>
+<section id="מהשדה-לפסיכולוגיה" class="slide level2">
+<h2>מהשדה לפסיכולוגיה</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment">Fisher פיתח את המערך הפקטוריאלי ואת ה-<span class="term">ANOVA</span> ב-Rothamsted, לניסויים חקלאיים בדשנים.</li>
+<li class="fragment">מאז שנות ה-40, ניסויים בפסיכולוגיה עברו ממשתנה אחד לכמה גורמים, וה-<span class="term">ANOVA</span> נעשתה הכלי המרכזי של הפסיכולוגיה הניסויית.</li>
+<li class="fragment">בפסיכולוגיה הקוגניטיבית, ההיגיון של Sternberg הפך לדרך מרכזית לפרק זמן תגובה לשלבים: גורמים שמתחברים פוגעים בשלבים שונים.</li>
+</ul>
+</div>
+</div>
+<div class="fig-caption ltr" style="font-size:.45em; color:var(--ink-soft); text-align:center; margin-top:.4em;">
+<p>Rucci, A. J., &amp; Tweney, R. D. (1980). Analysis of variance and the “second discipline” of scientific psychology: A historical account. <em>Psychological Bulletin, 87</em>(1), 166–184.</p>
+</div>
+</section>
+<section id="ומהפסיכולוגיה-למוח" class="slide level2">
+<h2>ומהפסיכולוגיה למוח</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong>מסוף שנות ה-80:</strong> בהדמיה מוחית (PET, ‏fMRI) מחסירים מפות: פעילות במשימה פחות פעילות במשימת בקרה. זו השיטה של Donders.</li>
+<li class="fragment"><strong>Friston ועמיתיו (1996):</strong> הפעילות של זיהוי עצמים באזור הרקתי-תחתון השתנתה מאוד כשהנבדקים גם שלפו את שם העצם.</li>
+<li class="fragment">זו <span class="term">interaction</span>, ורק מערך פקטוריאלי יכול לגלות אותה.</li>
+</ul>
+</div>
+</div>
+<div class="fig-caption ltr" style="font-size:.45em; color:var(--ink-soft); text-align:center; margin-top:.4em;">
+<p>Friston, K. J., et al.&nbsp;(1996). The trouble with cognitive subtraction. <em>NeuroImage, 4</em>(2), 97–104. <a href="https://doi.org/10.1006/nimg.1996.0033" target="_blank">doi.org/10.1006/nimg.1996.0033</a></p>
+</div>
+</section>
+<section id="ניסוי-בכיתה" class="slide level2 part-gate">
+<h2>ניסוי בכיתה</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <div class="gate-title">ניסוי בכיתה</div>
+  <div class="gate-why">הניסוי של Sternberg, בטלפון</div>
+</div>
+</section>
+<section id="הניסוי-שלנו" class="slide level2">
+<h2>הניסוי שלנו</h2>
+<div class="centered-content">
+
+<div style="display:flex; justify-content:center;">
+<table style="font-size:1.05em; margin:0; text-align:center;">
+  <thead><tr><th></th><th>2 ספרות</th><th>4 ספרות</th></tr></thead>
+  <tbody>
+    <tr><th style="text-align:right;">ספרה נקייה</th><td>בלוק</td><td>בלוק</td></tr>
+    <tr><th style="text-align:right;">ספרה מטושטשת</th><td>בלוק</td><td>בלוק</td></tr>
+  </tbody>
+</table>
+</div>
+<div style="margin-top:.8em;">
+<ul>
+<li class="fragment">כל אחד מכם עובר את <strong>ארבעת</strong> הבלוקים: מערך תוך-נבדקי.</li>
+<li class="fragment">המדד: <strong>זמן ממוצע לתשובה נכונה</strong>, בכל בלוק.</li>
+</ul>
+</div>
+<div class="discuss fragment">
+<p>לפני שמתחילים: הקווים אצלנו יהיו מקבילים, או ייפתחו?</p>
+</div>
+</div>
 <div class="footer footer-default">
 
 </div>

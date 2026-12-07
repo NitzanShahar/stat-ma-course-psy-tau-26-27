@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W8.V2 — Interaction במודל הליניארי</title>
+  <title>המערך הפקטוריאלי 2×2</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -323,164 +323,394 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="b">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W8.V2 — Interaction במודל הליניארי</h1>
-  <p class="subtitle">איבר המכפלה, ‘ההבדל בין ההבדלים’ והכשל הקלאסי בספרות</p>
+  <p class="week-label">שבוע 8</p>
+  <h1 class="title">המערך הפקטוריאלי 2×2</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">המודל המייצר עם שני גורמים, ארבעה פרמטרים, והנראות של כל הנתונים</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להוסיף את איבר המכפלה (Interaction) למודל הליניארי.</li>
-<li>להבין את הגדרת האינטראקציה: <strong>“ההבדל בין ההבדלים”</strong>.</li>
-<li>לזהות ולהימנע מ<strong>הכשל הנפוץ בספרות</strong> (בחינת אינטראקציה לפי אפקטים פשוטים).</li>
-<li>להכיר שלושה דפוסים מורפולוגיים של אינטראקציה.</li>
-</ul>
+<section id="ניסוי-sternberg-בכיתה" class="slide level2 part-gate">
+<h2>ניסוי Sternberg בכיתה</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">ניסוי Sternberg בכיתה</div>
+</div>
 </section>
-<section id="המודל-הליניארי-עם-אינטראקציה" class="slide level2">
-<h2>המודל הליניארי עם אינטראקציה</h2>
-<p>אנו מוסיפים למודל את איבר המכפלה <span class="math inline">\(X_1 \cdot X_2\)</span>:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 (X_1 \cdot X_2) + \epsilon_i\]</span></p>
+<section id="שני-גורמים-ארבעה-תנאים" class="slide level2">
+<h2>שני גורמים, ארבעה תנאים</h2>
+<div class="centered-content">
+
+<div dir="ltr" style="display:flex; justify-content:center;">
+<table style="font-size:.78em; margin:0; direction:ltr; text-align:center;">
+  <thead><tr><th style="background:none; border:none;"></th><th dir="rtl" style="text-align:center;">2 ספרות</th><th dir="rtl" style="text-align:center;">4 ספרות</th></tr></thead>
+  <tbody>
+    <tr><th dir="rtl" style="text-align:center;">נקי</th>
+      <td><div style="color:var(--ink-soft); font-size:.7em; letter-spacing:.3em;">4 9</div><div style="font-size:1.5em; font-weight:700;">9</div></td>
+      <td><div style="color:var(--ink-soft); font-size:.7em; letter-spacing:.3em;">4 9 2 7</div><div style="font-size:1.5em; font-weight:700;">2</div></td></tr>
+    <tr><th dir="rtl" style="text-align:center;">מטושטש</th>
+      <td><div style="color:var(--ink-soft); font-size:.7em; letter-spacing:.3em;">4 9</div><div style="font-size:1.5em; font-weight:700; filter:blur(3px);">9</div></td>
+      <td><div style="color:var(--ink-soft); font-size:.7em; letter-spacing:.3em;">4 9 2 7</div><div style="font-size:1.5em; font-weight:700; filter:blur(3px);">2</div></td></tr>
+  </tbody>
+</table>
+</div>
+<div style="margin-top:.6em;">
+<ul>
+<li class="fragment"><strong>מערך פקטוריאלי:</strong> שני גורמים, איכות הגירוי וגודל קבוצת הזיכרון, וכל רמה של האחד מופיעה עם כל רמה של השני.</li>
+<li class="fragment"><strong>המשתנה הנמדד:</strong> הזמן הממוצע לתשובה נכונה, בשניות.</li>
+<li class="fragment"><strong>מה הפרמטרים החבויים במודל אותם ננסה להעריך?</strong></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="המודל-המייצר" class="slide level2 part-gate">
+<h2>המודל המייצר</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">המודל המייצר</div>
+  <div class="gate-why">ממוצע לכל תא, במשוואה אחת</div>
+</div>
+</section>
+<section id="dummy-coding" class="slide level2">
+<h2>Dummy coding</h2>
+<div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong><span class="math inline">\(\beta_3\)</span>:</strong> פרמטר האינטראקציה!</li>
-<li class="fragment">מודד בכמה יחידות משתנה האפקט של <span class="math inline">\(X_1\)</span> כאשר <span class="math inline">\(X_2\)</span> עולה ביחידה אחת.</li>
-<li class="fragment"><strong>שקילות:</strong> <span class="math inline">\(\beta_3\)</span> מודד גם בכמה משתנה האפקט של <span class="math inline">\(X_2\)</span> כאשר <span class="math inline">\(X_1\)</span> עולה.</li>
-</ul>
-</div>
-</section>
-<section id="ההגדרה-היסודית-ההבדל-בין-ההבדלים" class="slide level2">
-<h2>ההגדרה היסודית: “ההבדל בין ההבדלים”</h2>
-<p>נביט בהפרש האפקט של <span class="math inline">\(X_1\)</span> בשני התנאים של <span class="math inline">\(X_2\)</span>:</p>
-<p><span class="math display">\[\Delta_1 = \text{Effect of } X_1 \text{ at } X_2=0\]</span> <span class="math display">\[\Delta_2 = \text{Effect of } X_1 \text{ at } X_2=1\]</span></p>
-<p><span class="math display">\[\beta_3 = \Delta_2 - \Delta_1\]</span></p>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>כלל ברזל</strong></p>
-</div>
-<div class="callout-content">
-<p>פרמטר האינטראקציה נאמד ונאמד בדיוק כמו כל פרמטר אחר במודל הליניארי!</p>
-</div>
-</div>
-</div>
-</section>
-<section id="הכשל-הנפוץ-ביותר-בספרות-המדעית" class="slide level2">
-<h2>הכשל הנפוץ ביותר בספרות המדעית!</h2>
-<p>חוקרים רבים טוענים לקיומה של אינטראקציה בדרך השגויה הבאה:</p>
-<div class="callout callout-danger callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הטעות הקלאסית</strong></p>
-</div>
-<div class="callout-content">
-<p>“בקבוצה A האפקט היה מובהק (<span class="math inline">\(p &lt; 0.05\)</span>), ואילו בקבוצה B האפקט לא היה מובהק (<span class="math inline">\(p &gt; 0.05\)</span>), ולכן יש אינטראקציה!”</p>
-</div>
-</div>
-</div>
-<div>
-<ul>
-<li class="fragment"><strong>מדוע זו טעות קשה?</strong> ההבדל בין “מובהק” ל”לא מובהק” אינו כשלעצמו מובהק סטטיסטית!</li>
-<li class="fragment"><strong>הדרך הנכונה:</strong> חובה לבחון ישירות את המובהקות/ה-Posterior של פרמטר האינטראקציה <strong><span class="math inline">\(\beta_3\)</span></strong>!</li>
-</ul>
-</div>
-</section>
-<section id="שלושה-דפוסים-של-אינטראקציה" class="slide level2">
-<h2>שלושה דפוסים של אינטראקציה</h2>
-<div class="columns">
-<div class="column" style="width:33%;">
-<h3 id="אדיטיבי-טהור">1. אדיטיבי טהור</h3>
-<ul>
-<li>קווים מקבילים לחלוטין.</li>
-<li><span class="math inline">\(\beta_3 = 0\)</span>.</li>
-</ul>
-</div><div class="column" style="width:33%;">
-<h3 id="אינטראקציה-של-הגברה">2. אינטראקציה של הגברה</h3>
-<ul>
-<li>האפקט קיים בשני התנאים, אך עוצמתו שונה.</li>
-<li>הקווים מתרחקים זה מזה.</li>
-</ul>
-</div><div class="column" style="width:33%;">
-<h3 id="crossover-interaction">3. Crossover Interaction</h3>
-<ul>
-<li>האפקט הופך את כיוונו בין התנאים!</li>
-<li>הקווים מצטלבים בצורת X.</li>
+<li class="fragment"><strong><span class="math inline">\(x_1\)</span>, איכות הגירוי:</strong> נקי מקבל <span class="math inline">\(x_1 = 0\)</span>, ומטושטש מקבל <span class="math inline">\(x_1 = 1\)</span>.</li>
+<li class="fragment"><strong><span class="math inline">\(x_2\)</span>, גודל הקבוצה:</strong> שתי ספרות מקבלות <span class="math inline">\(x_2 = 0\)</span>, וארבע ספרות מקבלות <span class="math inline">\(x_2 = 1\)</span>.</li>
+<li class="fragment"><strong>תא הייחוס:</strong> נקי עם שתי ספרות, שבו <span class="math inline">\(x_1 = 0\)</span> וגם <span class="math inline">\(x_2 = 0\)</span>.</li>
+<li class="fragment"><strong><span class="math inline">\(x_1 \cdot x_2\)</span>:</strong> משתנה שלישי, המכפלה של השניים. הוא 1 רק בתא של מטושטש עם ארבע ספרות.</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-שליטה-באינטראקציה-beta_3" class="slide level2">
-<h2>הדגמה אינטראקטיבית: שליטה באינטראקציה (<span class="math inline">\(\beta_3\)</span>)</h2>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>β1 (אפקט A): <b id="b1val_in">2.0</b>
-      <input type="range" id="b1_in" min="-10" max="10" step="0.5" value="2"></label>
-    <label>β2 (אפקט B): <b id="b2val_in">10.0</b>
-      <input type="range" id="b2_in" min="-10" max="10" step="0.5" value="10"></label>
-    <label>β3 (אינטראקציה): <b id="b3val_in">8.0</b>
-      <input type="range" id="b3_in" min="-10" max="10" step="0.5" value="8"></label>
-  </div>
-  <div id="demo-inter" style="width:100%; height:340px;"></div>
-  <div id="pattern_in" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px;"></div>
+<section id="המודל-המייצר-1" class="slide level2">
+<h2>המודל המייצר</h2>
+<div class="centered-content">
+<div class="flow-diagram" style="max-width:80%;">
+<div class="flow-node hidden-node fragment" data-fragment-index="1">
+<p><strong><span class="math inline">\(b_0 = \blacksquare, \quad b_1 = \blacksquare, \quad b_2 = \blacksquare, \quad b_3 = \blacksquare, \quad \sigma = \blacksquare\)</span></strong> · חבויים בטבע</p>
 </div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<div class="flow-arrow fragment" data-fragment-index="2">
+<p>▼</p>
+</div>
+<div class="flow-node ltr fragment" data-fragment-index="2">
+<p><span class="math display">\[\begin{aligned} y &amp;\sim \text{Normal}(\mu,\ \sigma) \\ \mu &amp;= b_0 + b_1 \cdot x_1 + b_2 \cdot x_2 + b_3 \cdot x_1 \cdot x_2 \end{aligned}\]</span></p>
+</div>
+<div class="flow-arrow fragment" data-fragment-index="3">
+<p>▼</p>
+</div>
+<div class="flow-node seen-node fragment" data-fragment-index="3">
+<p><strong><span class="math inline">\(y_1, y_2, \dots, y_{40}\)</span></strong> · זמני התגובה, בשניות</p>
+</div>
+</div>
+</div>
+</section>
+<section id="המודל-המייצר-בטבלה" class="slide level2">
+<h2>המודל המייצר בטבלה</h2>
+<div class="centered-content">
+
+<div id="gt2-tab" dir="ltr" style="direction:ltr; text-align:left;">
+<div style="display:flex; justify-content:center;">
+<table style="font-size:.62em; margin:0; direction:ltr; text-align:left;">
+  <thead><tr><th class="fragment" data-fragment-index="1"><i>i</i></th><th class="fragment" data-fragment-index="2">Quality</th><th class="fragment" data-fragment-index="2">Set size</th><th class="fragment" data-fragment-index="3"><i>x</i><sub>1</sub></th><th class="fragment" data-fragment-index="4"><i>x</i><sub>2</sub></th><th class="fragment" data-fragment-index="5"><i>x</i><sub>1</sub> · <i>x</i><sub>2</sub></th><th class="fragment" data-fragment-index="6" style="color:var(--model);"><i>μ</i></th><th class="fragment" data-fragment-index="7" style="color:var(--model);"><i>σ</i></th><th class="fragment" data-fragment-index="8" style="color:var(--seen);"><i>y</i></th></tr></thead>
+  <tbody>
+    <tr data-i="1" data-a="0" data-b="0"><td class="fragment" data-fragment-index="1">1</td><td class="fragment" data-fragment-index="2">נקי</td><td class="fragment" data-fragment-index="2">2</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment" data-fragment-index="4">0</td><td class="fragment" data-fragment-index="5">0</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="2" data-a="0" data-b="0"><td class="fragment" data-fragment-index="1">2</td><td class="fragment" data-fragment-index="2">נקי</td><td class="fragment" data-fragment-index="2">2</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment" data-fragment-index="4">0</td><td class="fragment" data-fragment-index="5">0</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="3" data-a="0" data-b="1"><td class="fragment" data-fragment-index="1">3</td><td class="fragment" data-fragment-index="2">נקי</td><td class="fragment" data-fragment-index="2">4</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment" data-fragment-index="4">1</td><td class="fragment" data-fragment-index="5">0</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="4" data-a="0" data-b="1"><td class="fragment" data-fragment-index="1">4</td><td class="fragment" data-fragment-index="2">נקי</td><td class="fragment" data-fragment-index="2">4</td><td class="fragment" data-fragment-index="3">0</td><td class="fragment" data-fragment-index="4">1</td><td class="fragment" data-fragment-index="5">0</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="5" data-a="1" data-b="0"><td class="fragment" data-fragment-index="1">5</td><td class="fragment" data-fragment-index="2">מטושטש</td><td class="fragment" data-fragment-index="2">2</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment" data-fragment-index="4">0</td><td class="fragment" data-fragment-index="5">0</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="6" data-a="1" data-b="0"><td class="fragment" data-fragment-index="1">6</td><td class="fragment" data-fragment-index="2">מטושטש</td><td class="fragment" data-fragment-index="2">2</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment" data-fragment-index="4">0</td><td class="fragment" data-fragment-index="5">0</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="7" data-a="1" data-b="1"><td class="fragment" data-fragment-index="1">7</td><td class="fragment" data-fragment-index="2">מטושטש</td><td class="fragment" data-fragment-index="2">4</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment" data-fragment-index="4">1</td><td class="fragment" data-fragment-index="5">1</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr data-i="8" data-a="1" data-b="1"><td class="fragment" data-fragment-index="1">8</td><td class="fragment" data-fragment-index="2">מטושטש</td><td class="fragment" data-fragment-index="2">4</td><td class="fragment" data-fragment-index="3">1</td><td class="fragment" data-fragment-index="4">1</td><td class="fragment" data-fragment-index="5">1</td><td class="fragment gt-mu" data-fragment-index="6"></td><td class="fragment gt-sd" data-fragment-index="7"></td><td class="fragment gt-y" data-fragment-index="8"></td></tr>
+    <tr style="font-family:'Cambria Math', 'Times New Roman', serif; font-size:1.3em; line-height:1;"><td class="fragment" data-fragment-index="1">⋮</td><td class="fragment" data-fragment-index="2">⋮</td><td class="fragment" data-fragment-index="2">⋮</td><td class="fragment" data-fragment-index="3">⋮</td><td class="fragment" data-fragment-index="4">⋮</td><td class="fragment" data-fragment-index="5">⋮</td><td class="fragment" data-fragment-index="6">⋮</td><td class="fragment" data-fragment-index="7">⋮</td><td class="fragment" data-fragment-index="8">⋮</td></tr>
+  </tbody>
+</table>
+</div>
+<div style="display:flex; gap:1.2em; justify-content:center; align-items:center; margin-top:.6em; font-size:.62em; color:var(--hidden); font-weight:700;">
+  <label><i>b</i><sub>0</sub> = <input id="gt2-b0" type="number" step="any" placeholder="—" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+  <label><i>b</i><sub>1</sub> = <input id="gt2-b1" type="number" step="any" placeholder="—" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+  <label><i>b</i><sub>2</sub> = <input id="gt2-b2" type="number" step="any" placeholder="—" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+  <label><i>b</i><sub>3</sub> = <input id="gt2-b3" type="number" step="any" placeholder="—" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+  <label><i>σ</i> = <input id="gt2-s" type="number" step="any" placeholder="—" style="width:4.2em; font:inherit; color:var(--ink); padding:.1em .3em; border:1.5px solid var(--hidden); border-radius:4px; background:var(--hidden-bg);"></label>
+</div>
+</div>
 <script>
-(function() {
-  let b0 = 10;
-  function drawInteractionDemo() {
-    let b1 = parseFloat(document.getElementById('b1_in').value);
-    let b2 = parseFloat(document.getElementById('b2_in').value);
-    let b3 = parseFloat(document.getElementById('b3_in').value);
-    document.getElementById('b1val_in').textContent = b1.toFixed(1);
-    document.getElementById('b2val_in').textContent = b2.toFixed(1);
-    document.getElementById('b3val_in').textContent = b3.toFixed(1);
-
-    let a1b1 = b0, a1b2 = b0 + b2;
-    let a2b1 = b0 + b1, a2b2 = b0 + b1 + b2 + b3;
-
-    let trace1 = { x: ['B1', 'B2'], y: [a1b1, a1b2], mode: 'lines+markers', name: 'A1 (ביקורת)', line: {color: '#2980b9', width: 3}, marker: {size: 9} };
-    let trace2 = { x: ['B1', 'B2'], y: [a2b1, a2b2], mode: 'lines+markers', name: 'A2 (ניסוי)', line: {color: '#c0392b', width: 3}, marker: {size: 9} };
-
-    let layout = {
-      title: `β3 = ${b3.toFixed(1)}`,
-      xaxis: { title: 'גורם B' },
-      yaxis: { title: 'תוצאה מנובאת (Y)', range: [-15, 45] },
-      margin: { t: 40, b: 40, l: 45, r: 20 }
-    };
-    Plotly.newPlot('demo-inter', [trace1, trace2], layout, {displayModeBar:false});
-
-    let effectAtB1 = a2b1 - a1b1, effectAtB2 = a2b2 - a1b2;
-    let pattern = document.getElementById('pattern_in');
-    if (Math.abs(b3) < 0.3) {
-      pattern.textContent = '1. אדיטיבי טהור — הקווים מקבילים (β3 ≈ 0)';
-      pattern.style.background = '#eef5fa'; pattern.style.color = '#185fa5';
-    } else if (effectAtB1 * effectAtB2 < 0) {
-      pattern.textContent = '3. Crossover Interaction — האפקט הופך כיוון בין התנאים!';
-      pattern.style.background = '#fdecea'; pattern.style.color = '#a32d2d';
-    } else {
-      pattern.textContent = '2. אינטראקציה של הגברה — האפקט קיים בשני התנאים, בעוצמה שונה';
-      pattern.style.background = '#fdf3e3'; pattern.style.color = '#a1690a';
+  (function () {
+    const root = document.getElementById('gt2-tab');
+    if (!root) return;
+    // תיבה ריקה = האות נשארת בטבלה. ערך = הוא מוצב בנוסחה
+    const num = id => { const v = document.getElementById(id).value.trim(); return v === '' ? null : +v; };
+    const fmt = v => (Math.round(v * 1000) / 1000).toString();
+    const sym = k => `<i>b</i><sub>${k}</sub>`;
+    function draw() {
+      const b = [0, 1, 2, 3].map(k => num('gt2-b' + k)), s = num('gt2-s'), all = b.every(v => v !== null);
+      root.querySelectorAll('tbody tr[data-a]').forEach(tr => {
+        const i = tr.dataset.i, x1 = +tr.dataset.a, x2 = +tr.dataset.b, xs = [1, x1, x2, x1 * x2];
+        const B = b.map((v, k) => v === null ? sym(k) : fmt(v));
+        const m = all ? fmt(b.reduce((a, v, k) => a + v * xs[k], 0)) : null;
+        tr.querySelector('.gt-mu').innerHTML = `<span style="color:var(--model);">${B[0]} + ${B[1]}·${x1} + ${B[2]}·${x2} + ${B[3]}·${x1 * x2}${m === null ? '' : ' = <b>' + m + '</b>'}</span>`;
+        const M = m === null ? '<i>μ</i>' : m, S = s === null ? '<i>σ</i>' : fmt(s);
+        tr.querySelector('.gt-sd').innerHTML = `<span style="color:var(--model);">${S}</span>`;
+        tr.querySelector('.gt-y').innerHTML = `<span style="color:var(--seen);"><i>y</i><sub>${i}</sub> ~ Normal(${M}, ${S})</span>`;
+      });
     }
-  }
-  ['b1_in','b2_in','b3_in'].forEach(id => document.getElementById(id).addEventListener('input', drawInteractionDemo));
-  setTimeout(drawInteractionDemo, 400);
-})();
+    ['gt2-b0', 'gt2-b1', 'gt2-b2', 'gt2-b3', 'gt2-s'].forEach(id => document.getElementById(id).addEventListener('input', draw));
+    draw();
+  })();
+</script>
+</div>
+</section>
+<section id="ממוצע-לכל-תא" class="slide level2">
+<h2>ממוצע לכל תא</h2>
+<div class="centered-content">
+
+<div dir="ltr" style="display:flex; justify-content:center;">
+<table style="font-size:.9em; margin:0; direction:ltr; text-align:center;">
+  <thead><tr><th style="background:none; border:none;"></th><th style="text-align:center;"><div dir="rtl">2 ספרות</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = 0</div></th><th style="text-align:center;"><div dir="rtl">4 ספרות</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = 1</div></th></tr></thead>
+  <tbody>
+    <tr><th style="text-align:center;"><div dir="rtl">נקי</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = 0</div></th>
+      <td class="fragment" data-fragment-index="1" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub></td>
+      <td class="fragment" data-fragment-index="2" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> + <i>b</i><sub>2</sub></td></tr>
+    <tr><th style="text-align:center;"><div dir="rtl">מטושטש</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = 1</div></th>
+      <td class="fragment" data-fragment-index="3" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> + <i>b</i><sub>1</sub></td>
+      <td class="fragment" data-fragment-index="4" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> + <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub> + <i>b</i><sub>3</sub></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="משמעות-הפרמטרים" class="slide level2">
+<h2>משמעות הפרמטרים</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong><span class="math inline">\(b_0\)</span>:</strong> הממוצע בתא הייחוס, נקי עם שתי ספרות.</li>
+<li class="fragment"><strong><span class="math inline">\(b_1\)</span>:</strong> ההבדל בין מטושטש לנקי, כשיש שתי ספרות (<span class="math inline">\(x_2 = 0\)</span>).</li>
+<li class="fragment"><strong><span class="math inline">\(b_2\)</span>:</strong> ההבדל בין ארבע לשתי ספרות, כשהגירוי נקי (<span class="math inline">\(x_1 = 0\)</span>).</li>
+<li class="fragment"><strong><span class="math inline">\(b_3\)</span>, <span class="term">interaction</span>:</strong> בכמה משתנה ההבדל בין מטושטש לנקי כשיש ארבע ספרות. שם ההבדל הוא <span class="math inline">\(b_1 + b_3\)</span>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="המודל-המייצר-בגרף" class="slide level2 example-slide">
+<h2>המודל המייצר בגרף</h2>
+<script>
+  // ── הנתונים והווידג'ט המשותפים לכל המצגת ──
+  window.W8V2 = (function () {
+    // נתונים מדומים במבנה של ניסוי Sternberg בכיתה: זמן ממוצע לתשובה נכונה (שניות), 10 תצפיות בכל תא.
+    // נוצרו מ-b₀ = 0.62, b₁ = 0.10, b₂ = 0.14, b₃ = 0.02, σ = 0.07, ועוגלו ל-0.01. C[x₁][x₂]: x₁ = 1 מטושטש, x₂ = 1 ארבע ספרות
+    const C = [
+      [[0.59, 0.63, 0.68, 0.67, 0.74, 0.62, 0.56, 0.64, 0.47, 0.59],   // נקי, 2 ספרות
+       [0.78, 0.76, 0.88, 0.74, 0.72, 0.82, 0.78, 0.68, 0.72, 0.66]],  // נקי, 4 ספרות
+      [[0.84, 0.72, 0.86, 0.62, 0.72, 0.80, 0.71, 0.69, 0.66, 0.57],   // מטושטש, 2 ספרות
+       [0.99, 0.88, 0.84, 0.76, 0.82, 0.91, 0.83, 0.83, 0.92, 0.98]]   // מטושטש, 4 ספרות
+    ];
+    const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
+    const M = C.map(r => r.map(avg)), N = 40;
+    const mu = (b, x1, x2) => b[0] + b[1] * x1 + b[2] * x2 + b[3] * x1 * x2;
+    // log-likelihood של כל הנתונים: סכום ה-log של הצפיפות של כל תצפית בפעמון של התא שלה
+    const ll = (b, s) => { let t = 0; [0, 1].forEach(x1 => [0, 1].forEach(x2 => { const m = mu(b, x1, x2); C[x1][x2].forEach(y => { t += -.5 * ((y - m) / s) ** 2 - Math.log(s * Math.sqrt(2 * Math.PI)); }); })); return t; };
+    // השיא: ממוצעי התאים, ו-σ מהסטיות מהם
+    const est = [M[0][0], M[1][0] - M[0][0], M[0][1] - M[0][0], M[1][1] - M[1][0] - M[0][1] + M[0][0]];
+    let SS = 0; [0, 1].forEach(x1 => [0, 1].forEach(x2 => C[x1][x2].forEach(y => { SS += (y - M[x1][x2]) ** 2; })));
+    const sHat = Math.sqrt(SS / N);
+    // jitter קבוע לנקודות
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const J = C.map(r => r.map(d => d.map(() => rnd() * 2 - 1)));
+    // הווידג'ט: ארבעה פעמונים (תא לכל אחד), פסים ל-b₀…b₃ ול-σ, ובמצב 'data' גם הנתונים ו-log-likelihood
+    function grid(root, mode) {
+      const data = mode === 'data';
+      const PAR = [{ k: 'b₀', min: .4, max: 1, step: .01 }, { k: 'b₁', min: -.3, max: .3, step: .01 }, { k: 'b₂', min: -.3, max: .3, step: .01 },
+                   { k: 'b₃', min: -.3, max: .3, step: .01 }, { k: 'σ', min: .03, max: .25, step: .005 }];
+      const START = data ? [.8, 0, 0, 0, .15] : [.62, .1, .14, .02, .07];
+      let P = START.slice();
+      // צבע המודל המייצר (כתום) והתצפיות (שחור). במצב 'data' הפעמונים מקווקווים: זה המודל המשוער
+      const GM = 'var(--warn)', GMBG = 'var(--warn-bg)', OBS = 'var(--ink)', DASH = data ? ' stroke-dasharray="7 5"' : '';
+      let GEN = null;   // תצפיות שנוצרו מהמודל המייצר (במצב 'model')
+      root.innerHTML = `<div dir="ltr" style="display:flex; gap:22px; align-items:center;">
+          <div style="flex:1; min-width:0;">
+            <svg class="w8-plot" viewBox="0 0 720 430" style="width:100%; height:auto; display:block;" aria-label="ארבעה תאים: פעמון לכל תא סביב ה-μ שלו${data ? ', והתצפיות של כל תא' : ''}"></svg>
+          </div>
+          <div style="width:330px; font-size:.6em;">
+            ${PAR.map((p, i) => `<label style="display:grid; grid-template-columns:1.8em 1fr 3.4em; gap:8px; align-items:center; margin:.7em 0; color:var(--hidden); font-weight:700;"><span>${p.k}</span><input type="range" data-i="${i}" min="${p.min}" max="${p.max}" step="${p.step}" aria-label="${p.k}" style="width:100%; height:24px; margin:0; direction:ltr; accent-color:var(--hidden);"><span class="v" style="color:var(--ink); text-align:right; font-variant-numeric:tabular-nums;"></span></label>`).join('')}
+            ${data ? `<div style="margin-top:1em; padding-top:.7em; border-top:1px solid var(--rule); text-align:center;"><div style="color:var(--ink-soft); font-weight:600;">log-likelihood</div><div class="ll" style="font-size:3em; font-weight:700; color:var(--curve); line-height:1.15; font-variant-numeric:tabular-nums;"></div></div>` : ''}
+            <div dir="rtl" style="display:flex; gap:8px; justify-content:center; margin-top:.9em;">${data ? '<button class="demo-btn ghost" data-a="top">השיא</button>' : '<button class="demo-btn" data-a="gen">מודל מייצר</button>'}<button class="demo-btn ghost" data-a="reset">איפוס</button></div>
+          </div>
+        </div>`;
+      const svg = root.querySelector('.w8-plot'), R = [...root.querySelectorAll('input[type=range]')], V = [...root.querySelectorAll('.v')];
+      const lo = .3, hi = 1.2, yt = 44, yb = 318, Y = v => yb - (v - lo) / (hi - lo) * (yb - yt), axX = 58, bW = 66;
+      // לכל תא: עמודת התצפיות, והרצפה של הפעמון מימין לה. ציר ה-x הוא x₂, ובתוך כל קבוצה x₁
+      const COL = [];
+      [0, 1].forEach(x2 => [0, 1].forEach(x1 => { const gx = 80 + x2 * 320 + x1 * 145; COL.push({ x1, x2, x0: gx + 4, xe: gx + 52, floor: gx + 60 }); }));
+      const LAB = [['μ = b₀', 'μ = b₀ + b₂'], ['μ = b₀ + b₁', 'μ = b₀ + b₁ + b₂ + b₃']];
+      const dens = (y, m, s) => Math.exp(-.5 * ((y - m) / s) ** 2);
+      function draw() {
+        const SD = P[4];
+        let s = '';
+        [.4, .6, .8, 1, 1.2].forEach(v => { s += `<line x1="${axX}" y1="${Y(v)}" x2="690" y2="${Y(v)}" stroke="var(--rule)"/>
+          <text x="${axX - 10}" y="${Y(v) + 5}" text-anchor="end" direction="ltr" font-size="15" fill="var(--ink-soft)">${v.toFixed(1)}</text>`; });
+        s += `<line x1="${axX}" y1="${yt}" x2="${axX}" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>
+              <text x="14" y="${(yt + yb) / 2}" text-anchor="middle" direction="rtl" font-size="15" fill="var(--ink-soft)" transform="rotate(-90 14 ${(yt + yb) / 2})">זמן לתשובה נכונה (שניות)</text>`;
+        // מקרא בפינה הימנית העליונה: מלבן בצבע המודל המייצר
+        s += `<rect x="${data ? 452 : 530}" y="6" width="34" height="18" rx="3" fill="${GMBG}" stroke="${GM}" stroke-width="2.5"${DASH}/>
+              <text x="${data ? 494 : 572}" y="21" direction="ltr" font-size="16" font-weight="600" fill="${GM}">${data ? 'Generative Model Assumed' : 'Generative Model'}</text>`;
+        [0, 1].forEach(x2 => { const c = 80 + x2 * 320 + 136;
+          s += `<text x="${c}" y="${yb + 72}" text-anchor="middle" direction="rtl" font-size="18" font-weight="700" fill="var(--ink)">${x2 ? '4 ספרות' : '2 ספרות'}</text>
+                <text x="${c}" y="${yb + 94}" text-anchor="middle" direction="ltr" font-size="15" fill="var(--ink-soft)">x₂ = ${x2}</text>`; });
+        COL.forEach(q => {
+          const m = mu(P, q.x1, q.x2), f = q.floor;
+          let b = '', y0 = null, y1 = null;
+          for (let i = 0; i <= 120; i++) { const v = m - 3.2 * SD + i / 120 * 6.4 * SD; if (v < lo || v > hi) continue; if (y0 === null) y0 = Y(v); y1 = Y(v); b += (b ? 'L' : 'M') + (f + dens(v, m, SD) * bW).toFixed(1) + ',' + Y(v).toFixed(1); }
+          if (b) s += `<path d="M${f},${y0.toFixed(1)}${b.replace('M', 'L')}L${f},${y1.toFixed(1)}Z" fill="${GMBG}" stroke="none"/>
+                <path d="${b}" fill="none" stroke="${GM}" stroke-width="2.5"${DASH}/>
+                <line x1="${f}" y1="${y0}" x2="${f}" y2="${y1}" stroke="var(--ink)" stroke-width="3"/>`;
+          if (m >= lo && m <= hi) s += `<line x1="${q.x0 - 6}" y1="${Y(m)}" x2="${f + bW}" y2="${Y(m)}" stroke="${GM}" stroke-width="2" stroke-dasharray="6 5"/>`;
+          s += `<text x="${(q.x0 + f + bW) / 2}" y="${yb + 24}" text-anchor="middle" direction="rtl" font-size="16" font-weight="600" fill="var(--ink)">${q.x1 ? 'מטושטש' : 'נקי'}</text>
+                <text x="${(q.x0 + f + bW) / 2}" y="${yb + 44}" text-anchor="middle" direction="ltr" font-size="12.5" fill="${GM}">${LAB[q.x1][q.x2]}</text>`;
+          if (!data) {
+            if (GEN) GEN[q.x1][q.x2].forEach((y, i) => { const x = q.x0 + (J[q.x1][q.x2][i] + 1) / 2 * (q.xe - q.x0);
+              if (y >= lo && y <= hi) s += `<circle cx="${x}" cy="${Y(y)}" r="5" fill="${OBS}"/>`; });
+            return;
+          }
+          // התצפיות: קו אל בסיס הפעמון, והצפיפות שלה (הקו האדום) עד הפעמון. תצפית שהפעמון לא מכסה מחווירה
+          C[q.x1][q.x2].forEach((y, i) => { const x = q.x0 + (J[q.x1][q.x2][i] + 1) / 2 * (q.xe - q.x0), d = dens(y, m, SD);
+            s += `<line x1="${x}" y1="${Y(y)}" x2="${f}" y2="${Y(y)}" stroke="${OBS}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".35"/>
+                  <line x1="${f}" y1="${Y(y)}" x2="${f + d * bW}" y2="${Y(y)}" stroke="var(--curve)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`; });
+          C[q.x1][q.x2].forEach((y, i) => { const x = q.x0 + (J[q.x1][q.x2][i] + 1) / 2 * (q.xe - q.x0);
+            s += `<circle cx="${x}" cy="${Y(y)}" r="5" fill="${OBS}" opacity="${.2 + .8 * dens(y, m, SD)}"/>`; });
+        });
+        svg.innerHTML = s;
+        P.forEach((v, i) => { R[i].value = v; V[i].textContent = v.toFixed(i === 4 ? 3 : 2).replace('-', '−'); });
+        if (data) root.querySelector('.ll').textContent = ll(P, SD).toFixed(2).replace('-', '−');
+      }
+      R.forEach(r => r.addEventListener('input', () => { P[+r.dataset.i] = +r.value; draw(); }));
+      root.querySelector('[data-a=reset]').onclick = () => { P = START.slice(); GEN = null; draw(); };
+      // מודל מייצר: 10 תצפיות חדשות לכל תא מה-Normal(μ, σ) של הפסים הנוכחיים
+      if (!data) root.querySelector('[data-a=gen]').onclick = () => {
+        const z = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+        GEN = [0, 1].map(x1 => [0, 1].map(x2 => Array.from({ length: 10 }, () => mu(P, x1, x2) + P[4] * z())));
+        draw();
+      };
+      // השיא שאפשר להגיע אליו בפסים: הצירוף הטוב ביותר על הצעדים של הפסים, סביב השיא המדויק
+      if (data) root.querySelector('[data-a=top]').onclick = () => {
+        const near = (v, st) => [-2, -1, 0, 1, 2].map(k => Math.round((Math.round(v / st) + k) * st * 1000) / 1000);
+        let best = -Infinity;
+        near(est[0], .01).forEach(a => near(est[1], .01).forEach(b => near(est[2], .01).forEach(c => near(est[3], .01).forEach(d => near(sHat, .005).forEach(s => {
+          const v = ll([a, b, c, d], s); if (v > best) { best = v; P = [a, b, c, d, s]; } })))));
+        draw();
+      };
+      draw();
+    }
+    return { C, M, N, mu, ll, est, sHat, grid };
+  })();
+</script>
+<div class="demo-panel" id="mg-panel"></div>
+<script>
+  (function () { const el = document.getElementById('mg-panel'); if (el && window.W8V2) W8V2.grid(el, 'model'); })();
+</script>
+<div class="demo-note">
+<p>פעמון לכל תא, ולכולם אותו <span class="math inline">\(\sigma\)</span>. <span class="math inline">\(b_1\)</span> מזיז את שני הפעמונים של מטושטש, <span class="math inline">\(b_2\)</span> את שני הפעמונים של ארבע ספרות, ו-<span class="math inline">\(b_3\)</span> רק את הפעמון של מטושטש עם ארבע ספרות.</p>
+</div>
+</section>
+<section id="נראות-של-כל-הנתונים" class="slide level2 part-gate">
+<h2>נראות של כל הנתונים</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span><span class="later"></span></div>
+  <div class="gate-title">נראות של כל הנתונים</div>
+  <div class="gate-why">חמישה פרמטרים, ומספר אחד</div>
+</div>
+</section>
+<section id="log-likelihood" class="slide level2">
+<h2>log-likelihood</h2>
+<div class="centered-content">
+<p>לכל צירוף של <span class="math inline">\(b_0, b_1, b_2, b_3\)</span> ו-<span class="math inline">\(\sigma\)</span> בודקים כמה סביר לקבל את 40 התצפיות שלנו: מכפלה של 40 צפיפויות.</p>
+<div style="font-size:1.4em; margin-top:.3em;">
+<p><span class="math display">\[P(Y \mid \theta = [b_0,\ b_1,\ b_2,\ b_3,\ \sigma])\]</span></p>
+</div>
+<div class="fragment">
+<p>ה-log הופך את המכפלה לסכום, והשיא נשאר באותו מקום:</p>
+<div style="font-size:1.4em; margin-top:.3em;">
+<p><span class="math display">\[\log P(Y \mid \theta) = \sum_{i=1}^{40} \log P\big(y_i \mid \text{Normal}(\mu_i,\ \sigma)\big)\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="נראות-למצוא-את-השיא" class="slide level2 example-slide">
+<h2>נראות: למצוא את השיא</h2>
+<div class="demo-panel" id="lg-panel"></div>
+<script>
+  (function () { const el = document.getElementById('lg-panel'); if (el && window.W8V2) W8V2.grid(el, 'data'); })();
+</script>
+<div class="demo-note">
+<p>הקווים האדומים הם הצפיפות של כל תצפית בפעמון של התא שלה, ותצפית שהפעמון לא מכסה מחווירה. המספר הוא סכום ה-log של כל 40 הצפיפויות: הזיזו את הפסים עד שהוא הכי גבוה.</p>
+</div>
+</section>
+<section id="effect-coding" class="slide level2 part-gate">
+<h2>Effect coding</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <div class="gate-title">Effect coding</div>
+  <div class="gate-why">אותו מודל, עם −1 ו-+1 במקום 0 ו-1</div>
+</div>
+</section>
+<section id="effect-coding-1" class="slide level2">
+<h2>Effect coding</h2>
+<div class="centered-content">
+
+<div dir="ltr" style="display:flex; justify-content:center;">
+<table style="font-size:.9em; margin:0; direction:ltr; text-align:center;">
+  <thead><tr><th style="background:none; border:none;"></th><th style="text-align:center;"><div dir="rtl">2 ספרות</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = −1</div></th><th style="text-align:center;"><div dir="rtl">4 ספרות</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = +1</div></th></tr></thead>
+  <tbody>
+    <tr><th style="text-align:center;"><div dir="rtl">נקי</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = −1</div></th>
+      <td class="fragment" data-fragment-index="1" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> − <i>b</i><sub>1</sub> − <i>b</i><sub>2</sub> + <i>b</i><sub>3</sub></td>
+      <td class="fragment" data-fragment-index="2" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> − <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub> − <i>b</i><sub>3</sub></td></tr>
+    <tr><th style="text-align:center;"><div dir="rtl">מטושטש</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = +1</div></th>
+      <td class="fragment" data-fragment-index="3" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> + <i>b</i><sub>1</sub> − <i>b</i><sub>2</sub> − <i>b</i><sub>3</sub></td>
+      <td class="fragment" data-fragment-index="4" style="color:var(--model); padding:.6em 1.2em;"><i>μ</i> = <i>b</i><sub>0</sub> + <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub> + <i>b</i><sub>3</sub></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="מה-משתנה-במשמעות-של-b" class="slide level2">
+<h2>מה משתנה במשמעות של b</h2>
+<div class="centered-content">
+<div>
+<ul>
+<li class="fragment"><strong><span class="ltr"><span class="math inline">\(b_0 =\)</span> <span id="ec-b0"></span></span>:</strong> הממוצע של ארבעת התאים. ב-dummy coding הוא היה <span id="dc-b0" class="ltr"></span>, הממוצע בתא הייחוס.</li>
+<li class="fragment"><strong><span class="ltr"><span class="math inline">\(b_1 =\)</span> <span id="ec-b1"></span></span>:</strong> חצי מההבדל בין מטושטש לנקי, בממוצע על שתי ספרות וארבע. <span class="math inline">\(b_2\)</span> באותו אופן, לגודל הקבוצה.</li>
+<li class="fragment"><strong><span class="ltr"><span class="math inline">\(b_3 =\)</span> <span id="ec-b3"></span></span>:</strong> רבע מ-<span class="math inline">\(b_3\)</span> של dummy coding (<span id="dc-b3" class="ltr"></span>). אותה <span class="term">interaction</span>, ביחידה אחרת.</li>
+<li class="fragment"><strong>מה לא משתנה:</strong> אותם ארבעה ממוצעים, ואותו log-likelihood בשיא.</li>
+</ul>
+</div>
+</div>
+<script>
+  (function () {
+    const V = window.W8V2;
+    if (!V) return;
+    const M = V.M, f = v => v.toFixed(3), set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = f(v); };
+    // מאותם ממוצעי תאים: effect coding (−1/+1) מול dummy coding (0/1)
+    set('ec-b0', (M[0][0] + M[0][1] + M[1][0] + M[1][1]) / 4);
+    set('ec-b1', (M[1][0] + M[1][1] - M[0][0] - M[0][1]) / 4);
+    set('ec-b3', (M[0][0] - M[0][1] - M[1][0] + M[1][1]) / 4);
+    set('dc-b0', V.est[0]); set('dc-b3', V.est[3]);
+  })();
 </script>
 </section>
-<section id="סיכום-w8.v2" class="slide level2">
-<h2>סיכום W8.V2</h2>
+<section id="סיכום" class="slide level2 summary-slide">
+<h2>סיכום</h2>
+<div>
 <ul>
-<li>פרמטר האינטראקציה (<span class="math inline">\(\beta_3\)</span>) מודד את <strong>“ההבדל בין ההבדלים”</strong>.</li>
-<li>חובה לבחון ישירות את <span class="math inline">\(\beta_3\)</span> ולא להסתמך על השוואת אפקטים פשוטים.</li>
-<li>אינטראקציה משנה את מורפולוגיית הקווים במפתח הגרפי (מביאה לחוסר מקבילות או הצטלבות).</li>
+<li class="fragment"><strong>מערך פקטוריאלי 2×2:</strong> שני גורמים, וכל רמה של האחד עם כל רמה של השני. ארבעה תאים.</li>
+<li class="fragment"><strong>Dummy coding:</strong> <span class="math inline">\(x_1\)</span> ו-<span class="math inline">\(x_2\)</span> מקבלים 0 או 1, ו-<span class="math inline">\(x_1 \cdot x_2\)</span> הוא 1 רק בתא שבו שניהם 1.</li>
+<li class="fragment"><strong>המודל המייצר:</strong> <span class="math inline">\(y \sim \text{Normal}(\mu,\ \sigma)\)</span>, <span class="math inline">\(\mu = b_0 + b_1 \cdot x_1 + b_2 \cdot x_2 + b_3 \cdot x_1 \cdot x_2\)</span>. ממוצע לכל תא, ו-<span class="math inline">\(\sigma\)</span> משותף.</li>
+<li class="fragment"><strong>הפרמטרים:</strong> <span class="math inline">\(b_0\)</span> הוא תא הייחוס, <span class="math inline">\(b_1\)</span> ו-<span class="math inline">\(b_2\)</span> הם הבדלים כשהגורם השני ב-0, ו-<span class="math inline">\(b_3\)</span> הוא השינוי בהבדל של <span class="math inline">\(x_1\)</span> כש-<span class="math inline">\(x_2 = 1\)</span>.</li>
+<li class="fragment"><strong>log-likelihood:</strong> סכום ה-log של הצפיפויות של כל התצפיות. השיא בממוצעי התאים.</li>
+<li class="fragment"><strong>Effect coding:</strong> אותם ממוצעים, ומשמעות אחרת לכל <span class="math inline">\(b\)</span>: <span class="math inline">\(b_0\)</span> הוא הממוצע של כל התאים.</li>
 </ul>
+</div>
 <div class="footer footer-default">
 
 </div>

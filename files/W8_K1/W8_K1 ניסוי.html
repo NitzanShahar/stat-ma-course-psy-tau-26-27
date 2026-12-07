@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<title>W8.K1 ניסוי זיכרון</title>
+<style>
+  :root { --bg:#f6f4ef; --ink:#2b2b2b; --quiet:#8a857c; --line:#d9d4ca; --accent:#2e7440; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden;
+    overscroll-behavior:none; -webkit-text-size-adjust:100%;
+    font-family:"Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  body { touch-action:manipulation; display:flex; flex-direction:column; height:100vh; height:100dvh; }
+  #stage { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:16px; min-height:0; }
+  .title { font-size:clamp(28px, 8vw, 56px); font-weight:700; margin:0 0 .35em; }
+  .hint  { font-size:clamp(17px, 4.6vw, 24px); color:var(--quiet); margin:0 0 1.2em; line-height:1.45; max-width:22em; }
+  .hint:last-child { margin-bottom:0; }
+  .go { font:inherit; font-size:clamp(20px, 5.5vw, 28px); font-weight:700; color:#fff; background:var(--accent);
+    border:0; border-radius:14px; padding:.6em 2.2em; cursor:pointer; touch-action:manipulation; text-decoration:none; display:inline-block; }
+  .set { direction:ltr; unicode-bidi:isolate; font-weight:800; font-size:clamp(56px, 17vw, 150px); line-height:1;
+    letter-spacing:.12em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fix { font-size:clamp(40px, 10vw, 80px); color:var(--quiet); line-height:1; }
+  .mark { font-size:clamp(20px, 5vw, 28px); color:var(--quiet); }
+  canvas { display:block; }
+  #answers { display:none; gap:12px; padding:0 16px calc(16px + env(safe-area-inset-bottom)); }
+  body.trial #answers { display:flex; }
+  #answers button { flex:1; font:inherit; font-size:clamp(22px, 6vw, 32px); font-weight:700; color:var(--ink);
+    background:#fff; border:2px solid var(--ink); border-radius:16px; height:max(96px, 20vh); cursor:pointer;
+    touch-action:manipulation; transition:opacity .1s; }
+  #answers button:disabled { opacity:.3; }
+  #answers button.hit { background:var(--line); }
+  table { border-collapse:collapse; margin:0 auto 1.4em; font-variant-numeric:tabular-nums; }
+  th, td { padding:.35em .6em; }
+  thead th { font-size:clamp(15px, 4vw, 20px); font-weight:500; color:var(--quiet); border-bottom:2px solid var(--line); }
+  tbody th { font-size:clamp(17px, 4.6vw, 22px); font-weight:600; text-align:start; }
+  tbody tr + tr th, tbody tr + tr td { border-top:1px solid var(--line); }
+  td { font-size:clamp(34px, 10vw, 60px); font-weight:800; direction:ltr; }
+  .unit { font-size:clamp(15px, 4vw, 20px); color:var(--quiet); margin:0 0 1.2em; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="answers"><button id="yes" type="button" disabled>היה</button><button id="no" type="button" disabled>לא היה</button></div>
+<script>
+// ---- settings ----
+const SURVEY_URL = '';        // Qualtrics link; when empty, the survey button is hidden
+const SET_MS = 1800;          // memory set on screen
+const FIX_MS = 400;           // fixation before the probe
+const ITI_MS = 500;           // blank between trials
+const ERR_MS = 700;           // "טעות" shown after a wrong answer (the trial is not counted)
+const N_PER_BLOCK = 12;       // scored trials per block (half "היה", half "לא היה")
+const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const CONDS = [['clear', 2], ['clear', 4], ['degraded', 2], ['degraded', 4]];
+const PRACTICE = [['clear', 2, true], ['degraded', 4, false], ['degraded', 2, false], ['clear', 4, true]];
+
+// ---- helpers ----
+const stage = document.getElementById('stage');
+const btnYes = document.getElementById('yes'), btnNo = document.getElementById('no');
+const rnd = n => Math.floor(Math.random() * n);
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const ink = getComputedStyle(document.documentElement);
+const C_INK = ink.getPropertyValue('--ink').trim(), C_BG = ink.getPropertyValue('--bg').trim();
+
+let lastProbe = null;
+function makeTrial(quality, size, isYes) {
+  let set, probe;
+  do {
+    set = shuffle(DIGITS.slice()).slice(0, size);
+    const pool = isYes ? set : DIGITS.filter(d => !set.includes(d));
+    probe = pool[rnd(pool.length)];
+  } while (probe === lastProbe);
+  lastProbe = probe;
+  return { quality, size, set, probe, isYes };
+}
+function makeBlock(quality, size) {
+  const yes = Array.from({ length: N_PER_BLOCK }, (_, k) => k < N_PER_BLOCK / 2);
+  return shuffle(yes).map(y => makeTrial(quality, size, y));
+}
+
+// ---- probe drawn on a canvas; degraded = lower contrast + random noise dots + holes ----
+function drawProbe(digit, quality) {
+  const css = Math.round(Math.min(window.innerWidth * 0.62, stage.clientHeight * 0.8, 260));
+  const dpr = window.devicePixelRatio || 1;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = Math.round(css * dpr);
+  cv.style.width = cv.style.height = css + 'px';
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  g.fillStyle = C_BG; g.fillRect(0, 0, css, css);
+  const color = quality === 'clear' ? C_INK : '#8f897e';
+  g.fillStyle = color;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 ' + Math.round(css * 0.78) + 'px Heebo, "Segoe UI", Arial, sans-serif';
+  g.fillText(String(digit), css / 2, css * 0.54);
+  if (quality === 'degraded') {
+    const cell = Math.max(4, css / 30);
+    const n = Math.round((css / cell) * (css / cell) * 0.3);
+    for (let k = 0; k < n; k++) {             // noise dots, same color as the digit
+      g.fillRect(Math.random() * css, Math.random() * css, cell * (0.6 + Math.random() * 0.6), cell * (0.6 + Math.random() * 0.6));
+    }
+    g.fillStyle = C_BG;
+    for (let k = 0; k < n * 0.8; k++) {       // holes in the strokes
+      g.fillRect(Math.random() * css, Math.random() * css, cell * 0.9, cell * 0.9);
+    }
+  }
+  return cv;
+}
+
+// ---- experiment state ----
+const results = {};   // results['clear-2'] = { rts:[seconds], errors:n }
+CONDS.forEach(([q, s]) => results[q + '-' + s] = { rts: [], errors: 0 });
+const blockOrder = shuffle(CONDS.slice());
+let phase = 'start';  // start | between | trial | done
+let trials = [], ti = 0, blockIdx = -1;   // blockIdx -1 = practice
+let state = 'idle', t0 = 0, timers = [];
+const log = [];       // every answered trial (for checking)
+
+function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+function screen(html) { document.body.classList.remove('trial'); stage.innerHTML = html; }
+
+function showStart() {
+  phase = 'start';
+  const keys = matchMedia('(hover: hover) and (pointer: fine)').matches
+    ? '<p class="hint" style="font-size:16px">במקלדת: חץ ימינה = היה · חץ שמאלה = לא היה</p>' : '';
+  screen('<p class="title">זיכרון ספרות</p>' +
+    '<p class="hint">יופיעו כמה ספרות, ואחריהן ספרה אחת. האם היא הייתה ביניהן? עונים מהר, ובלי טעויות.</p>' +
+    '<button class="go" type="button" id="go">התחלה</button>' + keys);
+}
+function showBetween() {
+  phase = 'between';
+  const sub = blockIdx === 0 ? '<p class="hint">האימון הסתיים. מכאן הזמן נמדד.</p>' : '';
+  screen('<p class="title">בלוק ' + (blockIdx + 1) + ' מתוך 4</p>' + sub +
+    '<button class="go" type="button" id="go">המשך</button>');
+}
+function proceed() {
+  if (phase === 'start') { trials = PRACTICE.map(([q, s, y]) => makeTrial(q, s, y)); ti = 0; blockIdx = -1; startTrials(); }
+  else if (phase === 'between') { const [q, s] = blockOrder[blockIdx]; trials = makeBlock(q, s); ti = 0; startTrials(); }
+}
+function startTrials() {
+  phase = 'trial';
+  document.body.classList.add('trial');
+  runTrial();
+}
+function setButtons(on) { btnYes.disabled = btnNo.disabled = !on; btnYes.classList.remove('hit'); btnNo.classList.remove('hit'); }
+
+function runTrial() {
+  const tr = trials[ti];
+  setButtons(false);
+  state = 'set';
+  stage.innerHTML = '<div class="set">' + tr.set.join(' ') + '</div>';
+  later(() => {
+    state = 'fix';
+    stage.innerHTML = '<div class="fix">+</div>';
+    later(() => {
+      const cv = drawProbe(tr.probe, tr.quality);
+      let shown = false;
+      const onset = () => {               // probe onset = the frame in which it is put on screen
+        if (shown) return; shown = true;
+        stage.innerHTML = ''; stage.appendChild(cv);
+        t0 = performance.now();
+        state = 'probe';
+        setButtons(true);
+      };
+      requestAnimationFrame(onset);
+      later(onset, 100);                  // fallback if frames are paused (hidden tab)
+    }, FIX_MS);
+  }, SET_MS);
+}
+
+function answer(saidYes, btn) {
+  if (phase !== 'trial' || state !== 'probe') return;
+  const rt = (performance.now() - t0) / 1000;
+  state = 'iti';
+  if (btn) btn.classList.add('hit');
+  btnYes.disabled = btnNo.disabled = true;
+  const tr = trials[ti];
+  const correct = saidYes === tr.isYes;
+  const key = tr.quality + '-' + tr.size;
+  log.push({ block: blockIdx, quality: tr.quality, size: tr.size, isYes: tr.isYes, correct, rt });
+  if (blockIdx >= 0) { if (correct) results[key].rts.push(rt); else results[key].errors++; }
+  stage.innerHTML = correct ? '' : '<div class="mark">טעות</div>';
+  later(nextTrial, correct ? ITI_MS : ERR_MS);
+}
+function nextTrial() {
+  ti++;
+  if (ti < trials.length) { runTrial(); return; }
+  blockIdx++;
+  if (blockIdx < 4) showBetween(); else showEnd();
+}
+
+function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
+function cell(q, s) { const m = mean(results[q + '-' + s].rts); return m === null ? '—' : m.toFixed(2); }
+function showEnd() {
+  phase = 'done';
+  const survey = SURVEY_URL ? '<a class="go" href="' + SURVEY_URL + '" target="_blank" rel="noopener">למילוי הסקר</a>' : '';
+  screen('<p class="title">סיימתם</p>' +
+    '<table><thead><tr><th></th><th>2 ספרות</th><th>4 ספרות</th></tr></thead><tbody>' +
+    '<tr><th>נקי</th><td>' + cell('clear', 2) + '</td><td>' + cell('clear', 4) + '</td></tr>' +
+    '<tr><th>מטושטש</th><td>' + cell('degraded', 2) + '</td><td>' + cell('degraded', 4) + '</td></tr>' +
+    '</tbody></table><p class="unit">זמן תגובה ממוצע, בשניות</p>' + survey);
+}
+
+// ---- input ----
+btnYes.addEventListener('pointerdown', e => { e.preventDefault(); answer(true, btnYes); });
+btnNo.addEventListener('pointerdown', e => { e.preventDefault(); answer(false, btnNo); });
+stage.addEventListener('click', e => { if (e.target.id === 'go') proceed(); });
+document.addEventListener('keydown', e => {
+  if (e.repeat) return;
+  if (phase === 'trial') {
+    if (e.key === 'ArrowRight' || e.key === 'j' || e.key === 'J') { e.preventDefault(); answer(true, btnYes); }
+    else if (e.key === 'ArrowLeft' || e.key === 'f' || e.key === 'F') { e.preventDefault(); answer(false, btnNo); }
+  } else if ([' ', 'Enter', 'ArrowLeft', 'PageDown'].includes(e.key)) { e.preventDefault(); proceed(); }
+});
+document.addEventListener('dblclick', e => e.preventDefault());
+
+// for checking in a browser console only
+window.W8K1 = { results, log, blockOrder, showEnd, get state() { return { phase, state, blockIdx, ti }; } };
+showStart();
+</script>
+</body>
+</html>
