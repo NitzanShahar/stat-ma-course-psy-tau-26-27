@@ -344,8 +344,8 @@
 <div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>גורם 1, <span class="math inline">\(x_1\)</span>:</strong> רמה אחת מקבלת <span class="math inline">\(x_1 = 0\)</span>, והרמה השנייה מקבלת <span class="math inline">\(x_1 = 1\)</span>.</li>
-<li class="fragment"><strong>גורם 2, <span class="math inline">\(x_2\)</span>:</strong> רמה אחת מקבלת <span class="math inline">\(x_2 = 0\)</span>, והרמה השנייה מקבלת <span class="math inline">\(x_2 = 1\)</span>.</li>
+<li class="fragment"><strong>גורם א׳, <span class="math inline">\(x_1\)</span>:</strong> רמה אחת מקבלת <span class="math inline">\(x_1 = 0\)</span>, והרמה השנייה מקבלת <span class="math inline">\(x_1 = 1\)</span>.</li>
+<li class="fragment"><strong>גורם ב׳, <span class="math inline">\(x_2\)</span>:</strong> רמה אחת מקבלת <span class="math inline">\(x_2 = 0\)</span>, והרמה השנייה מקבלת <span class="math inline">\(x_2 = 1\)</span>.</li>
 <li class="fragment"><strong>תא הייחוס:</strong> התא שבו <span class="math inline">\(x_1 = 0\)</span> וגם <span class="math inline">\(x_2 = 0\)</span>.</li>
 <li class="fragment"><strong><span class="math inline">\(x_1 \cdot x_2\)</span>:</strong> משתנה שלישי, המכפלה של השניים. הוא 1 רק בתא שבו <span class="math inline">\(x_1 = 1\)</span> וגם <span class="math inline">\(x_2 = 1\)</span>.</li>
 </ul>
@@ -369,7 +369,7 @@
 <p>▼</p>
 </div>
 <div class="flow-node seen-node">
-<p><strong><span class="math inline">\(y_1, y_2, \dots, y_n\)</span></strong> · זמני התגובה, בשניות</p>
+<p><strong><span class="math inline">\(y_1, y_2, \dots, y_n\)</span></strong> · המשתנה הנמדד</p>
 </div>
 </div>
 </div>
@@ -381,12 +381,12 @@
 
 <div dir="ltr" style="display:flex; justify-content:center; margin-top:.4em;">
 <table style="font-size:.6em; margin:0; direction:ltr; text-align:left;">
-  <thead><tr><th>Participant</th><th>Factor 1</th><th>Factor 2</th><th><i>x</i><sub>1</sub></th><th><i>x</i><sub>2</sub></th><th><i>x</i><sub>1</sub> · <i>x</i><sub>2</sub></th><th style="color:var(--model);"><i>μ</i></th><th style="color:var(--seen);"><i>y</i></th></tr></thead>
+  <thead><tr><th>Participant</th><th dir="rtl">גורם א׳</th><th dir="rtl">גורם ב׳</th><th><i>x</i><sub>1</sub></th><th><i>x</i><sub>2</sub></th><th><i>x</i><sub>1</sub> · <i>x</i><sub>2</sub></th><th style="color:var(--model);"><i>μ</i></th><th style="color:var(--seen);"><i>y</i></th></tr></thead>
   <tbody>
-    <tr><td>1</td><td dir="rtl">נקי</td><td>2</td><td>0</td><td>0</td><td><span class="fragment" data-fragment-index="1">0</span></td><td><span class="fragment" data-fragment-index="2" style="color:var(--model); white-space:nowrap;">0.60 + 0.10·0 + 0.15·0 + 0.05·0 = <b>0.60</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.55<span class="fragment" data-fragment-index="6"> ∼ Normal(0.60, 0.08)</span></td></tr>
-    <tr><td>2</td><td dir="rtl">מטושטש</td><td>4</td><td>1</td><td>1</td><td><span class="fragment" data-fragment-index="1">1</span></td><td><span class="fragment" data-fragment-index="3" style="color:var(--model); white-space:nowrap;">0.60 + 0.10·1 + 0.15·1 + 0.05·1 = <b>0.90</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.86<span class="fragment" data-fragment-index="6"> ∼ Normal(0.90, 0.08)</span></td></tr>
-    <tr><td>3</td><td dir="rtl">נקי</td><td>4</td><td>0</td><td>1</td><td><span class="fragment" data-fragment-index="1">0</span></td><td><span class="fragment" data-fragment-index="4" style="color:var(--model); white-space:nowrap;">0.60 + 0.15 = <b>0.75</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.81<span class="fragment" data-fragment-index="6"> ∼ Normal(0.75, 0.08)</span></td></tr>
-    <tr><td>4</td><td dir="rtl">מטושטש</td><td>2</td><td>1</td><td>0</td><td><span class="fragment" data-fragment-index="1">0</span></td><td><span class="fragment" data-fragment-index="5" style="color:var(--model); white-space:nowrap;">0.60 + 0.10 = <b>0.70</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.74<span class="fragment" data-fragment-index="6"> ∼ Normal(0.70, 0.08)</span></td></tr>
+    <tr><td>1</td><td dir="rtl">רמה 1</td><td dir="rtl">רמה 1</td><td>0</td><td>0</td><td><span class="fragment" data-fragment-index="1">0</span></td><td><span class="fragment" data-fragment-index="2" style="color:var(--model); white-space:nowrap;">0.60 + 0.10·0 + 0.15·0 + 0.05·0 = <b>0.60</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.55<span class="fragment" data-fragment-index="6"> ∼ Normal(0.60, 0.08)</span></td></tr>
+    <tr><td>2</td><td dir="rtl">רמה 2</td><td dir="rtl">רמה 2</td><td>1</td><td>1</td><td><span class="fragment" data-fragment-index="1">1</span></td><td><span class="fragment" data-fragment-index="3" style="color:var(--model); white-space:nowrap;">0.60 + 0.10·1 + 0.15·1 + 0.05·1 = <b>0.90</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.86<span class="fragment" data-fragment-index="6"> ∼ Normal(0.90, 0.08)</span></td></tr>
+    <tr><td>3</td><td dir="rtl">רמה 1</td><td dir="rtl">רמה 2</td><td>0</td><td>1</td><td><span class="fragment" data-fragment-index="1">0</span></td><td><span class="fragment" data-fragment-index="4" style="color:var(--model); white-space:nowrap;">0.60 + 0.15 = <b>0.75</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.81<span class="fragment" data-fragment-index="6"> ∼ Normal(0.75, 0.08)</span></td></tr>
+    <tr><td>4</td><td dir="rtl">רמה 2</td><td dir="rtl">רמה 1</td><td>1</td><td>0</td><td><span class="fragment" data-fragment-index="1">0</span></td><td><span class="fragment" data-fragment-index="5" style="color:var(--model); white-space:nowrap;">0.60 + 0.10 = <b>0.70</b></span></td><td style="color:var(--seen); white-space:nowrap;">0.74<span class="fragment" data-fragment-index="6"> ∼ Normal(0.70, 0.08)</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -398,22 +398,22 @@
 <section id="תרגיל-מהממוצעים-אל-הפרמטרים" class="slide level2">
 <h2>תרגיל: מהממוצעים אל הפרמטרים</h2>
 <div class="centered-content">
-<p>אלה ממוצעי התאים בנתוני השיעור, בשניות. מה <span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span> ו-<span class="math inline">\(b_3\)</span>?</p>
+<p>אלה ממוצעי התאים. מה <span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span> ו-<span class="math inline">\(b_3\)</span>?</p>
 
 <div dir="ltr" style="display:flex; justify-content:center; margin-top:.3em;">
 <table style="font-size:.8em; margin:0; direction:ltr; text-align:center;">
-  <thead><tr><th style="background:none; border:none;"></th><th style="text-align:center;"><div dir="rtl">2 ספרות</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = 0</div></th><th style="text-align:center;"><div dir="rtl">4 ספרות</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = 1</div></th></tr></thead>
+  <thead><tr><th style="background:none; border:none;"></th><th style="text-align:center;"><div dir="rtl">גורם ב׳: רמה 1</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = 0</div></th><th style="text-align:center;"><div dir="rtl">גורם ב׳: רמה 2</div><div style="font-weight:400;"><i>x</i><sub>2</sub> = 1</div></th></tr></thead>
   <tbody>
-    <tr><th style="text-align:center;"><div dir="rtl">נקי</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = 0</div></th><td style="padding:.4em 1.2em;">0.62</td><td style="padding:.4em 1.2em;">0.75</td></tr>
-    <tr><th style="text-align:center;"><div dir="rtl">מטושטש</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = 1</div></th><td style="padding:.4em 1.2em;">0.72</td><td style="padding:.4em 1.2em;">0.88</td></tr>
+    <tr><th style="text-align:center;"><div dir="rtl">גורם א׳: רמה 1</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = 0</div></th><td style="padding:.4em 1.2em;">0.62</td><td style="padding:.4em 1.2em;">0.75</td></tr>
+    <tr><th style="text-align:center;"><div dir="rtl">גורם א׳: רמה 2</div><div style="font-weight:400;"><i>x</i><sub>1</sub> = 1</div></th><td style="padding:.4em 1.2em;">0.72</td><td style="padding:.4em 1.2em;">0.88</td></tr>
   </tbody>
 </table>
 </div>
 <div style="margin-top:.5em;">
 <ul>
 <li class="fragment"><strong><span class="math inline">\(b_0\)</span></strong> הוא תא הייחוס: <span class="fragment"><strong>0.62</strong>.</span></li>
-<li class="fragment"><strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל בין מטושטש לנקי בשתי ספרות: <span class="fragment">0.72 − 0.62 = <strong>0.10</strong>.</span></li>
-<li class="fragment"><strong><span class="math inline">\(b_2\)</span></strong> הוא ההבדל בין ארבע לשתי ספרות בגירוי נקי: <span class="fragment">0.75 − 0.62 = <strong>0.13</strong>.</span></li>
+<li class="fragment"><strong><span class="math inline">\(b_1\)</span></strong> הוא ההבדל בין שתי הרמות של גורם א׳, כשגורם ב׳ ברמה 1: <span class="fragment">0.72 − 0.62 = <strong>0.10</strong>.</span></li>
+<li class="fragment"><strong><span class="math inline">\(b_2\)</span></strong> הוא ההבדל בין שתי הרמות של גורם ב׳, כשגורם א׳ ברמה 1: <span class="fragment">0.75 − 0.62 = <strong>0.13</strong>.</span></li>
 <li class="fragment"><strong><span class="math inline">\(b_3\)</span></strong> הוא מה שנשאר בתא האחרון: <span class="fragment">0.88 − 0.62 − 0.10 − 0.13 = <strong>0.03</strong>.</span></li>
 </ul>
 </div>
@@ -431,13 +431,13 @@
 <h2>משפט הדיווח</h2>
 <div class="centered-content">
 <div class="soft-card" style="max-width:88%; margin-inline:auto;">
-  <p class="ltr" lang="en" style="text-align:left; font-family:'Times New Roman', serif;">With two digits in memory, a blurred probe slowed responses by b<sub>1</sub> = 0.10 s (posterior median, 90% CI [0.04, 0.16]). The interaction was b<sub>3</sub> = 0.02 s (90% CI [−0.06, 0.10]), and the probability that it was positive was 67% (pd).</p>
+  <p class="ltr" lang="en" style="text-align:left; font-family:'Times New Roman', serif;">At level 1 of factor B, level 2 of factor A increased the outcome by b<sub>1</sub> = 0.10 (posterior median, 90% CI [0.04, 0.16]). The interaction was b<sub>3</sub> = 0.02 (90% CI [−0.06, 0.10]), and the probability that it was positive was 67% (pd).</p>
 </div>
 <div>
 <ul>
-<li class="fragment"><strong>מה <span class="math inline">\(b_3\)</span> אומר במילים?</strong> <span class="fragment">עם ארבע ספרות הטשטוש מאט בערך ב-0.02 שניות יותר מאשר עם שתיים. (0.03 יצא מהממוצעים המעוגלים.)</span></li>
+<li class="fragment"><strong>מה <span class="math inline">\(b_3\)</span> אומר במילים?</strong> <span class="fragment">ברמה 2 של גורם ב׳, האפקט של גורם א׳ גדול בערך ב-0.02 מאשר ברמה 1. (0.03 יצא מהממוצעים המעוגלים.)</span></li>
 <li class="fragment"><strong>האם 0 ברווח האמינות?</strong> <span class="fragment">כן. גם “אין interaction” סביר בהינתן הנתונים.</span></li>
-<li class="fragment"><strong>אז אפשר לומר שאין interaction?</strong> <span class="fragment">לא. גם 0.10 בתוך הרווח, interaction בגודל של אפקט הטשטוש עצמו.</span></li>
+<li class="fragment"><strong>אז אפשר לומר שאין interaction?</strong> <span class="fragment">לא. גם 0.10 בתוך הרווח, interaction בגודל האפקט של גורם א׳ עצמו.</span></li>
 <li class="fragment"><strong>מה היה עוזר להכריע?</strong> <span class="fragment">יותר תצפיות בכל תא: רווח צר יותר סביב <span class="math inline">\(b_3\)</span>.</span></li>
 </ul>
 </div>
