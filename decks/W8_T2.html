@@ -350,8 +350,21 @@
 </section>
 <section id="קודם-מסתכלים" class="slide level2">
 <h2>קודם מסתכלים</h2>
+
+<div class="screen-steps" style="grid-template-columns: 30% 1fr;">
+  <ol>
+    <li>בסרגל העליון לוחצים על <span class="ui">Descriptives</span> ובוחרים <span class="ui">Raincloud Plots</span>.</li>
+    <li><span class="ui">rt</span> אל <span class="ui">Dependent Variables</span>.</li>
+    <li><span class="ui">load</span> אל <span class="ui">Primary Factor</span>, ו-<span class="ui">clarity</span> אל <span class="ui">Secondary Factor</span>.</li>
+    <li>תחת <span class="ui">General</span> מסמנים <span class="ui">Table with statistics</span> ו-<span class="ui">Box statistics</span>.</li>
+  </ol>
+  <img class="screen-shot" src="W8_T2 raincloud.webp" alt="Raincloud Plots ב-JASP: rt לפי load ו-clarity, וטבלת חציונים ורבעונים בכל תא">
+</div>
+</section>
+<section id="מה-רואים" class="slide level2">
+<h2>מה רואים?</h2>
 <div class="centered-content">
-<p>לפני המודל, חוקרים את הנתונים בכלים שלמדנו בשיעורים הקודמים: ממוצעים, סטיות תקן וגרפים בכל תא.</p>
+<p>לכל אחד מארבעת התאים יש ענן נקודות, קופסה וחציון. הטבלה נותנת את החציון והרבעונים בכל תא.</p>
 <div class="discuss fragment">
 <p><strong>מה רואים?</strong> האם הטשטוש מאט? האם ארבע ספרות מאטות? והאם הטשטוש מאט יותר כשיש ארבע ספרות?</p>
 </div>
@@ -444,7 +457,7 @@
 <div>
 <ul>
 <li class="fragment">קידוד dummy לכל גורם: <span class="ui">Label editor</span>, ערכים 0 ו-1 ב-<span class="ui">Value</span>.</li>
-<li class="fragment">קודם חוקרים את הנתונים: ממוצעים, סטיות תקן וגרפים בכל תא.</li>
+<li class="fragment">קודם חוקרים את הנתונים: <span class="ui">Raincloud Plots</span>, עם load ו-clarity כגורמים.</li>
 <li class="fragment">שני הגורמים ל-<span class="ui">Covariates</span>, וה-interaction נוסף ב-<span class="ui">Model</span>.</li>
 <li class="fragment">ארבעה posteriors: <span class="math inline">\(b_0\)</span> לתא הייחוס, <span class="math inline">\(b_1\)</span> ו-<span class="math inline">\(b_2\)</span> לכל גורם, <span class="math inline">\(b_3\)</span> ל-interaction.</li>
 </ul>
