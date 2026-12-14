@@ -863,7 +863,7 @@ class Site:
             return (f'<section class="tasks card future" aria-label="מטלות קרובות"><h2 class="fr tasksh">מטלות קרובות</h2>'
                     f'<div class="ng">{cards}</div></section>')
         _l, _p, reading, hw, _n, _gl, _gp = self.split(w)
-        nl = self.next_lecture(w)
+        nl = self.cfg.get('task_due', {}).get(str(w['n']), {}).get('reading') or self.next_lecture(w)  # site.json can fix the reading deadline (e.g. a week that became a double week after it was set)
         cards = []
         def row(it, icon, title=None, sub=''):
             link, rtitle, _s, _i, more = self.resolve(it)
