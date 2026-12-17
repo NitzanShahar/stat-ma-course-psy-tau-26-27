@@ -68,7 +68,9 @@
     "W8.T2",
     "W8.T3"
   ],
-  "more_staff": [],
+  "more_staff": [
+    "Baumann 2020"
+  ],
   "general_labels": {
     "G0": "צוות הקורס",
     "G1": "מידע על הקורס",

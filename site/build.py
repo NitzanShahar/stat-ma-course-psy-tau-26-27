@@ -48,6 +48,7 @@ MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יו�
 NEVER_KINDS = {'M'}  # 'הודעת וואטסאפ לסטודנטים' — never on any version of the site
 # Subtitle under a document link (outside the f-string, so build.py also runs on Python < 3.12)
 ORIG_TEXT_SUB = '<span class="ms">טקסט מקורי</span>'
+SELF_LABEL = 'תרגול עצמי (לא להגשה)'  # a B item whose title opens with 'תרגול עצמי': practice without submission or deadline
 TITLE_PREFIXES = ['התנסות בכיתה — ', 'התנסות — ', 'תרגול: ', 'היסטוריה: ']
 
 ICON_DECK = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M10 13.5v3M7 16.5h6"/></svg>'
@@ -606,6 +607,8 @@ class Site:
                 m = re.match(r'(תרגיל להגשה מספר \d+)\s*—\s*(.+)', self.clean_title(it))
                 if m:
                     title, sub = esc(m.group(1)), m.group(2)
+                elif self.is_self(it) and '—' in raw_title:  # the heading above already says it is self practice
+                    title = esc(raw_title.split('—', 1)[1].strip())
             icon = ICON_READ if self.kind(it) in ('H', 'R') else ICON_PENCIL
         thumb = self.cfg.get('thumbs', {}).get(it['code'])
         ic = (f'<span class="ic thumb"><img src="{self.p}assets/img/{href(thumb)}" alt=""></span>' if thumb
@@ -633,8 +636,11 @@ class Site:
     def open_weeks(self):
         return [w for w in self.weeks if any(it['code'] in self.published for it in w.get('items', []))]
 
+    def is_self(self, it):
+        return self.kind(it) == 'B' and it['title'].startswith('תרגול עצמי')
+
     def split(self, w):
-        lesson, practice, reading, hw, notes = [], [], [], [], []
+        lesson, practice, reading, hw, notes, self_practice = [], [], [], [], [], []
         for it in w.get('items', []):
             if it['code'] not in self.published or it['code'] == 'TO.DO':
                 continue
@@ -645,6 +651,8 @@ class Site:
                 notes.append(it)
             elif k in ('H', 'R'):
                 reading.append(it)
+            elif self.is_self(it):
+                self_practice.append(it)
             elif k == 'B':
                 hw.append(it)
             elif k == 'T' or it.get('phase') == 'practice' or (it.get('release') and w.get('practice') and it['release'] >= self.practice_of(w, it['release']) and it.get('phase') != 'class'):
@@ -653,7 +661,7 @@ class Site:
                 lesson.append(it)
         # what is handed out in class / in the practice session also appears there, at the end
         given_lesson = [(it, 'קריאה') for it in reading]
-        given_practice = [(it, 'מטלת הגשה') for it in hw]
+        given_practice = [(it, 'מטלת הגשה') for it in hw] + [(it, SELF_LABEL) for it in self_practice]  # self practice: no task card, so not in hw
         return lesson, practice, reading, hw, notes, given_lesson, given_practice
 
     @staticmethod
@@ -809,15 +817,15 @@ class Site:
         def given(items):
             if not items:
                 return ''
-            head = 'מטלת קריאה' if items[0][1] == 'קריאה' else 'מטלת הגשה'
+            head = 'מטלת קריאה' if items[0][1] == 'קריאה' else items[0][1]
             return f'<h3 class="msub">{head}</h3>' + ''.join(self.mat_row(it, k) for it, k in items)
-        gl = ''.join(given([x for x in given_lesson if x[1] == lab]) for lab in ('קריאה', 'מטלת הגשה'))
+        gl = ''.join(given([x for x in given_lesson if x[1] == lab]) for lab in ('קריאה', 'מטלת הגשה', SELF_LABEL))
         rt = self.cfg.get('reading_tasks', {}).get(str(w['n'])) if not reading else None
         if rt:  # a reading task given in class that is not a history page: a survey link of its own
             gl = (f'<h3 class="msub">מטלת קריאה</h3><div class="mat"><a class="mlink" href="{esc(rt["url"])}" target="_blank" rel="noopener">'
                   f'<span class="ic">{PILL_SURVEY}</span><span><span class="mt">{esc(rt.get("title", rt["text"]))}</span>'
                   f'<span class="ms">{esc(rt.get("sub", ""))}</span></span></a></div>') + gl
-        gp = ''.join(given([x for x in given_practice if x[1] == lab]) for lab in ('קריאה', 'מטלת הגשה'))
+        gp = ''.join(given([x for x in given_practice if x[1] == lab]) for lab in ('קריאה', 'מטלת הגשה', SELF_LABEL))
         k_items = [it for it in lesson if self.kind(it) == 'K']
         d_items = [it for it in lesson if self.kind(it) != 'K']
         decks = ('<h3 class="msub">מצגות</h3>' + ''.join(self.mat_row(it) for it in d_items)) if d_items else ''
@@ -923,7 +931,7 @@ class Site:
         soon_card = lambda label: (f'<div class="np"><div class="nph"><span class="nk">{label}</span></div><p class="ttext soonp">פרטים בקרוב</p></div>')
         if not reading and any(self.kind(it) in ('H', 'R') for it in live):
             cards.insert(0, soon_card('מטלת קריאה שבועית'))
-        if not hw and any(self.kind(it) == 'B' for it in live):
+        if not hw and any(self.kind(it) == 'B' and not self.is_self(it) for it in live):
             cards.append(soon_card('מטלת תרגול שבועית'))
         if not cards:
             return ''
