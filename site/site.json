@@ -65,12 +65,11 @@
     "W8.K2",
     "W8.T1",
     "W8.B1",
+    "W8.B2",
     "W8.T2",
     "W8.T3"
   ],
-  "more_staff": [
-    "Baumann 2020"
-  ],
+  "more_staff": [],
   "general_labels": {
     "G0": "צוות הקורס",
     "G1": "מידע על הקורס",
@@ -108,7 +107,8 @@
     "Gauss 1809",
     "Kruschke 2015",
     "Donders 1868",
-    "Sternberg 1969"
+    "Sternberg 1969",
+    "Baumann 2020"
   ],
   "weeks": {
     "1": {
