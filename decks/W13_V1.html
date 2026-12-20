@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W13.V1 — מנבאים מרובים</title>
+  <title>W13.V1 — randomization: למה הקצאה אקראית פותרת את הבעיה</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -325,41 +325,31 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W13.V1 — מנבאים מרובים</h1>
-  <p class="subtitle">בהחזקת משתנה קבוע, מישור במקום קו, וכשהמנבאים מתואמים זה עם זה</p>
+  <h1 class="title">W13.V1 — randomization: למה הקצאה אקראית פותרת את הבעיה</h1>
+  <p class="subtitle">איך מסלקים מבלבלים שמדדתם, ושלא מדדתם, ושלא חשבתם עליהם, ומה עוד צריך כדי שהניסוי יעבוד</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>להרחיב את המודל הליניארי ליותר ממנבא אחד.</li>
-<li>לפרש מקדם כ<strong>אפקט של <span class="math inline">\(X_1\)</span> בהחזקת <span class="math inline">\(X_2\)</span> קבוע</strong> (holding constant) — ולהבין מה זה אומר גאומטרית.</li>
-<li>להבין למה <strong>collinearity</strong> מנפחת שגיאות תקן ומייצרת מקדמים לא יציבים, אף שהניבוי עצמו נשאר תקין.</li>
-<li>להשוות מודלים לפי מידת הצטמצמות ה-residual, ולשאול אם היא מצדיקה את המורכבות הנוספת.</li>
+<li>להפריד שוב בין <strong>random sampling</strong> ל-<strong>random assignment</strong>, והפעם לראות למה השנייה היא זו שמאפשרת טענה סיבתית.</li>
+<li>להבין <strong>בשפת הגרף</strong> למה randomization סוגרת את כל ה-backdoor paths בלי לפקח על שום דבר.</li>
+<li>להכיר מה עוד נדרש כדי שניסוי אקראי יעבוד: <strong>blinding</strong>, <strong>allocation concealment</strong>, ו-<strong>intention-to-treat</strong> מול <strong>per-protocol</strong>.</li>
+<li>לזהות ש-<strong>attrition</strong> דיפרנציאלית היא <strong>collider</strong> שמחזיר הטיה לניסוי אקראי מושלם.</li>
 </ul>
 </section>
-<section id="מ-x-אחד-לכמה" class="slide level2">
-<h2>מ-<span class="math inline">\(X\)</span> אחד לכמה</h2>
-<p>המודל שאתם מכירים, עם מנבא נוסף:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \varepsilon_i\]</span></p>
-<p>ובכלליות, עם <span class="math inline">\(p\)</span> מנבאים: <span class="math inline">\(y_i = \beta_0 + \sum_{j=1}^{p} \beta_j X_{ji} + \varepsilon_i\)</span>.</p>
-<div>
-<ul>
-<li class="fragment"><strong>האמידה לא השתנתה:</strong> מחפשים את המקדמים שמצמצמים את <span class="math inline">\(\sum \varepsilon_i^2\)</span> — אותו עיקרון של least squares.</li>
-<li class="fragment"><strong>מה שהשתנה הוא הפירוש</strong> של כל מקדם.</li>
-<li class="fragment">המודל הזה <strong>אדיטיבי</strong>: האפקט של <span class="math inline">\(X_1\)</span> זהה בכל רמה של <span class="math inline">\(X_2\)</span>. אם רוצים שהאפקט ישתנה — זה איבר המכפלה של W7.V2 (ובמצגת הבאה, עם משתנים רציפים).</li>
-</ul>
+<section id="חזרה-מכוונת-שתי-אקראיות-שונות-לגמרי" class="slide level2">
+<h2>חזרה מכוונת: שתי אקראיות שונות לגמרי</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="random-sampling">Random sampling</h3>
+<p><strong>מי נכנס למחקר</strong></p>
+<p>קונה <strong>תקפות חיצונית</strong> (external validity): הזכות להכליל מהמדגם לאוכלוסייה.</p>
+</div><div class="column" style="width:50%;">
+<h3 id="random-assignment">Random assignment</h3>
+<p><strong>מי מקבל איזה תנאי</strong></p>
+<p>קונה <strong>תקפות פנימית</strong> (internal validity): הזכות לומר שההבדל נגרם על ידי המניפולציה.</p>
 </div>
-</section>
-<section id="פירוש-המקדם-בהחזקת-קבוע" class="slide level2">
-<h2>פירוש המקדם: “בהחזקת קבוע”</h2>
-<p>נניח: <span class="math inline">\(Y\)</span> = רמת סימפטומים דיכאוניים, <span class="math inline">\(X_1\)</span> = לחץ נתפס, <span class="math inline">\(X_2\)</span> = תמיכה חברתית.</p>
-<div>
-<ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא ההבדל הצפוי ב-<span class="math inline">\(Y\)</span> בין שני אנשים שנבדלים ביחידה אחת של לחץ <strong>ושווים בתמיכה חברתית</strong>.</li>
-<li class="fragment">זה לא אותו דבר כמו המקדם של לחץ במודל שבו תמיכה חברתית אינה נמצאת. שני המקדמים שווים רק אם <span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> בלתי מתואמים.</li>
-<li class="fragment">ככל ש-<span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> מתואמים יותר, כך המקדם הפשוט והמקדם “בהחזקת קבוע” יכולים להיות שונים יותר — ואפילו בסימן הפוך.</li>
-</ul>
 </div>
 <div class="callout callout-important callout-captioned callout-style-default">
 <div class="callout-body">
@@ -367,201 +357,22 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>“בהחזקת קבוע” הוא סטטיסטי, לא ניסויי</strong></p>
+<p><strong>למה חוזרים על זה עכשיו</strong></p>
 </div>
 <div class="callout-content">
-<p>לא החזקנו שום דבר קבוע. השוונו בין אנשים שבמקרה דומים ב-<span class="math inline">\(X_2\)</span>. השאלה <strong>אילו</strong> משתנים ראוי להחזיק קבועים אינה שאלה של המודל — זו שאלה של הגרף מהשבוע העשירי. נחזור לזה ב-W13.V4.</p>
+<p>בשבוע 8 זו הייתה הבחנה מושגית. בשבוע הזה היא נושכת: <strong>כל</strong> היכולת שלכם לטעון “זה גרם לזה” תלויה בשנייה, ולא בראשונה. ניסוי בדגימת נוחות עם הקצאה אקראית נותן טענה סיבתית מצוינת, על אוכלוסייה שאינכם יודעים מהי.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="גאומטריה-מישור-במקום-קו" class="slide level2">
-<h2>גאומטריה: מישור במקום קו</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="מנבא-אחד">מנבא אחד</h3>
-<ul>
-<li>הנתונים חיים במרחב דו-ממדי: <span class="math inline">\((X, Y)\)</span>.</li>
-<li>המודל הוא <strong>קו</strong>.</li>
-<li>ה-residual הוא המרחק האנכי של כל נקודה מהקו.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="שני-מנבאים">שני מנבאים</h3>
-<ul>
-<li>הנתונים חיים במרחב תלת-ממדי: <span class="math inline">\((X_1, X_2, Y)\)</span>.</li>
-<li>המודל הוא <strong>מישור</strong>.</li>
-<li>ה-residual הוא המרחק האנכי של כל נקודה מהמישור.</li>
-</ul>
-</div>
-</div>
+<section id="הבעיה-כשהמשתתפים-בוחרים-לעצמם" class="slide level2">
+<h2>הבעיה: כשהמשתתפים בוחרים לעצמם</h2>
+<p>נניח שמציעים לסטודנטים תוכנית mindfulness, ומשווים רווחה נפשית בין מי שבחר להצטרף למי שלא.</p>
 <div>
 <ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא השיפוע של המישור <strong>בכיוון ציר <span class="math inline">\(X_1\)</span></strong>; <span class="math inline">\(\beta_2\)</span> הוא השיפוע בכיוון ציר <span class="math inline">\(X_2\)</span>.</li>
-<li class="fragment">כל חתך של המישור לאורך <span class="math inline">\(X_1\)</span> הוא קו באותו שיפוע — וזו בדיוק משמעות ה<strong>אדיטיביות</strong>.</li>
-<li class="fragment">עם שלושה מנבאים ויותר זה hyperplane שאי אפשר לצייר, אבל הרעיון זהה.</li>
-</ul>
-</div>
-</section>
-<section id="collinearity-כשהמנבאים-מתואמים" class="slide level2">
-<h2>Collinearity: כשהמנבאים מתואמים</h2>
-<div>
-<ul>
-<li class="fragment">כש-<span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> מתואמים חזק, ענן הנקודות במישור <span class="math inline">\((X_1, X_2)\)</span> הוא אליפסה צרה.</li>
-<li class="fragment">המישור מוצב היטב <strong>בתוך</strong> האליפסה — לכן הניבוי תקין.</li>
-<li class="fragment">אבל הנטייה שלו <strong>לרוחב</strong> האליפסה (כיוון שבו <span class="math inline">\(X_1\)</span> עולה ו-<span class="math inline">\(X_2\)</span> יורד) כמעט לא נקבעת על ידי הנתונים: שולחן שכל רגליו בשורה אחת.</li>
-</ul>
-</div>
-<p>עבור מנבא <span class="math inline">\(j\)</span>, שגיאת התקן של המקדם היא:</p>
-<p><span class="math display">\[SE(\hat\beta_j) = \frac{\sigma}{s_{X_j}\sqrt{n-1}} \cdot \sqrt{\text{VIF}_j}, \qquad \text{VIF}_j = \frac{1}{1 - R_j^2}\]</span></p>
-<p>כאשר <span class="math inline">\(R_j^2\)</span> הוא ה-<span class="math inline">\(R^2\)</span> מהחיזוי של <span class="math inline">\(X_j\)</span> מכל שאר המנבאים. בשני מנבאים: <span class="math inline">\(R_j^2 = r^2\)</span>.</p>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>VIF בפועל</strong></p>
-</div>
-<div class="callout-content">
-<p><span class="math inline">\(r = 0.9\)</span> נותן <span class="math inline">\(\text{VIF} \approx 5.3\)</span>, כלומר שגיאת התקן גדולה פי <span class="math inline">\(\sqrt{5.3} \approx 2.3\)</span>. <span class="math inline">\(r = 0.99\)</span> נותן <span class="math inline">\(\text{VIF} \approx 50\)</span>, כלומר פי 7 בערך.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="הדגמה-אינטראקטיבית-קולינאריות-ואי-יציבות-המקדמים" class="slide level2">
-<h2>הדגמה אינטראקטיבית: קולינאריות ואי-יציבות המקדמים</h2>
-<p>האמת קבועה: <span class="math inline">\(\beta_1 = \beta_2 = 1\)</span>, <span class="math inline">\(\sigma = 2\)</span>. בכל שינוי בסליידר מוגרלות 300 דגימות חדשות ובכל אחת נאמד המודל.</p>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>המתאם בין X1 ל-X2 (r): <b id="rval_mc">0.30</b>
-      <input type="range" id="r_mc" min="0" max="0.99" step="0.01" value="0.3"></label>
-    <label>גודל המדגם (n): <b id="nval_mc">60</b>
-      <input type="range" id="n_mc" min="30" max="200" step="10" value="60"></label>
-    <button id="btn_mc" style="font-size:0.9em; padding:3px 12px;">דגימות חדשות</button>
-  </div>
-  <div style="display:flex; flex-wrap:wrap; gap:8px;">
-    <div id="demo-mc-hist" style="flex:1 1 320px; height:300px;"></div>
-    <div id="demo-mc-sc" style="flex:1 1 320px; height:300px;"></div>
-  </div>
-  <div id="out_mc" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
-</div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  const B0 = 1, B1 = 1, B2 = 1, SIGMA = 2, REPS = 300;
-  function randn() {
-    let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  function sd(a) {
-    const m = a.reduce((s, x) => s + x, 0) / a.length;
-    return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1));
-  }
-  function mean(a) { return a.reduce((s, x) => s + x, 0) / a.length; }
-
-  let res = null;
-
-  function simulate() {
-    const r = parseFloat(document.getElementById('r_mc').value);
-    const n = parseInt(document.getElementById('n_mc').value);
-    const out = { r: r, n: n, b1: [], b2: [], se1: [], rmse: [] };
-    for (let rep = 0; rep < REPS; rep++) {
-      const x1 = new Array(n), x2 = new Array(n), y = new Array(n), mu = new Array(n);
-      for (let i = 0; i < n; i++) {
-        x1[i] = randn();
-        x2[i] = r * x1[i] + Math.sqrt(1 - r * r) * randn();
-        mu[i] = B0 + B1 * x1[i] + B2 * x2[i];
-        y[i] = mu[i] + SIGMA * randn();
-      }
-      const m1 = mean(x1), m2 = mean(x2), my = mean(y);
-      let S11 = 0, S22 = 0, S12 = 0, S1y = 0, S2y = 0, Syy = 0;
-      for (let i = 0; i < n; i++) {
-        const a = x1[i] - m1, b = x2[i] - m2, c = y[i] - my;
-        S11 += a * a; S22 += b * b; S12 += a * b;
-        S1y += a * c; S2y += b * c; Syy += c * c;
-      }
-      const det = S11 * S22 - S12 * S12;
-      const b1 = (S22 * S1y - S12 * S2y) / det;
-      const b2 = (S11 * S2y - S12 * S1y) / det;
-      const b0 = my - b1 * m1 - b2 * m2;
-      const sse = Syy - b1 * S1y - b2 * S2y;
-      const s2 = sse / (n - 3);
-      out.b1.push(b1); out.b2.push(b2);
-      out.se1.push(Math.sqrt(s2 * S22 / det));
-      let e2 = 0;
-      for (let i = 0; i < n; i++) {
-        const d = b0 + b1 * x1[i] + b2 * x2[i] - mu[i];
-        e2 += d * d;
-      }
-      out.rmse.push(Math.sqrt(e2 / n));
-    }
-    res = out;
-  }
-
-  function draw() {
-    if (!res) return;
-    document.getElementById('rval_mc').textContent = res.r.toFixed(2);
-    document.getElementById('nval_mc').textContent = res.n;
-
-    const hist = { x: res.b1, type: 'histogram', nbinsx: 40,
-                   marker: { color: '#2980b9' }, name: 'β1 נאמד' };
-    Plotly.newPlot('demo-mc-hist', [hist], {
-      title: { text: 'התפלגות β1 הנאמד ב-300 דגימות', font: { size: 13 } },
-      xaxis: { title: 'β1 נאמד', range: [-6, 8] },
-      yaxis: { title: 'מספר דגימות' },
-      shapes: [{ type: 'line', x0: B1, x1: B1, y0: 0, y1: 1, yref: 'paper',
-                 line: { color: '#27ae60', width: 3, dash: 'dash' } }],
-      margin: { t: 40, b: 45, l: 50, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const sc = { x: res.b1, y: res.b2, mode: 'markers', type: 'scatter',
-                 marker: { color: '#2980b9', size: 5, opacity: 0.45 }, name: 'דגימות' };
-    const truth = { x: [B1], y: [B2], mode: 'markers', type: 'scatter',
-                    marker: { color: '#c0392b', size: 13, symbol: 'star' }, name: 'האמת' };
-    Plotly.newPlot('demo-mc-sc', [sc, truth], {
-      title: { text: 'כל נקודה: (β1, β2) מדגימה אחת', font: { size: 13 } },
-      xaxis: { title: 'β1 נאמד', range: [-6, 8] },
-      yaxis: { title: 'β2 נאמד', range: [-6, 8] },
-      showlegend: false,
-      margin: { t: 40, b: 45, l: 50, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const sumB = res.b1.map((v, i) => v + res.b2[i]);
-    const vif = 1 / (1 - res.r * res.r);
-    const el = document.getElementById('out_mc');
-    el.textContent = 'VIF = ' + vif.toFixed(1) +
-      '  ·  SD של β1 בין דגימות = ' + sd(res.b1).toFixed(2) +
-      '  ·  SE ממוצע = ' + mean(res.se1).toFixed(2) +
-      '  ·  SD של β1+β2 = ' + sd(sumB).toFixed(2) +
-      '  ·  שגיאת הניבוי (RMSE) = ' + mean(res.rmse).toFixed(2);
-    if (vif > 5) { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-    else { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-  }
-
-  function redo() { simulate(); draw(); }
-  ['r_mc', 'n_mc'].forEach(id => document.getElementById(id).addEventListener('input', redo));
-  document.getElementById('btn_mc').addEventListener('click', redo);
-  if (window.Reveal && Reveal.on) {
-    Reveal.on('slidechanged', function() {
-      setTimeout(function() {
-        try { Plotly.Plots.resize('demo-mc-hist'); Plotly.Plots.resize('demo-mc-sc'); } catch (e) {}
-      }, 150);
-    });
-  }
-  setTimeout(redo, 400);
-})();
-</script>
-</section>
-<section id="מה-ההדגמה-מראה" class="slide level2">
-<h2>מה ההדגמה מראה</h2>
-<div>
-<ul>
-<li class="fragment"><strong>המרכז לא זז.</strong> גם ב-<span class="math inline">\(r = 0.99\)</span> האומדנים מתרכזים סביב האמת: collinearity אינה יוצרת הטיה, היא מנפחת <strong>שונות</strong>.</li>
-<li class="fragment"><strong>הפיזור מתרחב</strong>, וה-SE הממוצע עוקב אחרי ה-SD האמיתי בין דגימות — כלומר המודל “יודע” שהוא לא בטוח.</li>
-<li class="fragment"><strong>הענן בתרשים הימני מתארך לאורך האלכסון השלילי:</strong> דגימה שבה <span class="math inline">\(\hat\beta_1\)</span> גבוה מדי היא דגימה שבה <span class="math inline">\(\hat\beta_2\)</span> נמוך מדי. ה<strong>סכום</strong> <span class="math inline">\(\hat\beta_1 + \hat\beta_2\)</span> נשאר מדויק.</li>
-<li class="fragment"><strong>שגיאת הניבוי כמעט לא משתנה.</strong> מבחינת ניבוי אין בעיה.</li>
+<li class="fragment">מי שבוחר להצטרף הוא כנראה מי ש<strong>מוטיבציה</strong> גבוהה אצלו, פנוי יותר, ומתעניין בעצמו.</li>
+<li class="fragment">אותה מוטיבציה גם מעלה את הרווחה הנפשית <strong>בלי קשר לתוכנית</strong>.</li>
+<li class="fragment">ההבדל שנמדוד מערבב שני דברים: אפקט התוכנית, ואפקט ההבדל המוקדם בין מי שבוחר למי שלא.</li>
 </ul>
 </div>
 <div class="callout callout-warning callout-captioned callout-style-default">
@@ -570,12 +381,223 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה לא לעשות</strong></p>
+<p><strong>הבעיה הקשה באמת</strong></p>
 </div>
 <div class="callout-content">
-<p>לא מוחקים מנבא רק כי ה-VIF שלו גבוה. collinearity אינה הפרת הנחה — היא <strong>מחסור במידע</strong>: הנתונים אינם יכולים להבחין בין האפקטים. אילו משתנים שייכים למודל נקבע לפי השאלה (ולפי הגרף), לא לפי ה-VIF.</p>
+<p>המוטיבציה <strong>לא נמדדה</strong>. כדי לרבד לפיה (כפי שנראה ב-W13.V2), צריך לדעת אותה. ומה עם מה שלא חשבתם עליו בכלל, כמו מצב הרוח באותו שבוע, או עומס בבחינות?</p>
 </div>
 </div>
+</div>
+</section>
+<section id="מה-randomization-עושה-לגרף" class="slide level2">
+<h2>מה randomization עושה לגרף</h2>
+<div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center;">
+  <div style="text-align:center; flex:1 1 300px; max-width:360px;">
+    <div style="font-weight:bold; margin-bottom:4px;">הקצאה עצמית</div>
+    <svg viewbox="0 0 340 200" style="width:100%; background:#fff; border:1px solid #ddd; border-radius:8px;">
+      <defs><marker id="ah_a" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"></path></marker></defs>
+      <line x1="152.8" y1="54.8" x2="73.6" y2="131.9" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ah_a)"></line>
+      <line x1="187.2" y1="54.8" x2="266.4" y2="131.9" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ah_a)"></line>
+      <line x1="81" y1="150" x2="259" y2="150" stroke="#333" stroke-width="2.5" marker-end="url(#ah_a)"></line>
+      <circle cx="170" cy="38" r="24" fill="#fdf3e3" stroke="#a1690a" stroke-width="2" stroke-dasharray="5,4"></circle>
+      <text x="170" y="45" text-anchor="middle" font-size="20" font-weight="bold">U</text>
+      <circle cx="55" cy="150" r="24" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle>
+      <text x="55" y="157" text-anchor="middle" font-size="20" font-weight="bold">X</text>
+      <circle cx="285" cy="150" r="24" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle>
+      <text x="285" y="157" text-anchor="middle" font-size="20" font-weight="bold">Y</text>
+      <text x="215" y="30" font-size="13" fill="#a1690a">מוטיבציה (לא נמדדה)</text>
+      <text x="55" y="192" text-anchor="middle" font-size="13">טיפול</text>
+      <text x="285" y="192" text-anchor="middle" font-size="13">תוצאה</text>
+    </svg>
+  </div>
+  <div style="text-align:center; flex:1 1 300px; max-width:360px;">
+    <div style="font-weight:bold; margin-bottom:4px;">הקצאה אקראית</div>
+    <svg viewbox="0 0 340 200" style="width:100%; background:#fff; border:1px solid #ddd; border-radius:8px;">
+      <defs><marker id="ah_b" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"></path></marker></defs>
+      <line x1="152.8" y1="54.8" x2="73.6" y2="131.9" stroke="#bbb" stroke-width="2.5" stroke-dasharray="6,5"></line>
+      <text x="108" y="100" text-anchor="middle" font-size="26" font-weight="bold" fill="#c0392b">✕</text>
+      <line x1="187.2" y1="54.8" x2="266.4" y2="131.9" stroke="#333" stroke-width="2.5" marker-end="url(#ah_b)"></line>
+      <line x1="81" y1="150" x2="259" y2="150" stroke="#333" stroke-width="2.5" marker-end="url(#ah_b)"></line>
+      <line x1="30" y1="62" x2="30" y2="124" stroke="#27ae60" stroke-width="2.5" marker-end="url(#ah_b)"></line>
+      <circle cx="30" cy="38" r="22" fill="#e6f4ea" stroke="#27ae60" stroke-width="2"></circle>
+      <text x="30" y="45" text-anchor="middle" font-size="18" font-weight="bold">R</text>
+      <circle cx="170" cy="38" r="24" fill="#fdf3e3" stroke="#a1690a" stroke-width="2" stroke-dasharray="5,4"></circle>
+      <text x="170" y="45" text-anchor="middle" font-size="20" font-weight="bold">U</text>
+      <circle cx="55" cy="150" r="24" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle>
+      <text x="55" y="157" text-anchor="middle" font-size="20" font-weight="bold">X</text>
+      <circle cx="285" cy="150" r="24" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle>
+      <text x="285" y="157" text-anchor="middle" font-size="20" font-weight="bold">Y</text>
+      <text x="62" y="30" font-size="13" fill="#27ae60">מטבע</text>
+      <text x="215" y="30" font-size="13" fill="#a1690a">מוטיבציה (לא נמדדה)</text>
+    </svg>
+  </div>
+</div>
+<div>
+<ul>
+<li class="fragment">ב-randomization, <strong>X נקבע על ידי מטבע</strong> (R) ולא על ידי שום דבר אחר. כל החצים שנכנסו ל-X נמחקו.</li>
+<li class="fragment">אין חצים נכנסים ל-X, לכן אין <strong>backdoor paths</strong>, ולכן אין צורך לפקח על דבר.</li>
+</ul>
+</div>
+<div class="callout callout-important callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>הטענה הייחודית</strong></p>
+</div>
+<div class="callout-content">
+<p>Randomization סוגרת את הנתיבים דרך מבלבלים שמדדתם, שלא מדדתם, <strong>ושלא חשבתם עליהם</strong>. אין שום שיטת פיקוח אחרת שמבטיחה את זה.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="הדגמה-ניסוי-עם-מבלבל-שלא-נמדד" class="slide level2">
+<h2>הדגמה: ניסוי עם מבלבל שלא נמדד</h2>
+<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:6px;">
+  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.8em;">
+    <label>עוצמת המבלבל U: <b id="gval">0.60</b>
+      <input type="range" id="g" min="0" max="1" step="0.05" value="0.6"></label>
+    <label>האפקט האמיתי של X: <b id="tval">3</b>
+      <input type="range" id="t" min="0" max="10" step="1" value="3"></label>
+    <label>משתתפים בכל ניסוי: <b id="nval">200</b>
+      <input type="range" id="nn" min="50" max="500" step="50" value="200"></label>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px; font-size:0.8em;">
+    <span>מצב:</span>
+    <button id="m_self" style="padding:4px 12px; border-radius:6px; border:1px solid #c0392b; cursor:pointer;">הקצאה עצמית</button>
+    <button id="m_rand" style="padding:4px 12px; border-radius:6px; border:1px solid #2980b9; cursor:pointer;">הקצאה אקראית</button>
+    <button id="m_both" style="padding:4px 12px; border-radius:6px; border:1px solid #555; cursor:pointer;">שתיהן יחד</button>
+    <button id="reseed" style="padding:4px 12px; border-radius:6px; border:1px solid #999; cursor:pointer; margin-right:auto;">הגרל 300 ניסויים מחדש</button>
+  </div>
+  <div id="demo-rand" style="width:100%; height:300px;"></div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">
+    <div id="out_self" style="flex:1 1 300px; text-align:center; font-weight:bold; padding:7px; border-radius:6px; font-size:0.8em;"></div>
+    <div id="out_rand" style="flex:1 1 300px; text-align:center; font-weight:bold; padding:7px; border-radius:6px; font-size:0.8em;"></div>
+  </div>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<script>
+(function() {
+  const R = 300;
+  let mode = 'both';
+  let seed = 20260930;
+  const $ = id => document.getElementById(id);
+
+  function mulberry32(a) {
+    return function() {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // מדמה R ניסויים. באותם אנשים (אותו U, אותו רעש) משווים שני מנגנוני הקצאה.
+  function simulate(g, tau, n, seed) {
+    const rng = mulberry32(seed);
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+    const gam = 6 * g;   // כמה U משפיע על Y
+    const k = 2.5 * g;   // כמה U משפיע על הבחירה להיכנס לטיפול
+    const self = [], rand = [];
+    for (let r = 0; r < R; r++) {
+      let sa1 = 0, na1 = 0, sa0 = 0, na0 = 0, sb1 = 0, nb1 = 0, sb0 = 0, nb0 = 0;
+      for (let i = 0; i < n; i++) {
+        const U = randn(), e = 5 * randn();
+        const v1 = rng(), v2 = rng();
+        const y0 = gam * U + e;
+        const xs = v1 < 1 / (1 + Math.exp(-k * U));
+        const xr = v2 < 0.5;
+        const ys = y0 + (xs ? tau : 0);
+        const yr = y0 + (xr ? tau : 0);
+        if (xs) { sa1 += ys; na1++; } else { sa0 += ys; na0++; }
+        if (xr) { sb1 += yr; nb1++; } else { sb0 += yr; nb0++; }
+      }
+      if (na1 && na0) self.push(sa1 / na1 - sa0 / na0);
+      if (nb1 && nb0) rand.push(sb1 / nb1 - sb0 / nb0);
+    }
+    return { self: self, rand: rand };
+  }
+
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+
+  function paintOut(el, label, m, tau) {
+    const bias = m - tau;
+    el.textContent = label + ': ממוצע האומדים ' + m.toFixed(1) +
+                     '  ·  האמת ' + tau.toFixed(1) +
+                     '  ·  הטיה ' + (bias >= 0 ? '+' : '') + bias.toFixed(1);
+    if (Math.abs(bias) < 0.5) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
+    else { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
+  }
+
+  function styleButtons() {
+    const on = { self: 'm_self', rand: 'm_rand', both: 'm_both' };
+    Object.keys(on).forEach(k => {
+      const b = $(on[k]);
+      b.style.background = (k === mode) ? '#f2f2f2' : '#fff';
+      b.style.fontWeight = (k === mode) ? 'bold' : 'normal';
+    });
+  }
+
+  function draw() {
+    const g = parseFloat($('g').value);
+    const tau = parseFloat($('t').value);
+    const n = parseInt($('nn').value);
+    $('gval').textContent = g.toFixed(2);
+    $('tval').textContent = tau;
+    $('nval').textContent = n;
+
+    const res = simulate(g, tau, n, seed);
+    const bins = { start: -10, end: 22, size: 0.5 };
+    const traces = [];
+    if (mode !== 'rand') traces.push({ x: res.self, type: 'histogram', xbins: bins, autobinx: false,
+      opacity: 0.65, marker: { color: '#c0392b' }, name: 'הקצאה עצמית' });
+    if (mode !== 'self') traces.push({ x: res.rand, type: 'histogram', xbins: bins, autobinx: false,
+      opacity: 0.65, marker: { color: '#2980b9' }, name: 'הקצאה אקראית' });
+
+    const layout = {
+      barmode: 'overlay',
+      xaxis: { title: 'האפקט הנאמד בניסוי בודד (הפרש ממוצעים)', range: [-10, 22] },
+      yaxis: { title: 'מספר ניסויים (מתוך 300)' },
+      margin: { t: 28, b: 45, l: 55, r: 20 },
+      legend: { x: 0.99, xanchor: 'right', y: 0.98 },
+      shapes: [{ type: 'line', x0: tau, x1: tau, y0: 0, y1: 1, yref: 'paper',
+                 line: { color: '#27ae60', width: 3, dash: 'dash' } }],
+      annotations: [{ x: tau, y: 1, yref: 'paper', yanchor: 'bottom', showarrow: false,
+                      text: 'האפקט האמיתי', font: { color: '#27ae60', size: 12 } }]
+    };
+    Plotly.newPlot('demo-rand', traces, layout, { displayModeBar: false });
+
+    const oS = $('out_self'), oR = $('out_rand');
+    oS.style.display = (mode === 'rand') ? 'none' : 'block';
+    oR.style.display = (mode === 'self') ? 'none' : 'block';
+    paintOut(oS, 'הקצאה עצמית', mean(res.self), tau);
+    paintOut(oR, 'הקצאה אקראית', mean(res.rand), tau);
+    styleButtons();
+  }
+
+  ['g', 't', 'nn'].forEach(id => $(id).addEventListener('input', draw));
+  $('m_self').addEventListener('click', () => { mode = 'self'; draw(); });
+  $('m_rand').addEventListener('click', () => { mode = 'rand'; draw(); });
+  $('m_both').addEventListener('click', () => { mode = 'both'; draw(); });
+  $('reseed').addEventListener('click', () => { seed = Math.floor(Math.random() * 2147483647); draw(); });
+  setTimeout(draw, 400);
+})();
+</script>
+</section>
+<section id="מה-ההדגמה-מראה" class="slide level2">
+<h2>מה ההדגמה מראה</h2>
+<div>
+<ul>
+<li class="fragment"><strong>הקצאה עצמית:</strong> ככל שהמבלבל U חזק יותר, ההתפלגות של האומדים זזה ימינה, הרחק מהאמת. גם עם 500 משתתפים. <strong>הגדלת המדגם לא מתקנת הטיה.</strong></li>
+<li class="fragment"><strong>הקצאה אקראית:</strong> ההתפלגות נשארת ממורכזת על האמת, <strong>לא משנה כמה חזק U</strong>. אף אחד לא מדד את U, ואף אחד לא פיקח עליו.</li>
+<li class="fragment">הניסוי האקראי עדיין <strong>רועש</strong>: ניסוי בודד יכול לפספס. אקראיות מבטיחה ש<strong>בממוצע</strong> האומדן נכון, לא שכל ניסוי יצליח.</li>
+</ul>
 </div>
 <div class="callout callout-tip callout-captioned callout-style-default">
 <div class="callout-body">
@@ -583,24 +605,29 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה כן עושים</strong></p>
+<p><strong>שימו לב</strong></p>
 </div>
 <div class="callout-content">
-<p>דוגמים מדגם גדול יותר או מגוון יותר; מדווחים על האפקט המשותף כאשר השאלה מאפשרת זאת; מאחדים למשתנה אחד (composite) כשהמנבאים מודדים באופן תאורטי אותו מבנה; או מקבלים ש<strong>השאלה על אפקט של <span class="math inline">\(X_1\)</span> בנפרד מ-<span class="math inline">\(X_2\)</span> אינה ניתנת למענה עם הנתונים האלה</strong>.</p>
+<p>בשני המצבים, אלה <strong>אותם אנשים</strong> עם אותו U ואותו רעש. הדבר היחיד ששונה הוא מי קבע מי מקבל את הטיפול: הם, או המטבע.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="השוואת-מודלים-האם-ה-residual-הצטמצם-מספיק" class="slide level2">
-<h2>השוואת מודלים: האם ה-residual הצטמצם מספיק?</h2>
-<p>מודל <strong>מצומצם</strong> (compact, <span class="math inline">\(C\)</span>) מול מודל <strong>מורחב</strong> (augmented, <span class="math inline">\(A\)</span>) שמוסיף <span class="math inline">\(q\)</span> מנבאים. ההשוואה היא בעד כמה ה-residual קטן:</p>
-<p><span class="math display">\[\text{PRE} = \frac{SSE_C - SSE_A}{SSE_C}, \qquad F = \frac{(SSE_C - SSE_A)/q}{SSE_A/(n - p_A - 1)}\]</span></p>
-<div>
-<ul>
-<li class="fragment"><strong>הוספת מנבא לעולם לא מגדילה את ה-SSE.</strong> גם מנבא של רעש טהור מצמצם אותו מעט, בגלל שהוא מתאים את עצמו למקריות במדגם.</li>
-<li class="fragment">לכן השאלה איננה “האם ה-SSE ירד”, אלא <strong>“האם הוא ירד יותר ממה שהיינו מצפים ממנבא חסר תוכן”</strong>. זה מה שמבחן <span class="math inline">\(F\)</span> בודק.</li>
-<li class="fragment">בהינתן collinearity, שני מנבאים יכולים להיות מובהקים <strong>במשותף</strong> (<span class="math inline">\(F\)</span> גדול) ובלי שאף אחד מהם מובהק <strong>בנפרד</strong> — כי יחד הם מסבירים הרבה, אך הנתונים לא יודעים למי להעניק את הקרדיט.</li>
-</ul>
+<section id="מה-עוד-נדרש-כדי-שניסוי-יעבוד" class="slide level2">
+<h2>מה עוד נדרש כדי שניסוי יעבוד</h2>
+<p>Randomization מוחקת חצים <strong>שנכנסים</strong> ל-X. היא לא אומרת דבר על חצים אחרים שעלולים להישתל בניסוי.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="allocation-concealment">Allocation concealment</h3>
+<p><strong>לפני</strong> ההקצאה.</p>
+<p>מי שמגייס משתתפים לא יכול לדעת, או לנחש, לאיזה תנאי יוקצה המשתתף הבא.</p>
+<p>מגן על ה-randomization עצמה: בלעדיו, החוקר “עוזר” למשתתפים מסוימים להגיע לתנאי מסוים, והחץ הנכנס ל-X חוזר.</p>
+</div><div class="column" style="width:50%;">
+<h3 id="blinding">Blinding</h3>
+<p><strong>אחרי</strong> ההקצאה.</p>
+<p>משתתפים, מפעילים ומעריכי תוצאה לא יודעים מי בתנאי איזה.</p>
+<p>מגן על החצים <strong>היוצאים</strong> מ-X: ציפיות, יחס שונה למשתתפים, שיקול דעת של מי שמדרג את התוצאה.</p>
+</div>
 </div>
 <div class="callout callout-note callout-captioned callout-style-default">
 <div class="callout-body">
@@ -608,10 +635,153 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>לקראת W13.V3</strong></p>
+<p><strong>הבחנה</strong></p>
 </div>
 <div class="callout-content">
-<p>מבחן <span class="math inline">\(F\)</span> עונה על שאלה אחת: האם ההצטמצמות מובהקת. הוא אינו עונה על שאלה אחרת וחשובה לא פחות: <strong>האם המודל המורחב ינבא טוב יותר נתונים חדשים</strong>. את זה נבדוק כשנדבר על overfitting.</p>
+<p>Concealment מגן על ההקצאה. Blinding מגן על המדידה וההתנהגות שאחריה. אפשר שיהיה אחד בלי השני.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="intention-to-treat-מול-per-protocol" class="slide level2 smaller">
+<h2>Intention-to-treat מול per-protocol</h2>
+<p>מה עושים עם מי שהוקצה לטיפול אבל לא הגיע לפגישות, או עבר לקבוצה השנייה?</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Intention-to-treat</th>
+<th>Per-protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>את מי מנתחים</strong></td>
+<td>כל מי שהוקצה, <strong>לפי ההקצאה</strong></td>
+<td>רק מי שביצע את הטיפול כפי שתוכנן</td>
+</tr>
+<tr class="even">
+<td><strong>מה נשמר</strong></td>
+<td>ה-randomization שלמה</td>
+<td>נשמר רק “מי שהתמיד”</td>
+</tr>
+<tr class="odd">
+<td><strong>על מה עונה</strong></td>
+<td>מה קורה כשמציעים או מקצים טיפול</td>
+<td>מה קורה למי שמקבל אותו בפועל</td>
+</tr>
+<tr class="even">
+<td><strong>הסיכון</strong></td>
+<td>האפקט מדולל אם יש אי-היענות</td>
+<td>הבחירה להתמיד היא <strong>הקצאה עצמית</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-warning callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>למה per-protocol מסוכן</strong></p>
+</div>
+<div class="callout-content">
+<p>מי שמתמיד בטיפול שונה ממי שנשר: יותר מוטיבציה, פחות בעיות, יותר תמיכה. הניתוח הזה מחזיר את U לתמונה, ובכך מבטל בדיוק את מה ש-randomization קנתה.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="attrition-כ-collider" class="slide level2">
+<h2>Attrition כ-collider</h2>
+<p>נשירה היא לא רק אובדן כוח סטטיסטי. כשהיא <strong>דיפרנציאלית</strong>, היא מחזירה הטיה.</p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<svg viewbox="0 0 340 210" style="width:100%; max-width:340px; background:#fff; border:1px solid #ddd; border-radius:8px;">
+    <defs><marker id="ah_c" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"></path></marker></defs>
+    <line x1="75.6" y1="55.6" x2="146.6" y2="126.6" stroke="#333" stroke-width="2.5" marker-end="url(#ah_c)"></line>
+    <line x1="264.4" y1="55.6" x2="193.4" y2="126.6" stroke="#333" stroke-width="2.5" marker-end="url(#ah_c)"></line>
+    <circle cx="55" cy="40" r="24" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle>
+    <text x="55" y="47" text-anchor="middle" font-size="20" font-weight="bold">X</text>
+    <circle cx="285" cy="40" r="24" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle>
+    <text x="285" y="47" text-anchor="middle" font-size="20" font-weight="bold">Y</text>
+    <rect x="145" y="132" width="50" height="50" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="3"></rect>
+    <text x="170" y="164" text-anchor="middle" font-size="20" font-weight="bold">S</text>
+    <text x="55" y="86" text-anchor="middle" font-size="13">טיפול</text>
+    <text x="285" y="86" text-anchor="middle" font-size="13">תוצאה</text>
+    <text x="170" y="200" text-anchor="middle" font-size="13">נשארו עד הסוף</text>
+  </svg>
+</div><div class="column" style="width:55%;">
+<div>
+<ul>
+<li class="fragment"><strong>S</strong> = האם המשתתף נשאר עד המדידה האחרונה. גם הטיפול (תופעות לוואי, עומס) וגם התוצאה (מי שלא משתפר עוזב) משפיעים עליו.</li>
+<li class="fragment">מנתחים רק את מי שנשאר, כלומר <strong>מתנים על S = 1</strong>. המרובע בגרף מסמן התניה.</li>
+<li class="fragment">S הוא <strong>collider</strong>: שני חצים נכנסים אליו. התניה עליו <strong>פותחת</strong> נתיב בין X ל-Y שהיה סגור.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="דוגמה-מספרית-אפס-אפקט-ובכל-זאת-אפקט" class="slide level2">
+<h2>דוגמה מספרית: אפס אפקט, ובכל זאת “אפקט”</h2>
+<p>מאה משתתפים בכל קבוצה. <strong>הטיפול אינו עושה כלום</strong>: בשתי הקבוצות 50 היו משתפרים ו-50 לא.</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>קבוצה</th>
+<th>משתפרים / לא משתפרים</th>
+<th>נשרו (משתפרים / לא)</th>
+<th>נשארו (משתפרים / לא)</th>
+<th>% שיפור בנשארים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ביקורת</td>
+<td>50 / 50</td>
+<td>5 / 5</td>
+<td>45 / 45</td>
+<td><strong>50%</strong></td>
+</tr>
+<tr class="even">
+<td>טיפול</td>
+<td>50 / 50</td>
+<td>0 / 30</td>
+<td>50 / 20</td>
+<td><strong>71%</strong></td>
+</tr>
+</tbody>
+</table>
+<div>
+<ul>
+<li class="fragment">בביקורת הנשירה אקראית לגמרי (10% מכל סוג). בטיפול, מי שלא משתפר <strong>ונחשף לתופעות לוואי</strong> עוזב.</li>
+<li class="fragment">בקרב הנשארים: 71% מול 50%, “אפקט” של 21 נקודות אחוז, מטיפול שאין בו אפקט בכלל.</li>
+<li class="fragment">ההקצאה הייתה אקראית לחלוטין, ועדיין קיבלנו הטיה. הכול בגלל שהסתכלנו רק על <strong>S = 1</strong>.</li>
+</ul>
+</div>
+<div class="callout callout-important callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>שני לקחים</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li>Intention-to-treat דורש תוצאה <strong>לכולם</strong>, ולכן צריך לעקוב גם אחרי מי שנשר. (2) נשירה שונה בין הקבוצות היא סימן אזהרה: תמיד לדווח כמה נשרו מכל קבוצה ולמה.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -619,11 +789,11 @@
 <section id="סיכום-w13.v1" class="slide level2">
 <h2>סיכום W13.V1</h2>
 <ul>
-<li>מודל עם כמה מנבאים אמוד באותה דרך, אך כל מקדם מפורש <strong>בהחזקת שאר המנבאים קבועים</strong> — השוואה סטטיסטית, לא התערבות.</li>
-<li>גאומטרית, המודל הוא מישור (hyperplane); אדיטיביות פירושה שהשיפוע לאורך כל ציר זהה בכל נקודה על הציר האחר.</li>
-<li><strong>Collinearity</strong> מנפחת את שגיאות התקן פי <span class="math inline">\(\sqrt{\text{VIF}}\)</span> ומייצרת מקדמים לא יציבים בין דגימות, בלי להטות אותם ובלי לפגוע בניבוי.</li>
-<li>אין “לתקן” collinearity בהוצאת משתנים אוטומטית: זו בעיה של מידע, והפתרון תלוי בשאלה המחקרית.</li>
-<li>הצטמצמות ה-residual היא תמיד חיובית; השאלה היא אם היא גדולה מהצפוי ממנבא חסר תוכן — ואם היא תשרוד נתונים חדשים.</li>
+<li><strong>Random sampling</strong> קונה תקפות חיצונית. <strong>Random assignment</strong> קונה תקפות פנימית. רק השנייה מאפשרת טענה סיבתית.</li>
+<li>Randomization <strong>מוחקת את כל החצים הנכנסים ל-X</strong>, ולכן סוגרת את כל ה-backdoor paths: גם על מבלבלים שלא מדדתם ולא חשבתם עליהם.</li>
+<li>הגדלת מדגם לא מתקנת הטיה. אקראיות מבטיחה נכונות <strong>בממוצע</strong>, לא בכל ניסוי.</li>
+<li><strong>Allocation concealment</strong> מגן על ההקצאה, <strong>blinding</strong> על מה שקורה אחריה. <strong>Intention-to-treat</strong> שומר על ה-randomization, <strong>per-protocol</strong> מבטל אותה.</li>
+<li><strong>Attrition</strong> דיפרנציאלית היא התניה על <strong>collider</strong>, והיא מחזירה הטיה לניסוי אקראי מושלם. ב-W13.V2 נראה למה ההתניה הזו פועלת כך, ולמה ריבוד לא תמיד מתקן.</li>
 </ul>
 <div class="footer footer-default">
 

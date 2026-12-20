@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W10.V3 — הטיית פרסום, funnel plot ו-pre-registration</title>
+  <title>W11.V3 — interaction בין מנבאים רציפים</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -325,39 +325,64 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W10.V3 — הטיית פרסום, funnel plot ו-pre-registration</h1>
-  <p class="subtitle">הספרות אינה מדגם מייצג של המחקרים שבוצעו, ומה אפשר לעשות בעניין</p>
+  <h1 class="title">W11.V3 — interaction בין מנבאים רציפים</h1>
+  <p class="subtitle">משטח שהשיפוע שלו משתנה ברציפות, פירוש המקדמים אחרי מירכוז, ו-simple slopes</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>להבין את <strong>publication bias</strong> ולמה הוא מנפח את האומדן המשותף, ולחבר אותו לטענה משבוע 8.</li>
-<li>לקרוא <strong>funnel plot</strong>: למה הוא אמור להיות סימטרי, מה אי-סימטריה מרמזת ומה המגבלות של הפירוש.</li>
-<li>להכיר בקצרה את <strong>p-curve</strong> ומבחני אי-סימטריה.</li>
-<li>להבין מה נרשם ב-<strong>pre-registration</strong>, ולמה הוא מנטרל את דרגות החופש של החוקר בלי לאסור חקירה.</li>
-<li>להכיר <strong>registered reports</strong> ומרשמים (כולל PROSPERO) כחלק מתשתית החיפוש.</li>
+<li>להרחיב את איבר המכפלה ממשתנים קטגוריאליים (W7.V2) למשתנים <strong>רציפים</strong>.</li>
+<li>להבין את ההבדל המושגי: לא “שני קווים” אלא <strong>משטח שהשיפוע שלו משתנה ברציפות</strong>.</li>
+<li>לפרש את המקדמים בתלות במירכוז — ולקשר זאת ל-W13.V2.</li>
+<li>לנתח את האינטראקציה באמצעות <strong>simple slopes</strong> בערכים נבחרים של המשתנה המווסת (moderator).</li>
+<li>להכיר את הבעיה של <strong>כוח סטטיסטי</strong> באינטראקציות, ואת תרומתה לממצאים לא יציבים.</li>
 </ul>
 </section>
-<section id="חזרה-לשבוע-8-הספרות-היא-מדגם-מסונן" class="slide level2">
-<h2>חזרה לשבוע 8: הספרות היא מדגם מסונן</h2>
-<p>בשבוע 8 טענו שמחקר שמגיע לפרסום אינו מדגם ניטרלי של מה שנעשה: יש סינון לפי מובהקות. במטא-אנליזה אפשר לראות את הסינון הזה בעין ואפילו למדוד אותו.</p>
+<section id="מהמקרה-הקטגוריאלי-לרציף" class="slide level2">
+<h2>מהמקרה הקטגוריאלי לרציף</h2>
+<p>המודל זהה בצורתו למה שראיתם בשבוע 7, כאשר <span class="math inline">\(X\)</span> ו-<span class="math inline">\(W\)</span> (המווסת) רציפים:</p>
+<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \beta_2 W_i + \beta_3 (X_i \cdot W_i) + \varepsilon_i\]</span></p>
 <div>
 <ul>
-<li class="fragment">מחקרים <strong>מובהקים</strong> מוגשים לפרסום, מתקבלים ומצוטטים יותר. מחקרים שלא הצליחו נשארים ב”מגירה” (<strong>file drawer</strong>).</li>
-<li class="fragment">הבדיקה הכמותית הכי ישירה: Scheel ועמיתיה (2021) השוו מאמרים רגילים בפסיכולוגיה ל-<strong>registered reports</strong>. בכ-96% מהמאמרים הרגילים נתמכה ההשערה הראשונה, לעומת כ-44% ב-registered reports.</li>
-<li class="fragment">ההפרש בין 96% ל-44% הוא הערכה גסה של כמה מהסינון נובע מהמובהקות ולא מהמציאות.</li>
+<li class="fragment">בשבוע 7: <span class="math inline">\(\beta_3\)</span> הוא “ההבדל בין ההבדלים” — הפרש בין <strong>שני</strong> אפקטים, אחד בכל תנאי של <span class="math inline">\(B\)</span>.</li>
+<li class="fragment">כאן אין שני תנאים. ל-<span class="math inline">\(W\)</span> יש אינסוף ערכים, ולכן יש <strong>אינסוף אפקטים</strong> של <span class="math inline">\(X\)</span> — אחד לכל ערך של <span class="math inline">\(W\)</span>.</li>
+<li class="fragment"><span class="math inline">\(\beta_3\)</span> הוא הקצב שבו האפקט של <span class="math inline">\(X\)</span> משתנה כאשר <span class="math inline">\(W\)</span> עולה ביחידה אחת.</li>
 </ul>
 </div>
 </section>
-<section id="למה-הטיית-פרסום-מנפחת-את-האומדן" class="slide level2">
-<h2>למה הטיית פרסום מנפחת את האומדן</h2>
+<section id="אין-שני-קווים-יש-משטח" class="slide level2">
+<h2>אין שני קווים: יש משטח</h2>
+<p>מסדרים מחדש את המשוואה:</p>
+<p><span class="math display">\[Y = \beta_0 + \beta_2 W + \underbrace{(\beta_1 + \beta_3 W)}_{\text{השיפוע של } X} \cdot X + \varepsilon\]</span></p>
 <div>
 <ul>
-<li class="fragment">אם מפרסמים רק תוצאות שעברו את סף המובהקות, מחקר קטן (שגיאת תקן גדולה) יכול להגיע לסף <strong>רק</strong> אם האפקט שנצפה גדול.</li>
-<li class="fragment">לכן המחקרים הקטנים שכן מתפרסמים הם אלה ש”התמזלו” לקבל אומדן גבוה. זה ה-<strong>winner’s curse</strong>.</li>
-<li class="fragment">ממוצע משוקלל של הספרות שפורסמה הוא ממוצע של מדגם מסונן, ולכן הוא <strong>מוטה כלפי מעלה</strong>.</li>
-<li class="fragment">ולפי שבוע 8: הטיה אינה נפתרת בהגדלת מספר המחקרים. עוד מחקר מסונן באותה דרך רק מגדיל את הביטחון באומדן שגוי.</li>
+<li class="fragment"><strong>השיפוע של <span class="math inline">\(X\)</span> הוא פונקציה ליניארית של <span class="math inline">\(W\)</span>:</strong> <span class="math inline">\(\beta_1 + \beta_3 W\)</span>.</li>
+<li class="fragment"><strong>וסימטרית:</strong> השיפוע של <span class="math inline">\(W\)</span> הוא <span class="math inline">\(\beta_2 + \beta_3 X\)</span>. אין הבדל מתמטי בין מי מהם “המווסת” — זו בחירה תאורטית.</li>
+<li class="fragment">גאומטרית, המישור של W11.V2 נעשה <strong>משטח מעוקל</strong>. כל חתך שלו בערך קבוע של <span class="math inline">\(W\)</span> הוא עדיין קו — אבל בשיפוע אחר בכל חתך.</li>
+</ul>
+</div>
+<div class="callout callout-note callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>השוואה לקטגוריאלי</strong></p>
+</div>
+<div class="callout-content">
+<p>קטגוריאלי: שיפוע אחד בכל קבוצה, ושתי קבוצות → שני קווים. רציף: שיפוע שונה בכל ערך של <span class="math inline">\(W\)</span> → משפחת קווים רציפה. המקרה הקטגוריאלי הוא מקרה פרטי כש-<span class="math inline">\(W\)</span> מקבל רק שני ערכים.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="פירוש-המקדמים-תלוי-במירכוז" class="slide level2">
+<h2>פירוש המקדמים תלוי במירכוז</h2>
+<div>
+<ul>
+<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא השיפוע של <span class="math inline">\(X\)</span> <strong>כאשר <span class="math inline">\(W = 0\)</span></strong>. <span class="math inline">\(\beta_2\)</span> הוא השיפוע של <span class="math inline">\(W\)</span> כאשר <span class="math inline">\(X = 0\)</span>.</li>
+<li class="fragment">אם <span class="math inline">\(W\)</span> הוא למשל ציון בשאלון שנע בין 20 ל-80, אז “<span class="math inline">\(W = 0\)</span>” הוא ערך שאיש במדגם לא מקבל, ו-<span class="math inline">\(\beta_1\)</span> הוא <strong>אקסטרפולציה שאין לה משמעות</strong>.</li>
+<li class="fragment"><strong>הפתרון (W13.V2):</strong> ממרכזים. אחרי <span class="math inline">\(W_c = W - \bar{W}\)</span>, המקדם <span class="math inline">\(\beta_1\)</span> הוא האפקט של <span class="math inline">\(X\)</span> <strong>בערך הממוצע של <span class="math inline">\(W\)</span></strong> — ערך ממשי ואינפורמטיבי.</li>
 </ul>
 </div>
 <div class="callout callout-important callout-captioned callout-style-default">
@@ -366,218 +391,111 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>הנקודה</strong></p>
+<p><strong>מה משתנה ומה לא</strong></p>
 </div>
 <div class="callout-content">
-<p>מטא-אנליזה מאחדת את <strong>מה שפורסם</strong>, לא את <strong>מה שנעשה</strong>. אם התהליך שקבע מה מפורסם תלוי בתוצאה, האיחוד יורש את ההטיה.</p>
+<p>מירכוז <strong>לא</strong> משנה את <span class="math inline">\(\beta_3\)</span>, את הניבוי או את ה-<span class="math inline">\(R^2\)</span>. הוא משנה את <span class="math inline">\(\beta_1\)</span> ו-<span class="math inline">\(\beta_2\)</span> (ואת שגיאות התקן שלהם), כי הוא משנה את השאלה שהם עונים עליה. לפני שמפרשים “אפקט ראשי” במודל עם אינטראקציה — שואלים: <strong>אפקט באיזה ערך של המשתנה האחר?</strong></p>
 </div>
 </div>
 </div>
 </section>
-<section id="funnel-plot" class="slide level2">
-<h2>Funnel plot</h2>
-<p>תרשים פיזור של כל המחקרים: על ציר x גודל האפקט, על ציר y <strong>שגיאת התקן</strong> (הציר הפוך: הדיוק הגבוה למעלה).</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="למה-משפך">למה “משפך”</h3>
-<ul>
-<li>מחקרים מדויקים (למעלה) מתקבצים סביב האפקט האמיתי.</li>
-<li>ככל שהדיוק יורד, הפיזור מתרחב, ומתקבל צורת משפך.</li>
-<li>ללא הטיה, הענן <strong>סימטרי</strong> סביב האומדן המשותף: טעויות מקריות אינן מעדיפות כיוון.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="מה-אי-סימטריה-מרמזת">מה אי-סימטריה מרמזת</h3>
-<ul>
-<li>“חור” בפינה <strong>התחתונה</strong> בצד של אפקטים קטנים או שליליים.</li>
-<li>כלומר: מחקרים קטנים עם תוצאות לא מובהקות <strong>חסרים</strong>.</li>
-<li>זו חתימה אופיינית של publication bias.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="המגבלות-של-הפירוש" class="slide level2">
-<h2>המגבלות של הפירוש</h2>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>אי-סימטריה אינה הוכחה להטיית פרסום</strong></p>
-</div>
-<div class="callout-content">
-<p>יש עוד הסברים לפער בין מחקרים קטנים לגדולים, ובמקרים כאלה נקרא לזה <strong>small-study effects</strong>.</p>
-</div>
-</div>
-</div>
-<div>
-<ul>
-<li class="fragment"><strong>הטרוגניות אמיתית</strong>: מחקרים קטנים אולי נעשים באוכלוסייה או בפרוטוקול אחרים (למשל טיפול אינטנסיבי ביותר במדגם קטן), ומייצרים אפקט גדול יותר בלי שום הטיה.</li>
-<li class="fragment"><strong>איכות מתודולוגית</strong>: מחקרים קטנים לעתים פחות קפדניים.</li>
-<li class="fragment"><strong>מקריות</strong>: עם מעט מחקרים (פחות מ-10) קשה להבחין באי-סימטריה אמיתית מרעש.</li>
-<li class="fragment"><strong>מדד האפקט עצמו</strong>: בחלק ממדדי האפקט (למשל odds ratio) קיים קשר מתמטי בין האומדן לשגיאת התקן.</li>
-</ul>
-</div>
-</section>
-<section id="בקצרה-מבחני-אי-סימטריה-ו-p-curve" class="slide level2">
-<h2>בקצרה: מבחני אי-סימטריה ו-p-curve</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="מבחני-אי-סימטריה">מבחני אי-סימטריה</h3>
-<ul>
-<li><strong>Egger’s regression</strong>: רגרסיה של האומדן המתוקנן (<span class="math inline">\(y_i/\text{SE}_i\)</span>) על הדיוק (<span class="math inline">\(1/\text{SE}_i\)</span>). חותך רחוק מ-0 מעיד על אי-סימטריה.</li>
-<li><strong>trim-and-fill</strong>: משלימים “מחקרים חסרים” כדי לקבל סימטריה, ומעריכים את האומדן המתוקן.</li>
-<li>כוח סטטיסטי נמוך כשיש מעט מחקרים.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="p-curve">p-curve</h3>
-<ul>
-<li>מסתכלים רק על ה-p-values <strong>המובהקים</strong> (<span class="math inline">\(p&lt;.05\)</span>) שפורסמו.</li>
-<li>אם יש אפקט אמיתי, יש יותר p קטנים (מתחת ל-.01) מאשר בסביבות .05: התפלגות <strong>right-skewed</strong>.</li>
-<li>אם אין אפקט, ההתפלגות שטוחה.</li>
-<li>מוגבל: נשען רק על המובהקים, ורגיש להטרוגניות.</li>
-</ul>
-</div>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>מה משותף</strong></p>
-</div>
-<div class="callout-content">
-<p>כולם מזהים <strong>סימנים</strong> להטיה, אבל לא מתקנים אותה באופן אמין. התיקון האמיתי הוא לא לייצר אותה מלכתחילה.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="הדגמה-funnel-plot-והטיית-פרסום" class="slide level2">
-<h2>הדגמה: funnel plot והטיית פרסום</h2>
+<section id="הדגמה-אינטראקטיבית-השיפוע-של-x-משתנה-ברציפות" class="slide level2">
+<h2>הדגמה אינטראקטיבית: השיפוע של X משתנה ברציפות</h2>
+<p><span class="math inline">\(\beta_1 = 0.5\)</span> ו-<span class="math inline">\(\beta_2 = 0.3\)</span> קבועים. <span class="math inline">\(X\)</span> ממורכז. הזיזו את <span class="math inline">\(\beta_3\)</span> ואת ערך המווסת, והפעילו את מתג המירכוז.</p>
 <div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-bottom:6px; font-size:0.8em;">
-    <label>אפקט אמיתי (μ): <b id="pmu_v">0.20</b>
-      <input type="range" id="pmu" min="0" max="0.8" step="0.05" value="0.2"></label>
-    <label>שיעור המחקרים הלא-מובהקים שנעלמים: <b id="ps_v">80%</b>
-      <input type="range" id="ps" min="0" max="100" step="5" value="80"></label>
-    <label><input type="checkbox" id="pghost" checked=""> הצג את המחקרים שנעלמו</label>
+  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
+    <label>β3 (אינטראקציה): <b id="b3val_ct">0.4</b>
+      <input type="range" id="b3_ct" min="-1" max="1" step="0.1" value="0.4"></label>
+    <label>ערך המווסת (ביחידות SD מהממוצע): <b id="zval_ct">1.0</b>
+      <input type="range" id="z_ct" min="-2" max="2" step="0.1" value="1"></label>
+    <label><input type="checkbox" id="cent_ct" checked=""> W ממורכז (ממוצע 0)</label>
   </div>
-  <div id="demo-funnel" style="width:100%; height:380px;"></div>
-  <div id="funnel_out" style="text-align:center; font-weight:bold; font-size:0.85em; padding:8px; border-radius:6px; margin-top:6px;"></div>
-  <div id="funnel_egger" style="text-align:center; font-size:0.78em; padding:4px; color:#555;"></div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    <div id="demo-ct-lines" style="flex:1 1 320px; height:310px;"></div>
+    <div id="demo-ct-slope" style="flex:1 1 320px; height:310px;"></div>
+  </div>
+  <div id="out_ct" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
 </div>
 <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
 <script>
 (function() {
-  function g(id) { return document.getElementById(id); }
-  function mulberry32(a) {
-    return function() {
-      var t = a += 0x6D2B79F5;
-      t = Math.imul(t ^ t >>> 15, t | 1);
-      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  const rng = mulberry32(7042026);
-  function randn() {
-    let u = 0, v = 0;
-    while (u === 0) u = rng();
-    while (v === 0) v = rng();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  // 250 מחקרים שבוצעו. ההגרלה קבועה, ורק הפרמטרים משתנים.
-  const K = 250;
-  const U = [], E = [], R = [];
-  for (let i = 0; i < K; i++) { U.push(rng()); E.push(randn()); R.push(rng()); }
-  const se = U.map(u => {
-    const n = Math.min(400, 12 + Math.floor(-Math.log(1 - u * 0.999) * 60)); // n לקבוצה, בהתפלגות מוטה ימינה
-    return Math.sqrt(2 / n);
-  });
+  const B0 = 0, B1 = 0.5, B2 = 0.3, RAWMEAN = 5;
 
   function draw() {
-    const mu = parseFloat(g('pmu').value);
-    const s  = parseFloat(g('ps').value) / 100;
-    const ghost = g('pghost').checked;
-    g('pmu_v').textContent = mu.toFixed(2);
-    g('ps_v').textContent  = Math.round(s * 100) + '%';
+    const b3 = parseFloat(document.getElementById('b3_ct').value);
+    const z = parseFloat(document.getElementById('z_ct').value);
+    const cent = document.getElementById('cent_ct').checked;
+    document.getElementById('b3val_ct').textContent = b3.toFixed(1);
+    document.getElementById('zval_ct').textContent = z.toFixed(1);
 
-    const px = [], py = [], gx = [], gy = [];
-    let sumW = 0, sumWY = 0, sumWall = 0, sumWYall = 0, nSig = 0;
-    const pz = [], pp = [];  // עבור Egger
-    for (let i = 0; i < K; i++) {
-      const y = mu + se[i] * E[i];
-      const sig = (y / se[i]) > 1.96;
-      const w = 1 / (se[i] * se[i]);
-      sumWall += w; sumWYall += w * y;
-      const published = sig || R[i] >= s;
-      if (published) {
-        px.push(y); py.push(se[i]);
-        sumW += w; sumWY += w * y;
-        if (sig) nSig++;
-        pz.push(y / se[i]); pp.push(1 / se[i]);
-      } else {
-        gx.push(y); gy.push(se[i]);
-      }
-    }
-    const pooled = sumWY / sumW;
-    const pooledAll = sumWYall / sumWall;
-    const bias = pooled - mu;
-
-    // Egger: z = a + b * precision
-    let eggerText = '';
-    const m = pz.length;
-    if (m >= 5) {
-      const xb = pp.reduce((a, b) => a + b, 0) / m;
-      const yb = pz.reduce((a, b) => a + b, 0) / m;
-      let sxx = 0, sxy = 0;
-      for (let i = 0; i < m; i++) { sxx += (pp[i] - xb) * (pp[i] - xb); sxy += (pp[i] - xb) * (pz[i] - yb); }
-      const b = sxy / sxx, a = yb - b * xb;
-      let ssr = 0;
-      for (let i = 0; i < m; i++) { const r = pz[i] - a - b * pp[i]; ssr += r * r; }
-      const s2 = ssr / (m - 2);
-      const seA = Math.sqrt(s2 * (1 / m + xb * xb / sxx));
-      const t = a / seA;
-      eggerText = 'Egger: חותך = ' + a.toFixed(2) + ' (t = ' + t.toFixed(1) + ')' +
-                  (Math.abs(t) > 2 ? ' — אי-סימטריה מובהקת' : ' — אין סימן ברור לאי-סימטריה');
-    }
-
-    // קווי משפך סביב האפקט האמיתי
-    const seGrid = [0, 0.55];
-    const fl = seGrid.map(x => mu - 1.96 * x), fr = seGrid.map(x => mu + 1.96 * x);
-    const sigLine = seGrid.map(x => 1.96 * x);
-
+    // תרשים שמאלי: משפחת קווים של Y מול X
+    const xs = [-2, 2];
     const traces = [];
-    if (ghost) traces.push({ x: gx, y: gy, mode: 'markers', type: 'scatter', name: 'נעלמו (לא פורסמו)',
-      marker: { color: 'rgba(0,0,0,0)', size: 6, line: { color: '#999', width: 1 } } });
-    traces.push({ x: px, y: py, mode: 'markers', type: 'scatter', name: 'פורסמו',
-      marker: { color: '#2980b9', size: 6, opacity: 0.85 } });
-    traces.push({ x: fl, y: seGrid, mode: 'lines', name: 'משפך סביב האפקט האמיתי (95%)',
-      line: { color: '#95a5a6', width: 1, dash: 'dot' } });
-    traces.push({ x: fr, y: seGrid, mode: 'lines', showlegend: false, line: { color: '#95a5a6', width: 1, dash: 'dot' } });
-    traces.push({ x: sigLine, y: seGrid, mode: 'lines', name: 'סף המובהקות (z = 1.96)',
-      line: { color: '#e67e22', width: 2 } });
-    traces.push({ x: [mu, mu], y: [0, 0.55], mode: 'lines', name: 'אפקט אמיתי',
-      line: { color: '#27ae60', width: 3, dash: 'dash' } });
-    traces.push({ x: [pooled, pooled], y: [0, 0.55], mode: 'lines', name: 'אומדן משותף מהמפורסמים',
-      line: { color: '#c0392b', width: 3 } });
+    [-1, 0, 1].forEach(function(zz) {
+      traces.push({
+        x: xs, y: xs.map(x => B0 + B2 * zz + (B1 + b3 * zz) * x),
+        mode: 'lines', name: 'W = ' + (zz > 0 ? '+' : '') + zz + ' SD',
+        line: { color: '#95a5a6', width: 2, dash: 'dot' }
+      });
+    });
+    const slopeAtZ = B1 + b3 * z;
+    traces.push({
+      x: xs, y: xs.map(x => B0 + B2 * z + slopeAtZ * x),
+      mode: 'lines', name: 'W = ' + z.toFixed(1) + ' SD (נבחר)',
+      line: { color: '#c0392b', width: 4 }
+    });
+    Plotly.newPlot('demo-ct-lines', traces, {
+      title: { text: 'Y מנובא מול X, בערכים שונים של המווסת', font: { size: 13 } },
+      xaxis: { title: 'X (ממורכז)', range: [-2, 2] },
+      yaxis: { title: 'Y מנובא', range: [-6, 6] },
+      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
+      margin: { t: 40, b: 80, l: 45, r: 15 }
+    }, { displayModeBar: false, responsive: true });
 
-    const layout = {
-      xaxis: { title: 'גודל אפקט', range: [-1.3, 1.7], zeroline: false },
-      yaxis: { title: 'שגיאת תקן (דיוק גבוה למעלה)', range: [0.55, 0] },
-      margin: { t: 10, b: 45, l: 60, r: 20 },
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } }
-    };
-    Plotly.newPlot('demo-funnel', traces, layout, { displayModeBar: false });
+    // תרשים ימני: השיפוע של X כפונקציה של W
+    const off = cent ? 0 : RAWMEAN;           // ההיסט של סקאלת W המוצגת
+    const wr = cent ? [-4, 4] : [off - 5, off + 4];
+    const wcGrid = [];
+    for (let k = wr[0] - off; k <= wr[1] - off + 1e-9; k += 0.25) wcGrid.push(k);
+    const line = { x: wcGrid.map(w => w + off), y: wcGrid.map(w => B1 + b3 * w),
+                   mode: 'lines', name: 'שיפוע X', line: { color: '#2980b9', width: 3 } };
+    const chosen = { x: [z + off], y: [slopeAtZ], mode: 'markers', name: 'הערך הנבחר',
+                     marker: { color: '#c0392b', size: 13 } };
+    const printed = B1 + b3 * (0 - off);       // השיפוע ב-W=0 בסקאלה המוצגת: המקדם "בפלט"
+    const atZero = { x: [0], y: [printed], mode: 'markers', name: 'המקדם של X בפלט (W=0)',
+                     marker: { color: '#f39c12', size: 12, symbol: 'diamond' } };
+    Plotly.newPlot('demo-ct-slope', [line, chosen, atZero], {
+      title: { text: 'השיפוע של X כפונקציה של W', font: { size: 13 } },
+      xaxis: { title: cent ? 'W (ממורכז)' : 'W (גולמי, ממוצע 5, SD=1)', range: wr, zeroline: true },
+      yaxis: { title: 'השיפוע של X', range: [-7, 7] },
+      shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: off - 2, x1: off + 2, y0: 0, y1: 1,
+                 fillcolor: 'rgba(41,128,185,0.10)', line: { width: 0 } }],
+      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
+      margin: { t: 40, b: 80, l: 45, r: 15 }
+    }, { displayModeBar: false, responsive: true });
 
-    const el = g('funnel_out');
-    el.textContent = 'פורסמו ' + px.length + ' מתוך ' + K + '  ·  אפקט אמיתי ' + mu.toFixed(2) +
-      '  ·  אומדן משותף ' + pooled.toFixed(2) + '  ·  הטיה ' + (bias >= 0 ? '+' : '') + bias.toFixed(2);
-    if (Math.abs(bias) < 0.04) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-    else { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-    g('funnel_egger').textContent = eggerText;
+    const el = document.getElementById('out_ct');
+    let txt = 'השיפוע של X בערך הנבחר: ' + slopeAtZ.toFixed(2) +
+              '  ·  המקדם של X בפלט: ' + printed.toFixed(2);
+    if (cent) {
+      txt += '  (=β1, השיפוע בממוצע של W)';
+      el.style.background = '#eef5fa'; el.style.color = '#185fa5';
+    } else {
+      txt += '  (השיפוע ב-W=0, מחוץ לטווח הנתונים — האזור הכחול)';
+      el.style.background = '#fdecea'; el.style.color = '#a32d2d';
+    }
+    el.textContent = txt;
   }
-  ['pmu', 'ps', 'pghost'].forEach(id => g(id).addEventListener('input', draw));
+
+  ['b3_ct', 'z_ct', 'cent_ct'].forEach(id => document.getElementById(id).addEventListener('input', draw));
+  document.getElementById('cent_ct').addEventListener('change', draw);
+  if (window.Reveal && Reveal.on) {
+    Reveal.on('slidechanged', function() {
+      setTimeout(function() {
+        try { Plotly.Plots.resize('demo-ct-lines'); Plotly.Plots.resize('demo-ct-slope'); } catch (e) {}
+      }, 150);
+    });
+  }
   setTimeout(draw, 400);
 })();
 </script>
@@ -586,54 +504,68 @@
 <h2>מה ההדגמה מראה</h2>
 <div>
 <ul>
-<li class="fragment">ב-0% נעלמים, הענן הוא משפך סימטרי סביב האפקט האמיתי והאומדן המשותף מדויק.</li>
-<li class="fragment">כשהסף עולה, נפער <strong>חור בפינה השמאלית התחתונה</strong>: מחקרים קטנים, לא מובהקים, בצד של אפקטים נמוכים.</li>
-<li class="fragment">האומדן המשותף מתרחק מהאפקט האמיתי <strong>כלפי מעלה</strong>. ה-<strong>Egger intercept</strong> מתרחק מאפס, וזו המדידה הכמותית של החור.</li>
-<li class="fragment">הורידו את האפקט האמיתי ל-0 והעלו את הסף ל-100%: נשארים רק מחקרים “מובהקים”, והספרות מציגה <strong>אפקט חיובי ברור מאין</strong>.</li>
+<li class="fragment">כש-<span class="math inline">\(\beta_3 = 0\)</span> הקווים מקבילים: המודל אדיטיבי, והשיפוע של <span class="math inline">\(X\)</span> קבוע.</li>
+<li class="fragment">כש-<span class="math inline">\(\beta_3 \ne 0\)</span> הקווים מתפזרים כמניפה; <strong>השיפוע בתרשים הימני הוא קו ישר</strong> ב-<span class="math inline">\(W\)</span>, ו-<span class="math inline">\(\beta_3\)</span> הוא שיפוע הקו הזה.</li>
+<li class="fragment">במודל <strong>ללא מירכוז</strong>, המקדם של <span class="math inline">\(X\)</span> בפלט הוא השיפוע ב-<span class="math inline">\(W = 0\)</span> — נקודה רחוקה מהנתונים, שבה הערך (ולעיתים גם הסימן) שונה לחלוטין מהאפקט בערכים הממשיים של <span class="math inline">\(W\)</span>. אחרי מירכוז, אותה נקודה היא הממוצע.</li>
+<li class="fragment"><strong>ההתאמה לנתונים והניבוי זהים</strong> בשני המצבים; רק הפירוש של <span class="math inline">\(\beta_1\)</span> השתנה.</li>
 </ul>
 </div>
-<div class="callout callout-important callout-captioned callout-style-default">
+</section>
+<section id="simple-slopes-אפקט-של-x-בערכים-נבחרים-של-w" class="slide level2">
+<h2>Simple slopes: אפקט של X בערכים נבחרים של W</h2>
+<p>הרעיון: לא מפרשים את <span class="math inline">\(\beta_3\)</span> לבדו, אלא מחשבים את השיפוע של <span class="math inline">\(X\)</span> בכמה ערכים אינפורמטיביים של <span class="math inline">\(W\)</span>:</p>
+<p><span class="math display">\[\hat\beta_{\text{simple}}(w) = \hat\beta_1 + \hat\beta_3 w, \qquad SE = \sqrt{Var(\hat\beta_1) + 2w\,Cov(\hat\beta_1,\hat\beta_3) + w^2\,Var(\hat\beta_3)}\]</span></p>
+<div>
+<ul>
+<li class="fragment">הבחירה המקובלת: <strong>ממוצע, ומינוס ואחד SD</strong> — או ערכים בעלי משמעות תוכנית (אחוזונים, סף קליני).</li>
+<li class="fragment">המירכוז שהוזכר קודם הופך את זה לפשוט: מרכזים את <span class="math inline">\(W\)</span> סביב הערך שמעניין אותנו, ו-<span class="math inline">\(\hat\beta_1\)</span> <strong>הוא</strong> ה-simple slope שם, עם שגיאת התקן שלו.</li>
+<li class="fragment">חלופה שאינה תלויה בבחירה שרירותית: <strong>Johnson-Neyman</strong> — מחשבים באילו טווחים של <span class="math inline">\(W\)</span> הרווח סמך של השיפוע אינו כולל אפס.</li>
+</ul>
+</div>
+<div class="callout callout-warning callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>שימו לב</strong></p>
+<p><strong>אותו כשל מ-W7.V2</strong></p>
 </div>
 <div class="callout-content">
-<p>ההטיה חזקה יותר ככל שהאפקט האמיתי קטן והמחקרים קטנים, כלומר בדיוק בשדות שבהם מחקרים חלשים סטטיסטית שכיחים.</p>
+<p>“ב-<span class="math inline">\(W\)</span> גבוה השיפוע מובהק, וב-<span class="math inline">\(W\)</span> נמוך לא, ולכן יש אינטראקציה” — טעות גם כאן. ההבדל בין מובהק ללא מובהק אינו מובהק. את קיום האינטראקציה בוחנים ב-<span class="math inline">\(\beta_3\)</span>; ה-simple slopes מתארים <strong>אופי</strong> של אינטראקציה שכבר קיימת.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="pre-registration-מה-נרשם-מראש" class="slide level2">
-<h2>Pre-registration: מה נרשם מראש</h2>
-<p>רישום מראש הוא תיעוד עם חותמת זמן, לפני איסוף (או לפני ניתוח) הנתונים:</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>ההשערות והכיוון שלהן.</li>
-<li>התכנון: תנאים, משתנה תלוי, כיצד ימדד.</li>
-<li>גודל המדגם וכלל העצירה.</li>
-<li>קריטריוני החרגה של נבדקים ותצפיות.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<ul>
-<li><strong>המודל הסטטיסטי המדויק</strong> ואופן הטיפול בקו-ווריאטים וב-outliers.</li>
-<li>קריטריון ההסקה: מה ייחשב ראיה לטובת ההשערה (למשל סף Bayes factor או תחום שקילות).</li>
-<li>מקום הרישום: OSF, AsPredicted, ClinicalTrials.gov.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="למה-זה-מנטרל-את-דרגות-החופש-בלי-לאסור-חקירה" class="slide level2">
-<h2>למה זה מנטרל את דרגות החופש, בלי לאסור חקירה</h2>
+<section id="אזהרה-אינטראקציה-דורשת-הרבה-יותר-כוח" class="slide level2">
+<h2>אזהרה: אינטראקציה דורשת הרבה יותר כוח</h2>
 <div>
 <ul>
-<li class="fragment"><strong>בעיית ה-forking paths</strong>: בין הנתונים לתוצאה יש עשרות החלטות, ובכל אחת מהן החוקר יכול לבחור. אם הבחירה תלויה בתוצאה, ה-p-value כבר אינו אומר מה שחשבנו.</li>
-<li class="fragment">רישום מראש <strong>מקבע את המסלול לפני שרואים את הנתונים</strong>. כך הניתוח המאושש (<strong>confirmatory</strong>) אינו יכול להיות מותאם לתוצאה.</li>
-<li class="fragment"><strong>רישום אינו איסור על חקירה.</strong> אפשר, וכדאי, לחקור נתונים. החובה היחידה היא לסמן בבירור: “זה <strong>exploratory</strong>”, ולהתייחס לזה כהשערה לניסוי הבא ולא כמסקנה.</li>
-<li class="fragment">סטייה מהרישום מותרת אם היא <strong>מדווחת ומנומקת</strong>.</li>
+<li class="fragment">במערך 2×2 מאוזן, שגיאת התקן של אינטראקציה גדולה פי <strong>2</strong> משגיאת התקן של אפקט ראשי (כי היא הפרש של הפרשים: ארבע ממוצעי תאים במקום שניים).</li>
+<li class="fragment">אם האינטראקציה קטנה בחצי מהאפקט הראשי — וזה כבר נדיב — היחס אפקט/שגיאה קטן פי 4, וצריך בערך <strong>פי 16 מהמדגם</strong> כדי להגיע לאותו כוח (Gelman).</li>
+<li class="fragment">ברציפים המצב חמור יותר: מדידה עם שגיאה (reliability &lt; 1) פוגעת ב-<span class="math inline">\(X\)</span> וב-<span class="math inline">\(W\)</span>, והמכפלה <span class="math inline">\(X \cdot W\)</span> יורשת את שניהם — ה-reliability של המכפלה נמוכה מזו של כל אחד מהם.</li>
+</ul>
+</div>
+<div class="callout callout-danger callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>ההשלכה לספרות</strong></p>
+</div>
+<div class="callout-content">
+<p>מחקר במדגם של 100-200 אנשים, שמחפש אינטראקציה ברציפים, הוא כמעט תמיד מחקר <strong>בלי כוח</strong> — ומחקר בלי כוח שמצא אינטראקציה מובהקת מדווח בדרך כלל אפקט מנופח, ולעיתים חיובי-שגוי. זו אחת הסיבות לכך שאינטראקציות מהספרות לא משוחזרות (ראו W8.V3, משבר הרפליקציה).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="עוד-סיבה-לחשד-אינטראקציה-מדומה" class="slide level2">
+<h2>עוד סיבה לחשד: אינטראקציה מדומה</h2>
+<div>
+<ul>
+<li class="fragment">אם <span class="math inline">\(X\)</span> ו-<span class="math inline">\(W\)</span> מתואמים, והאפקט האמיתי של <span class="math inline">\(X\)</span> הוא <strong>לא ליניארי</strong> (למשל <span class="math inline">\(X^2\)</span>), רגרסיה עם איבר <span class="math inline">\(X \cdot W\)</span> בלבד עלולה “לתפוס” את העקמומיות ולהציג אותה כאינטראקציה (Lubinski &amp; Humphreys, 1990).</li>
+<li class="fragment">אותו דבר בכיוון ההפוך: אינטראקציה אמיתית עלולה להיראות כאפקט ריבועי.</li>
+<li class="fragment"><strong>הבדיקה:</strong> להוסיף למודל גם את <span class="math inline">\(X^2\)</span> ו-<span class="math inline">\(W^2\)</span> ולשאול אם <span class="math inline">\(\beta_3\)</span> שורד.</li>
 </ul>
 </div>
 <div class="callout callout-tip callout-captioned callout-style-default">
@@ -642,43 +574,22 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>נקודה עדינה</strong></p>
+<p><strong>כלל אצבע</strong></p>
 </div>
 <div class="callout-content">
-<p>רישום מראש לא מבטיח ניתוח טוב, אלא רק ניתוח <strong>שאפשר לשפוט</strong>. רישום עמום (“ננתח את ההבדל בין הקבוצות”) משאיר את כל דרגות החופש פתוחות.</p>
+<p>אינטראקציה שנמצאה בסריקה חלקית של הנתונים, בלי השערה תאורטית לגבי <strong>כיוון וצורה</strong> מראש — מייצרת מרחב חיפוש (forking paths) גדול מאוד. ההשערה צריכה להגיד לא רק “יש אינטראקציה” אלא “השיפוע של <span class="math inline">\(X\)</span> <strong>עולה</strong> עם <span class="math inline">\(W\)</span>”.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="registered-reports-מרשמים-ו-prospero" class="slide level2">
-<h2>Registered reports, מרשמים ו-PROSPERO</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="registered-reports">Registered reports</h3>
+<section id="סיכום-w11.v3" class="slide level2">
+<h2>סיכום W11.V3</h2>
 <ul>
-<li>שלב 1: מגישים למגזין <strong>תכנון בלבד</strong> (רקע, שאלה, שיטה, תוכנית ניתוח). שיפוט עמיתים מתקיים <strong>לפני</strong> איסוף הנתונים.</li>
-<li>קבלה עקרונית (<strong>in-principle acceptance</strong>): המגזין מתחייב לפרסם, ללא קשר לתוצאה.</li>
-<li>שלב 2: מאשרים שנעשה מה שתוכנן.</li>
-<li>כך <strong>ההחלטה על פרסום אינה תלויה במובהקות</strong>, ולכן אין file drawer.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="מרשמים-כתשתית-לחיפוש">מרשמים כתשתית לחיפוש</h3>
-<ul>
-<li><strong>מרשמי ניסויים</strong> (ClinicalTrials.gov, OSF Registries): מאפשרים למצוא מחקרים שנרשמו ולא פורסמו, ולהשוות בין הרישום למאמר.</li>
-<li><strong>PROSPERO</strong> ו-OSF: רישום פרוטוקול של <strong>הסקירה עצמה</strong>. מונע שינוי שאלה או קריטריונים אחרי שרואים את התוצאות.</li>
-<li>כך חוזר העיקרון של W10.V1: הכל מוגדר מראש ובגלוי.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="סיכום-w10.v3" class="slide level2">
-<h2>סיכום W10.V3</h2>
-<ul>
-<li><strong>Publication bias</strong>: מחקרים מובהקים מתפרסמים יותר, ולכן הספרות אינה מדגם מייצג. זו הראיה הכמותית לטענת שבוע 8, והיא מנפחת את האומדן המשותף.</li>
-<li><strong>Funnel plot</strong> אמור להיות סימטרי; חור בפינה השמאלית התחתונה מרמז על מחקרים חסרים, אך אי-סימטריה יכולה לנבוע גם מהטרוגניות ומ-small-study effects.</li>
-<li><strong>Egger, trim-and-fill ו-p-curve</strong> מזהים סימנים להטיה אך אינם מתקנים אותה.</li>
-<li><strong>Pre-registration</strong> מקבע את מסלול הניתוח לפני הנתונים, בלי לאסור חקירה, בתנאי שהיא מסומנת <strong>exploratory</strong>.</li>
-<li><strong>Registered reports</strong> מנתקים את הפרסום מהתוצאה; מרשמים ו-<strong>PROSPERO</strong> הם חלק מתשתית החיפוש של סקירה שיטתית.</li>
+<li>באינטראקציה בין רציפים אין שני קווים אלא <strong>משטח</strong>: השיפוע של <span class="math inline">\(X\)</span> הוא <span class="math inline">\(\beta_1 + \beta_3 W\)</span>, פונקציה ליניארית של המווסת.</li>
+<li><span class="math inline">\(\beta_1\)</span> הוא השיפוע בנקודה <span class="math inline">\(W = 0\)</span> — ולכן מירכוז (W13.V2) קובע מה המקדם בכלל אומר. הוא לא משנה את <span class="math inline">\(\beta_3\)</span> ואת הניבוי.</li>
+<li><strong>Simple slopes</strong> הם דרך לתאר את האינטראקציה בערכים נבחרים של <span class="math inline">\(W\)</span>; הקיום עצמו נבדק ב-<span class="math inline">\(\beta_3\)</span>, לא בהשוואת מובהקויות.</li>
+<li>אינטראקציה דורשת מדגם גדול בהרבה מאפקט ראשי, ובמיוחד כשהמדידה רועשת. חוסר כוח הוא סיבה נפוצה לממצאים לא יציבים.</li>
+<li>לפני שמאמינים לאינטראקציה, בודקים שהיא לא מסתירה אי-ליניאריות.</li>
 </ul>
 <div class="footer footer-default">
 

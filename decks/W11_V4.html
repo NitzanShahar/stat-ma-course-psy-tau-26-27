@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W13.V4 — good controls, bad controls ו-Table 2 fallacy</title>
+  <title>W11.V4 — בדיקת הנחות, overfitting והשוואת מודלים</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -325,77 +325,99 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W13.V4 — good controls, bad controls ו-Table 2 fallacy</h1>
-  <p class="subtitle">סגירת המעגל בין הגרף של שבוע 10 למודל: על מה לפקח, איך לאמוד, ומה מותר לקרוא במקדמים</p>
+  <h1 class="title">W11.V4 — בדיקת הנחות, overfitting והשוואת מודלים</h1>
+  <p class="subtitle">אבחון ולא טקס, למה R² לא יכול לבחור מודל, והבחנה בין prediction ל-inference</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>למפות את חלוקת העבודה: <strong>הגרף</strong> אומר <em>על מה</em> לפקח (adjustment set); <strong>המודל</strong> הוא ה<em>איך</em>.</li>
-<li>לזהות אילו הנחות הרגרסיה מוסיפה מעבר לזיהוי, ולמה זיהוי נכון אינו מבטיח אמידה נכונה.</li>
-<li>להכיר קטלוג קצר של <strong>good controls</strong> ו-<strong>bad controls</strong> (Cinelli, Forney &amp; Pearl).</li>
-<li>להימנע מה-<strong>Table 2 fallacy</strong>: לא כל המקדמים במודל הם אפקטים.</li>
-<li>להבין <strong>residual confounding</strong>: פיקוח שנכשל אף שהגרף נכון לגמרי.</li>
+<li>להכיר את ארבע הנחות המודל הליניארי, ולדעת מה כל אחת מבטיחה.</li>
+<li>לבדוק הנחות בתרשימי <strong>residuals</strong> ולא במבחנים — ולהבין את הטיעון לכך.</li>
+<li>להבין <strong>overfitting</strong>, ולמה <span class="math inline">\(R^2\)</span> לא יכול לשמש לבחירת מודל.</li>
+<li>להכיר את הרעיון של <strong>cross-validation</strong>.</li>
+<li>להבחין במפורש בין <strong>prediction</strong> ל-<strong>inference</strong>.</li>
 </ul>
 </section>
-<section id="הגרף-אמר-על-מה-המודל-הוא-ה-איך" class="slide level2">
-<h2>הגרף אמר על מה, המודל הוא ה-איך</h2>
-<p>בשבוע 10 למדנו לצייר DAG ולקבוע איזה סט משתנים חוסם את כל ה-backdoor paths. עכשיו יש לנו כלי לאמוד.</p>
-<table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">הגרף (W8)</th>
-<th style="text-align: left;">המודל (W10)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>השאלה</strong></td>
-<td style="text-align: left;">על אילו משתנים לפקח (adjustment set)?</td>
-<td style="text-align: left;">איך לאמוד את האפקט לאחר שהוחלט על הסט?</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>ההנחות</strong></td>
-<td style="text-align: left;">קשרים סיבתיים בלבד. לא פרמטרי, ללא צורה פונקציונלית</td>
-<td style="text-align: left;">צורה פונקציונלית, ליניאריות, אדיטיביות, מדידה נאמנה</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>דרך הכשל</strong></td>
-<td style="text-align: left;">פיקוח על collider או על mediator</td>
-<td style="text-align: left;">mis-specification ו-residual confounding</td>
-</tr>
-</tbody>
-</table>
+<section id="ארבע-ההנחות" class="slide level2">
+<h2>ארבע ההנחות</h2>
+<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_{1i} + \dots + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma^2) \text{ ובלתי תלויים}\]</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="linearity">1. Linearity</h3>
+<p>התוחלת של <span class="math inline">\(Y\)</span> היא פונקציה ליניארית של המנבאים.</p>
+<h3 id="homoscedasticity">2. Homoscedasticity</h3>
+<p>שונות ה-residuals זהה בכל רמה של המנבאים.</p>
+</div><div class="column" style="width:50%;">
+<h3 id="independence">3. Independence</h3>
+<p>ה-residuals של תצפיות שונות אינם קשורים זה בזה.</p>
+<h3 id="normality-של-ה-residuals">4. Normality של ה-residuals</h3>
+<p>ההתפלגות של ה-<strong>שגיאות</strong> נורמלית. לא של <span class="math inline">\(Y\)</span>, ולא של <span class="math inline">\(X\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-note callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>סדר חשיבות</strong></p>
+</div>
+<div class="callout-content">
+<p>לרוב, הפרה של <strong>linearity</strong> פוגעת הכי קשה בפירוש המקדמים, והפרה של <strong>independence</strong> פוגעת הכי קשה בשגיאות התקן ובמובהקות. שונות לא שווה פוגעת בעיקר בשגיאות התקן. נורמליות היא ההנחה הפחות קריטית במדגמים לא קטנים, אך חשובה לטווחי ניבוי.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="איך-בודקים-תרשימים-לא-מבחנים" class="slide level2">
+<h2>איך בודקים: תרשימים, לא מבחנים</h2>
+<div>
+<ul>
+<li class="fragment"><strong>Residuals מול fitted values:</strong> ענן אקראי סביב האפס = בסדר. עקמומיות → linearity נפגעת. מניפה → שונות לא שווה.</li>
+<li class="fragment"><strong>Q-Q plot של ה-residuals:</strong> נקודות על האלכסון = בסדר. זנבות שמתרחקים → נורמליות.</li>
+<li class="fragment"><strong>Residuals לפי סדר האיסוף / לפי קבוצה, מוסד או משתתף:</strong> רצפים או אשכולות → תלות.</li>
+</ul>
+</div>
+<p><strong>למה לא מבחנים</strong> (Shapiro-Wilk, Levene, Breusch-Pagan)?</p>
+<div>
+<ul>
+<li class="fragment">במדגם גדול הם דוחים סטיות זעירות שאין להן שום השפעה מעשית; במדגם קטן אין להם כוח לזהות סטיות חמורות.</li>
+<li class="fragment">הם עונים “האם ההנחה מדויקת” — שאלה שהתשובה עליה תמיד “לא”. השאלה הרלוונטית היא <strong>“האם ההפרה משנה את המסקנה”</strong>.</li>
+<li class="fragment">תרשים מראה את <strong>הצורה</strong> של ההפרה, ולכן גם מה לעשות בעקבותיה. מבחן נותן רק p.</li>
+</ul>
+</div>
+</section>
+<section id="הטיעון-אבחון-לא-טקס" class="slide level2">
+<h2>הטיעון: אבחון, לא טקס</h2>
 <div class="callout callout-important callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>הגרף הכרחי ולא מספיק</strong></p>
+<p><strong>שני שימושים שונים לחלוטין</strong></p>
 </div>
 <div class="callout-content">
-<p>זיהוי נכון (identification) אומר: <em>קיים</em> אומדן חסר הטיה של האפקט הסיבתי. זה לא אומר שהרגרסיה שהרצתם <em>מוצאת</em> אותו.</p>
+<p><strong>טקס:</strong> מריצים Shapiro-Wilk, ואם <span class="math inline">\(p &gt; .05\)</span> ממשיכים ל-t-test, ואם <span class="math inline">\(p &lt; .05\)</span> עוברים למבחן אחר. (זה הטקס של Gigerenzer מ-W8.V2.)</p>
+<p><strong>אבחון:</strong> מסתכלים על ה-residuals <em>אחרי</em> התאמת המודל, כדי להבין אם הוא מתאר את הנתונים — וכדי לשפר אותו.</p>
 </div>
 </div>
 </div>
-</section>
-<section id="מה-הרגרסיה-מוסיפה-מעבר-לזיהוי" class="slide level2">
-<h2>מה הרגרסיה מוסיפה מעבר לזיהוי</h2>
-<p>כשמפקחים על <span class="math inline">\(C\)</span> ברגרסיה של <span class="math inline">\(Y\)</span> על <span class="math inline">\(X\)</span> ו-<span class="math inline">\(C\)</span>, אנחנו מניחים גם:</p>
 <div>
 <ul>
-<li class="fragment"><strong>צורה פונקציונלית:</strong> הקשר בין <span class="math inline">\(C\)</span> ל-<span class="math inline">\(Y\)</span> ליניארי. אם הוא ריבועי או בעל סף, “לפקח על <span class="math inline">\(C\)</span>” ליניארית משאיר חלק מההטיה.</li>
-<li class="fragment"><strong>אדיטיביות:</strong> האפקט של <span class="math inline">\(X\)</span> זהה בכל רמה של <span class="math inline">\(C\)</span>. אם לא — המקדם של <span class="math inline">\(X\)</span> הוא ממוצע משוקלל של אפקטים שונים, ובמשקלות שהרגרסיה בחרה ולא האוכלוסייה.</li>
-<li class="fragment"><strong>מדידה נאמנה של <span class="math inline">\(C\)</span>:</strong> מבלבל שנמדד עם שגיאה אינו מפוקח במלואו (שקף אחרון).</li>
-<li class="fragment"><strong>חפיפה (overlap):</strong> יש תצפיות עם אותו <span class="math inline">\(C\)</span> ברמות שונות של <span class="math inline">\(X\)</span>. אחרת האומדן נשען על אקסטרפולציה של המודל.</li>
+<li class="fragment">בדיקת הנחות אינה שער שצריך לעבור לפני הריצה. היא חלק מהמודל: <strong>המודל הוא ההשערה, וה-residuals הם הראיה נגדה</strong>.</li>
+<li class="fragment">ההחלטה “לעבור למבחן אחר לפי תוצאת מבחן ההנחות” היא בעצמה צעד סטטיסטי עם שגיאות — ופתיחה של forking paths.</li>
+<li class="fragment">מה עושים כשההנחה נשברת? תלוי בצורה: להוסיף איבר לא ליניארי או אינטראקציה; להשתמש בשגיאות תקן robust; למדל את התלות (מודל היררכי, שבוע 13); או להבין שהמודל פשוט לא מתאר את התהליך.</li>
+</ul>
+</div>
+</section>
+<section id="overfitting-מודל-שמתאים-את-עצמו-לרעש" class="slide level2">
+<h2>Overfitting: מודל שמתאים את עצמו לרעש</h2>
+<div>
+<ul>
+<li class="fragment">בכל מדגם יש <strong>אות</strong> (מה שיחזור במדגם הבא) ו<strong>רעש</strong> (מה שלא).</li>
+<li class="fragment">מודל גמיש מספיק מתאים את עצמו לשניהם. הוא “מסביר” את המדגם הנוכחי — כולל המקריות בו — ומאבד את היכולת להכליל.</li>
+<li class="fragment"><span class="math inline">\(R^2 = 1 - \dfrac{SSE}{SST}\)</span>. הוספת מנבא <strong>לעולם לא מגדילה</strong> את ה-SSE, ולכן <span class="math inline">\(R^2\)</span> רק עולה. גם עם מנבא של רעש טהור. עם <span class="math inline">\(n-1\)</span> מנבאים: <span class="math inline">\(R^2 = 1\)</span>.</li>
 </ul>
 </div>
 <div class="callout callout-warning callout-captioned callout-style-default">
@@ -404,248 +426,172 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>המשוואה</strong></p>
+<p><strong>המסקנה</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>זיהוי נכון + אמידה שגויה = תשובה שגויה.</strong> אין סתירה בין “הגרף נכון” ל”האומדן מוטה”. מבחינה זו, בדיקת ה-residuals מ-W13.V3 היא חלק מהסקה סיבתית ולא רק מסטטיסטיקה.</p>
+<p><span class="math inline">\(R^2\)</span> מודד התאמה למדגם <strong>שממנו נאמד המודל</strong>. הוא לא יכול להבדיל בין מודל שלמד אות למודל שלמד רעש, ולכן אינו קריטריון לבחירה בין מודלים בעלי מורכבות שונה.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="קטלוג-good-controls-ו-bad-controls" class="slide level2">
-<h2>קטלוג: good controls ו-bad controls</h2>
-<p>בעקבות Cinelli, Forney &amp; Pearl (2022). שאלה: מה האפקט <strong>הכולל</strong> של <span class="math inline">\(X\)</span> על <span class="math inline">\(Y\)</span>?</p>
-<table>
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">סוג</th>
-<th style="text-align: left;">המבנה בגרף</th>
-<th style="text-align: left;">לפקח?</th>
-<th style="text-align: left;">למה</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Confounder</strong></td>
-<td style="text-align: left;"><span class="math inline">\(X \leftarrow C \rightarrow Y\)</span></td>
-<td style="text-align: left;"><strong>כן</strong></td>
-<td style="text-align: left;">חוסם backdoor path</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Mediator</strong></td>
-<td style="text-align: left;"><span class="math inline">\(X \rightarrow M \rightarrow Y\)</span></td>
-<td style="text-align: left;"><strong>לא</strong></td>
-<td style="text-align: left;">חוסם חלק מהאפקט שרוצים למדוד</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Collider</strong></td>
-<td style="text-align: left;"><span class="math inline">\(X \rightarrow K \leftarrow Y\)</span></td>
-<td style="text-align: left;"><strong>לא, בשום מצב</strong></td>
-<td style="text-align: left;">פותח מסלול חסום ויוצר קשר מלאכותי</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>מנבא של התוצאה בלבד</strong></td>
-<td style="text-align: left;"><span class="math inline">\(P \rightarrow Y\)</span></td>
-<td style="text-align: left;">לא מזיק</td>
-<td style="text-align: left;">מקטין שונות residual, מוסיף דיוק</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>מנבא של החשיפה בלבד</strong></td>
-<td style="text-align: left;"><span class="math inline">\(Z \rightarrow X\)</span></td>
-<td style="text-align: left;">לא מומלץ</td>
-<td style="text-align: left;">מקטין דיוק, ועלול להגביר הטיה שנשארה (bias amplification)</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>אין control טוב או רע בפני עצמו</strong></p>
-</div>
-<div class="callout-content">
-<p>אותו משתנה, באותה מערכת נתונים, יכול להיות חיוני בגרף אחד ומזיק בגרף אחר. <strong>הסיווג נקבע לפי מקומו בגרף</strong>, לא לפי המתאמים שלו.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="mediator-ו-collider-בפירוט" class="slide level2">
-<h2>Mediator ו-collider בפירוט</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="mediator">Mediator</h3>
-<p><span class="math inline">\(X\)</span> = אימון מיינדפולנס, <span class="math inline">\(M\)</span> = איכות שינה, <span class="math inline">\(Y\)</span> = חרדה.</p>
-<p>האימון משפר שינה, ושינה מפחיתה חרדה. פיקוח על <span class="math inline">\(M\)</span> משווה בין אנשים ש<strong>ישנים באותה מידה</strong> — וחוסם בדיוק את המסלול שדרכו האימון עובד.</p>
-<p>מה שנשאר: האפקט <strong>הישיר</strong> של <span class="math inline">\(X\)</span> (בהנחות נוספות), לא האפקט הכולל. זה יכול להיות שאלה לגיטימית, אבל זו שאלה אחרת.</p>
-</div><div class="column" style="width:50%;">
-<h3 id="collider">Collider</h3>
-<p><span class="math inline">\(X\)</span> = כישרון, <span class="math inline">\(Y\)</span> = מוטיבציה, <span class="math inline">\(K\)</span> = התקבלו לתוכנית.</p>
-<p>בקרב הנרשמים, כישרון ומוטיבציה בלתי תלויים. <strong>בקרב המתקבלים</strong> הם מתואמים שלילית: מי שנכנס עם כישרון נמוך חייב מוטיבציה גבוהה, ולהפך.</p>
-<p>פיקוח (או ברירה, selection) על <span class="math inline">\(K\)</span> <strong>מייצר</strong> קשר שלא היה קיים.</p>
-</div>
-</div>
-</section>
-<section id="הדגמה-אינטראקטיבית-על-מה-לפקח" class="slide level2">
-<h2>הדגמה אינטראקטיבית: על מה לפקח?</h2>
-<p>האפקט הסיבתי <strong>הכולל</strong> של <span class="math inline">\(X\)</span> על <span class="math inline">\(Y\)</span> הוא 0.6, ומסומן בקו ירוק מקווקו. המבנה: <span class="math inline">\(C\)</span> מבלבל (משפיע על <span class="math inline">\(X\)</span> ועל <span class="math inline">\(Y\)</span>), <span class="math inline">\(X \to M \to Y\)</span> עם גם אפקט ישיר (0.3), <span class="math inline">\(P\)</span> מנבא רק את <span class="math inline">\(Y\)</span>, ו-<span class="math inline">\(K\)</span> הוא collider (<span class="math inline">\(X \to K \leftarrow Y\)</span>). <span class="math inline">\(C^*\)</span> הוא <span class="math inline">\(C\)</span> שנמדד עם reliability של 0.6.</p>
-<p>הסליידר מוסיף משתנים לסט הפיקוח בזה אחר זה. שימו לב לאן האומדן זז.</p>
+<section id="הדגמה-אינטראקטיבית-דרגת-הפולינום-ושגיאת-הבדיקה" class="slide level2">
+<h2>הדגמה אינטראקטיבית: דרגת הפולינום ושגיאת הבדיקה</h2>
+<p>האמת: פונקציית סינוס חלקה. המדגם קטן ורועש. בוחרים דרגת פולינום.</p>
 <div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
   <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>סט הפיקוח: <b id="sval_bc">אף אחד</b>
-      <input type="range" id="s_bc" min="0" max="5" step="1" value="0"></label>
-    <label>גודל המדגם (n): <b id="nval_bc">1000</b>
-      <input type="range" id="n_bc" min="100" max="5000" step="100" value="1000"></label>
-    <button id="btn_bc" style="font-size:0.9em; padding:3px 12px;">מדגם חדש</button>
+    <label>דרגת הפולינום: <b id="dval_of">3</b>
+      <input type="range" id="d_of" min="1" max="12" step="1" value="3"></label>
+    <label>גודל המדגם (n): <b id="nval_of">15</b>
+      <input type="range" id="n_of" min="14" max="60" step="2" value="15"></label>
+    <button id="btn_of" style="font-size:0.9em; padding:3px 12px;">מדגם חדש</button>
   </div>
-  <div id="demo-bc" style="width:100%; height:330px;"></div>
-  <div id="out_bc" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
-  <div id="desc_bc" style="text-align:center; padding:4px 8px; font-size:0.85em;"></div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    <div id="demo-of-fit" style="flex:1 1 320px; height:310px;"></div>
+    <div id="demo-of-err" style="flex:1 1 320px; height:310px;"></div>
+  </div>
+  <div id="out_of" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
 </div>
 <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
 <script>
 (function() {
-  const TRUE_EFFECT = 0.6;
-  const SPECS = [
-    { name: 'אף אחד',      short: 'אף אחד',     vars: [],
-      desc: 'ללא פיקוח: C דוחף גם את X וגם את Y, והאומדן מנופח (confounding).' },
-    { name: 'C* בלבד (נמדד עם שגיאה)', short: 'C* (רועש)', vars: ['Cs'],
-      desc: 'הגרף נכון, אבל C נמדד עם שגיאה: רק חלק מההטיה הוסר. זה residual confounding.' },
-    { name: 'C (מבלבל)',   short: 'C',          vars: ['C'],
-      desc: 'הפיקוח על המבלבל, כשהוא נמדד נכון: האומדן קרוב לאפקט האמיתי.' },
-    { name: 'C + P',       short: 'C + P',      vars: ['C', 'P'],
-      desc: 'P מנבא רק את Y: האומדן לא זז, אבל הרווח הסמך צר יותר. פיקוח "טוב" ולא רק "לא מזיק".' },
-    { name: 'C + P + M (מתווך)', short: 'C + P + M', vars: ['C', 'P', 'M'],
-      desc: 'פיקוח על המתווך חוסם את המסלול העקיף: מתקבל בערך האפקט הישיר (0.3), לא האפקט הכולל.' },
-    { name: 'הכל: C + P + M + K (קוליידר)', short: 'הכל (+K)', vars: ['C', 'P', 'M', 'K'],
-      desc: 'הוספת הקוליידר פותחת מסלול מלאכותי בין X ל-Y ומוסיפה הטיה שלילית על גבי חסימת המתווך.' }
-  ];
-  let fits = null;
-
+  const SD = 0.3, MAXD = 12;
+  const f = x => 0.8 * Math.sin(2.5 * x);
   function randn() {
     let u = 0, v = 0;
     while (u === 0) u = Math.random();
     while (v === 0) v = Math.random();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-
-  // OLS עם חותך; מחזיר את המקדם של העמודה הראשונה (X) ואת שגיאת התקן שלו
-  function ols(y, cols) {
-    const n = y.length, p = cols.length + 1;
-    const M = Array.from({ length: p }, (_, i) => {
-      const r = new Array(2 * p).fill(0); r[p + i] = 1; return r;
-    });
-    const xty = new Array(p).fill(0);
-    const row = new Array(p);
-    row[0] = 1;
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < cols.length; j++) row[j + 1] = cols[j][i];
-      for (let a = 0; a < p; a++) {
-        xty[a] += row[a] * y[i];
-        for (let c = 0; c < p; c++) M[a][c] += row[a] * row[c];
-      }
-    }
+  // בסיס לז'אנדר, לשיפור יציבות נומרית
+  function phi(x, d) {
+    const P = [1, x];
+    for (let k = 2; k <= d; k++) P[k] = ((2 * k - 1) * x * P[k - 1] - (k - 1) * P[k - 2]) / k;
+    return P.slice(0, d + 1);
+  }
+  function solve(A, b) {
+    const p = b.length;
     for (let i = 0; i < p; i++) {
       let piv = i;
-      for (let r = i + 1; r < p; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
-      [M[i], M[piv]] = [M[piv], M[i]];
-      const d = M[i][i];
-      for (let c = 0; c < 2 * p; c++) M[i][c] /= d;
-      for (let r = 0; r < p; r++) {
-        if (r === i) continue;
-        const m = M[r][i];
-        if (m !== 0) for (let c = 0; c < 2 * p; c++) M[r][c] -= m * M[i][c];
+      for (let r = i + 1; r < p; r++) if (Math.abs(A[r][i]) > Math.abs(A[piv][i])) piv = r;
+      [A[i], A[piv]] = [A[piv], A[i]]; [b[i], b[piv]] = [b[piv], b[i]];
+      for (let r = i + 1; r < p; r++) {
+        const m = A[r][i] / A[i][i];
+        for (let c = i; c < p; c++) A[r][c] -= m * A[i][c];
+        b[r] -= m * b[i];
       }
     }
-    const inv = M.map(r => r.slice(p));
-    const beta = new Array(p).fill(0);
-    for (let a = 0; a < p; a++) for (let c = 0; c < p; c++) beta[a] += inv[a][c] * xty[c];
-    let sse = 0;
-    for (let i = 0; i < n; i++) {
-      let fit = beta[0];
-      for (let j = 0; j < cols.length; j++) fit += beta[j + 1] * cols[j][i];
-      const e = y[i] - fit; sse += e * e;
+    const w = new Array(p).fill(0);
+    for (let i = p - 1; i >= 0; i--) {
+      let s = b[i];
+      for (let c = i + 1; c < p; c++) s -= A[i][c] * w[c];
+      w[i] = s / A[i][i];
     }
-    return { b: beta[1], se: Math.sqrt(sse / (n - p) * inv[1][1]) };
+    return w;
+  }
+  function fit(xs, ys, d) {
+    const p = d + 1;
+    const A = Array.from({ length: p }, () => new Array(p).fill(0));
+    const b = new Array(p).fill(0);
+    for (let i = 0; i < xs.length; i++) {
+      const ph = phi(xs[i], d);
+      for (let a = 0; a < p; a++) {
+        b[a] += ph[a] * ys[i];
+        for (let c = 0; c < p; c++) A[a][c] += ph[a] * ph[c];
+      }
+    }
+    for (let a = 0; a < p; a++) A[a][a] += 1e-9;
+    return solve(A, b);
+  }
+  function predict(w, x) {
+    const ph = phi(x, w.length - 1);
+    let s = 0;
+    for (let i = 0; i < w.length; i++) s += w[i] * ph[i];
+    return s;
   }
 
-  function newData() {
-    const n = parseInt(document.getElementById('n_bc').value);
-    document.getElementById('nval_bc').textContent = n;
-    const D = { C: [], P: [], X: [], M: [], Y: [], K: [], Cs: [] };
-    const noiseSd = Math.sqrt(0.4 / 0.6);   // reliability של C* = 0.6
+  const grid = [];
+  for (let i = 0; i <= 200; i++) grid.push(-1 + i / 100);
+  let data = null;
+
+  function newSample() {
+    const n = parseInt(document.getElementById('n_of').value);
+    const xs = [], ys = [];
     for (let i = 0; i < n; i++) {
-      const C = randn(), P = randn();
-      const X = 0.7 * C + 0.7 * randn();
-      const M = 0.6 * X + 0.8 * randn();
-      const Y = 0.3 * X + 0.5 * M + 0.8 * C + 0.8 * P + randn();
-      const K = 0.8 * X + 0.8 * Y + randn();
-      D.C.push(C); D.P.push(P); D.X.push(X); D.M.push(M); D.Y.push(Y); D.K.push(K);
-      D.Cs.push(C + noiseSd * randn());
+      const x = -1 + 2 * Math.random();
+      xs.push(x); ys.push(f(x) + SD * randn());
     }
-    fits = SPECS.map(sp => ols(D.Y, [D.X].concat(sp.vars.map(v => D[v]))));
+    const my = ys.reduce((s, v) => s + v, 0) / n;
+    const sst = ys.reduce((s, v) => s + (v - my) * (v - my), 0);
+    const models = [];
+    for (let d = 1; d <= MAXD; d++) {
+      const w = fit(xs, ys, d);
+      let sse = 0;
+      for (let i = 0; i < n; i++) { const e = ys[i] - predict(w, xs[i]); sse += e * e; }
+      let g = 0;
+      for (const x of grid) { const e = predict(w, x) - f(x); g += e * e; }
+      models.push({ d: d, w: w, train: sse / n, r2: 1 - sse / sst, test: g / grid.length + SD * SD });
+    }
+    let best = 0;
+    models.forEach((m, i) => { if (m.test < models[best].test) best = i; });
+    data = { xs: xs, ys: ys, n: n, models: models, best: best };
   }
 
   function draw() {
-    if (!fits) return;
-    const sel = parseInt(document.getElementById('s_bc').value);
-    document.getElementById('sval_bc').textContent = SPECS[sel].name;
+    if (!data) return;
+    const d = parseInt(document.getElementById('d_of').value);
+    document.getElementById('dval_of').textContent = d;
+    document.getElementById('nval_of').textContent = data.n;
+    const m = data.models[d - 1];
 
-    const yPos = i => SPECS.length - 1 - i;
-    const past = [], now = [];
-    for (let i = 0; i <= sel; i++) (i < sel ? past : now).push(i);
-    const err = fits.map(f => f.b - TRUE_EFFECT);
-    const good = Math.abs(err[sel]) < 0.15;
-    const nowColor = good ? '#27ae60' : '#c0392b';
-
-    function tr(idx, color, name, size) {
-      return { x: idx.map(i => fits[i].b), y: idx.map(yPos), mode: 'markers', type: 'scatter', name: name,
-               marker: { color: color, size: size },
-               error_x: { type: 'data', array: idx.map(i => 1.96 * fits[i].se), color: color, thickness: 2.5, width: 6 } };
-    }
-    const traces = [tr(past, '#95a5a6', 'הגדרות קודמות', 9), tr(now, nowColor, 'הנבחרת', 14)];
-    Plotly.newPlot('demo-bc', traces, {
-      xaxis: { title: 'אומדן האפקט של X על Y (רווח סמך 95%)', range: [-1.5, 2.2], zeroline: false },
-      yaxis: { tickvals: SPECS.map((s, i) => yPos(i)), ticktext: SPECS.map(s => s.short),
-               range: [-0.6, SPECS.length - 0.4], automargin: true },
-      shapes: [{ type: 'line', x0: TRUE_EFFECT, x1: TRUE_EFFECT, y0: 0, y1: 1, yref: 'paper',
-                 line: { color: '#27ae60', width: 3, dash: 'dash' } }],
-      annotations: [{ x: TRUE_EFFECT, y: 1, yref: 'paper', text: 'האפקט האמיתי 0.6', showarrow: false,
-                      yanchor: 'bottom', font: { color: '#27ae60', size: 11 } }],
-      showlegend: false,
-      margin: { t: 28, b: 50, l: 90, r: 20 }
+    const pts = { x: data.xs, y: data.ys, mode: 'markers', name: 'נתוני אימון',
+                  marker: { color: '#2c3e50', size: 8 } };
+    const truth = { x: grid, y: grid.map(f), mode: 'lines', name: 'האמת',
+                    line: { color: '#27ae60', width: 3, dash: 'dash' } };
+    const fitLine = { x: grid, y: grid.map(x => predict(m.w, x)), mode: 'lines', name: 'המודל שנאמד',
+                      line: { color: '#c0392b', width: 3 } };
+    Plotly.newPlot('demo-of-fit', [truth, pts, fitLine], {
+      title: { text: 'ההתאמה לנתוני האימון', font: { size: 13 } },
+      xaxis: { title: 'X', range: [-1, 1] },
+      yaxis: { title: 'Y', range: [-2.5, 2.5] },
+      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
+      margin: { t: 40, b: 80, l: 45, r: 15 }
     }, { displayModeBar: false, responsive: true });
 
-    let worst = 0;
-    err.forEach((e, i) => { if (Math.abs(e) > Math.abs(err[worst])) worst = i; });
-    const el = document.getElementById('out_bc');
-    let txt = 'אומדן ' + fits[sel].b.toFixed(2) +
-              '  ·  האפקט האמיתי ' + TRUE_EFFECT.toFixed(2) +
-              '  ·  טעות ' + (err[sel] >= 0 ? '+' : '') + err[sel].toFixed(2) +
-              '  ·  ± ' + (1.96 * fits[sel].se).toFixed(2);
-    if (sel === worst) txt += '  ·  הטעות הגדולה ביותר מבין כל ההגדרות';
-    el.textContent = txt;
-    el.style.background = good ? '#eef5fa' : '#fdecea';
-    el.style.color = good ? '#185fa5' : '#a32d2d';
-    document.getElementById('desc_bc').textContent = SPECS[sel].desc;
+    const degs = data.models.map(q => q.d);
+    const tr = { x: degs, y: data.models.map(q => q.train), mode: 'lines+markers', name: 'שגיאת אימון',
+                 line: { color: '#2980b9', width: 3 } };
+    const te = { x: degs, y: data.models.map(q => q.test), mode: 'lines+markers', name: 'שגיאה על נתונים חדשים',
+                 line: { color: '#c0392b', width: 3 } };
+    const cur = { x: [d, d], y: [m.train, m.test], mode: 'markers', showlegend: false,
+                  marker: { color: '#f39c12', size: 14, symbol: 'circle-open', line: { width: 3 } } };
+    Plotly.newPlot('demo-of-err', [tr, te, cur], {
+      title: { text: 'MSE כפונקציה של הדרגה (ציר לוגריתמי)', font: { size: 13 } },
+      xaxis: { title: 'דרגת הפולינום', dtick: 1 },
+      yaxis: { title: 'MSE', type: 'log' },
+      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
+      margin: { t: 40, b: 80, l: 55, r: 15 }
+    }, { displayModeBar: false, responsive: true });
+
+    const el = document.getElementById('out_of');
+    el.textContent = 'דרגה ' + d + '  ·  R² על נתוני האימון = ' + m.r2.toFixed(3) +
+      '  ·  MSE אימון = ' + m.train.toFixed(3) +
+      '  ·  MSE על נתונים חדשים = ' + m.test.toFixed(3) +
+      '  ·  הדרגה הטובה ביותר במדגם הזה: ' + data.models[data.best].d;
+    if (d > data.models[data.best].d + 1) { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
+    else { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
   }
 
-  document.getElementById('s_bc').addEventListener('input', draw);
-  document.getElementById('n_bc').addEventListener('input', function() { newData(); draw(); });
-  document.getElementById('btn_bc').addEventListener('click', function() { newData(); draw(); });
+  document.getElementById('d_of').addEventListener('input', draw);
+  document.getElementById('n_of').addEventListener('input', function() { newSample(); draw(); });
+  document.getElementById('btn_of').addEventListener('click', function() { newSample(); draw(); });
   if (window.Reveal && Reveal.on) {
     Reveal.on('slidechanged', function() {
-      setTimeout(function() { try { Plotly.Plots.resize('demo-bc'); } catch (e) {} }, 150);
+      setTimeout(function() {
+        try { Plotly.Plots.resize('demo-of-fit'); Plotly.Plots.resize('demo-of-err'); } catch (e) {}
+      }, 150);
     });
   }
-  setTimeout(function() { newData(); draw(); }, 400);
+  setTimeout(function() { newSample(); draw(); }, 400);
 })();
 </script>
 </section>
@@ -653,108 +599,53 @@
 <h2>מה ההדגמה מראה</h2>
 <div>
 <ul>
-<li class="fragment"><strong>בלי פיקוח:</strong> האומדן מנופח בגלל <span class="math inline">\(C\)</span>. הטעות גדולה.</li>
-<li class="fragment"><strong>פיקוח על <span class="math inline">\(C\)</span>:</strong> האומדן חוזר לאמת. מוסיפים <span class="math inline">\(P\)</span>: האומדן לא זז, <strong>הרווח הסמך מצטמצם</strong>.</li>
-<li class="fragment"><strong>הוספת <span class="math inline">\(M\)</span>:</strong> האומדן יורד לכיוון האפקט הישיר. לא מדובר בטעות חישוב — אלא בשאלה אחרת.</li>
-<li class="fragment"><strong>הוספת <span class="math inline">\(K\)</span>:</strong> האומדן נדחף כלפי מטה, רחוק מהאמת. <strong>“לפקח על הכל” מייצר כאן את האומדן הגרוע ביותר</strong>, בדרך כלל גרוע אף מאי-פיקוח בכלל.</li>
-<li class="fragment">הגדילו את <span class="math inline">\(n\)</span>: הרווחים מצטמצמים, אבל האומדנים המוטים <strong>נשארים במקומם</strong>. מדגם גדול לא מתקן bad control.</li>
+<li class="fragment"><strong>שגיאת האימון יורדת מונוטונית</strong> עם הדרגה, ו-<span class="math inline">\(R^2\)</span> עולה מונוטונית. תמיד. בדרגה <span class="math inline">\(n-1\)</span> הפולינום עובר בכל הנקודות.</li>
+<li class="fragment"><strong>השגיאה על נתונים חדשים יורדת ואז עולה</strong> — צורת U. בדרגות נמוכות המודל פשוט מדי (הוא מפספס אות), בדרגות גבוהות הוא מלמד את עצמו את הרעש.</li>
+<li class="fragment">הדרגה האופטימלית משתנה בין דגימות, ותלויה ב-<span class="math inline">\(n\)</span>: <strong>מדגם גדול מרשה מודל מורכב יותר</strong>.</li>
+<li class="fragment">הסתכלו על הקו האדום בתרשים השמאלי בדרגות גבוהות: הוא עובר בנקודות האימון בדיוק — ומתנהג פרוע בין הנקודות ובקצוות.</li>
 </ul>
 </div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>לא סימולציה מקרית</strong></p>
-</div>
-<div class="callout-content">
-<p>המבנה והמקדמים נבחרו כדי להמחיש את העיקרון. בנתונים אמיתיים גודל ההטיה תלוי בעוצמת הקשרים. מה שקבוע הוא <strong>הכיוון</strong>: הקריטריון לפיקוח הוא הגרף, לא מספר המשתנים שהוספנו ולא ה-<span class="math inline">\(R^2\)</span> (W13.V3).</p>
-</div>
-</div>
-</div>
 </section>
-<section id="table-2-fallacy" class="slide level2">
-<h2>Table 2 fallacy</h2>
-<p>בכתבי עת רבים, “Table 2” מציגה מודל רגרסיה אחד ובו מקדם לחשיפה שמעניינת את החוקרים, ומקדמים לכל הקו-וריאטים שהוכנסו כ”בקרות” (Westreich &amp; Greenland, 2013).</p>
+<section id="cross-validation-לבדוק-על-מה-שלא-ראינו" class="slide level2">
+<h2>Cross-validation: לבדוק על מה שלא ראינו</h2>
+<p>הרעיון: <strong>להעריך את המודל על נתונים שלא השתתפו באמידה שלו</strong>.</p>
 <div>
 <ul>
-<li class="fragment">החשיפה <span class="math inline">\(X\)</span> נבחרה, ואת סט הפיקוח קבענו <strong>כך שיחסום את ה-backdoor paths של <span class="math inline">\(X\)</span> → <span class="math inline">\(Y\)</span></strong>.</li>
-<li class="fragment">הקו-וריאט <span class="math inline">\(C_2\)</span> נכנס למודל כדי לשרת את <span class="math inline">\(X\)</span>. סט הפיקוח <strong>לא נבנה</strong> כך שיחסום את ה-confounders של <span class="math inline">\(C_2\)</span> → <span class="math inline">\(Y\)</span>.</li>
-<li class="fragment">יתרה מכך: ה-<span class="math inline">\(X\)</span> שבמודל הוא לפעמים mediator של <span class="math inline">\(C_2\)</span>, כך שהמקדם של <span class="math inline">\(C_2\)</span> הוא אפקט <strong>ישיר</strong>, ולא כולל.</li>
+<li class="fragment">מחלקים את המדגם ל-<span class="math inline">\(k\)</span> חלקים (folds).</li>
+<li class="fragment">מתאימים את המודל על <span class="math inline">\(k-1\)</span> חלקים, ומודדים את השגיאה על החלק שנשאר.</li>
+<li class="fragment">חוזרים על התהליך <span class="math inline">\(k\)</span> פעמים, כך שכל חלק משמש פעם אחת לבדיקה, וממצעים את השגיאה.</li>
+<li class="fragment">בוחרים את המודל עם שגיאת ה-CV הנמוכה ביותר. במקרה הקיצוני <span class="math inline">\(k = n\)</span>: leave-one-out.</li>
 </ul>
 </div>
-<div class="callout callout-danger callout-captioned callout-style-default">
+<div class="callout callout-note callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>הכלל</strong></p>
+<p><strong>לא רק CV</strong></p>
 </div>
 <div class="callout-content">
-<p>במודל אחד יש מקדם שהתכנון שלנו הכשיר לפירוש סיבתי, ומקדמים שלא. קוראים אחד ככלי סיבתי, ואת השאר כ<strong>אסוציאציות בהחזקת המשתנים האחרים קבועים</strong> — אלא אם נבנה גרף נפרד ומודל נפרד לכל אחד.</p>
+<p>יש משפחה שלמה של דרכים להעריך את השגיאה על נתונים חדשים בלי לאסוף אותם: adjusted <span class="math inline">\(R^2\)</span> ו-AIC (שמענישים על מורכבות), ו-LOO בגישה הבייסיאנית. כולם עונים על אותה שאלה: <strong>כמה המודל יטעה במדגם הבא</strong>, ולא כמה הוא מתאים לנוכחי.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="גרסת-המיני-22-עם-מניפולציה-ומשתנה-נמדד" class="slide level2">
-<h2>גרסת המיני: 2×2 עם מניפולציה ומשתנה נמדד</h2>
-<p><span class="math inline">\(A\)</span> = מניפולציה אקראית (למשל עומס קוגניטיבי גבוה/נמוך). <span class="math inline">\(B\)</span> = משתנה נמדד (למשל יכולת זיכרון עבודה גבוהה/נמוכה). המודל: <span class="math inline">\(Y = \beta_0 + \beta_A A + \beta_B B + \beta_{AB}\, A{\cdot}B + \varepsilon\)</span>.</p>
-<table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">מקדם</th>
-<th style="text-align: left;">מה הוא מודד</th>
-<th style="text-align: left;">מעמד סיבתי</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\beta_A\)</span></td>
-<td style="text-align: left;">אפקט <span class="math inline">\(A\)</span> בקרב <span class="math inline">\(B=0\)</span></td>
-<td style="text-align: left;"><strong>סיבתי</strong>, בזכות ההקצאה האקראית של <span class="math inline">\(A\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\beta_B\)</span></td>
-<td style="text-align: left;">ההבדל בין רמות <span class="math inline">\(B\)</span> כש-<span class="math inline">\(A=0\)</span></td>
-<td style="text-align: left;"><strong>אסוציאציה בלבד.</strong> <span class="math inline">\(B\)</span> לא הוקצה אקראית, ולכן הוא מבולבל בכל מה שקשור אליו (מוטיבציה, גיל, השכלה…)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\beta_{AB}\)</span></td>
-<td style="text-align: left;">כמה האפקט של <span class="math inline">\(A\)</span> שונה בין רמות <span class="math inline">\(B\)</span></td>
-<td style="text-align: left;">אפקט <span class="math inline">\(A\)</span> בכל תת-קבוצה של <span class="math inline">\(B\)</span> הוא סיבתי; ההבדל ביניהם הוא <strong>effect modification</strong> — אך לא הוכחה ש-<span class="math inline">\(B\)</span> עצמו הוא הגורם המווסת</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="prediction-מול-inference" class="slide level2">
+<h2>Prediction מול inference</h2>
+<p>שתי מטרות שונות לחלוטין ללמוד מנתונים (Shmueli, 2010):</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="prediction">Prediction</h3>
+<p><strong>שאלה:</strong> מה יהיה <span class="math inline">\(Y\)</span> עבור תצפית חדשה?</p>
+<p><strong>קריטריון:</strong> שגיאה על נתונים חדשים.</p>
+<p><strong>המקדמים:</strong> אינם חשובים כשלעצמם. מודל בעל 200 מנבאים יכול להיות מצוין.</p>
+</div><div class="column" style="width:50%;">
+<h3 id="inference">Inference</h3>
+<p><strong>שאלה:</strong> מה קורה ל-<span class="math inline">\(Y\)</span> אם משנים את <span class="math inline">\(X\)</span>? מה גודלו של אפקט מסוים?</p>
+<p><strong>קריטריון:</strong> הגרף — האם קבוצת הפיקוח נכונה (W8).</p>
+<p><strong>המקדמים:</strong> הם התוצר. כל מקדם צריך פירוש.</p>
 </div>
-<p><strong>הלקח</strong></p>
-</div>
-<div class="callout-content">
-<p>הרגרסיה מדפיסה שלושה מספרים באותו פורמט, עם אותן כוכביות. הגרף (והתכנון) קובע כמה מהם אפשר לקרוא כאפקט. הכוח הסיבתי בא <strong>מהתכנון</strong>, לא מהמודל.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="residual-confounding-כשהגרף-נכון-והפיקוח-נכשל" class="slide level2">
-<h2>Residual confounding: כשהגרף נכון והפיקוח נכשל</h2>
-<p>נניח שהגרף נכון לגמרי, ו-<span class="math inline">\(C\)</span> הוא המבלבל היחיד. אבל <span class="math inline">\(C\)</span> נמדד עם שגיאה: <span class="math inline">\(C^* = C + u\)</span>, עם reliability של <span class="math inline">\(\lambda = \dfrac{Var(C)}{Var(C^*)}\)</span>.</p>
-<div>
-<ul>
-<li class="fragment">פיקוח על <span class="math inline">\(C^*\)</span> אינו פיקוח על <span class="math inline">\(C\)</span>. חלק מהשונות ב-<span class="math inline">\(C\)</span> עדיין “מחליק” דרך שגיאת המדידה.</li>
-<li class="fragment"><strong>במקרה הפשוט</strong> (מבלבל יחיד, קשרים ליניאריים) נשארת לפחות <span class="math inline">\((1-\lambda)\)</span> מההטיה המקורית. עם <span class="math inline">\(\lambda = 0.6\)</span>: לפחות 40% (בהדגמה: 0.57 ירד ל-0.33).</li>
-<li class="fragment">זה <strong>אותו מנגנון כמו ה-attenuation מ-W11.V3</strong>: שגיאת מדידה מחלישה את הקשר בין המשתנה הנמדד לבין מה שהוא אמור לייצג. שם זה החליש קורלציה; כאן זה מחליש את היכולת של <span class="math inline">\(C^*\)</span> לשמש תחליף ל-<span class="math inline">\(C\)</span>.</li>
-</ul>
 </div>
 <div class="callout callout-important callout-captioned callout-style-default">
 <div class="callout-body">
@@ -762,22 +653,22 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מקורות נוספים לאותה בעיה</strong></p>
+<p><strong>הן לא נגזרות זו מזו</strong></p>
 </div>
 <div class="callout-content">
-<p>חלוקה גסה לקטגוריות (median split) של מבלבל רציף, צורה פונקציונלית שגויה, ומבלבל שלא נמדד בכלל. בכולם <strong>הגרף נכון והאומדן מוטה</strong>, ואין מבחן שיגלה זאת. הדרך היחידה היא להעריך את גודל ההטיה האפשרית (sensitivity analysis) ולדווח עליה.</p>
+<p>מודל מצוין לניבוי אינו בהכרח מודל שמקדמיו ניתנים לפירוש סיבתי: הוספת <strong>collider</strong> משפרת לעיתים קרובות את הניבוי ומקלקלת את האומדן הסיבתי. ולהפך, מודל שמפוקח נכון לצורך אפקט סיבתי (רק ה-confounders) עשוי לנבא פחות טוב ממודל שמכיל כל מה שקשור ל-<span class="math inline">\(Y\)</span>. אל תשתמשו בקריטריון של אחת המטרות כדי לבחור מודל לצורך השנייה. נמשיך את זה ב-W11.V5.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="סיכום-w13.v4" class="slide level2">
-<h2>סיכום W13.V4</h2>
+<section id="סיכום-w11.v4" class="slide level2">
+<h2>סיכום W11.V4</h2>
 <ul>
-<li><strong>הגרף אומר על מה לפקח; המודל הוא האיך.</strong> זיהוי נכון אינו מבטיח אמידה נכונה — הרגרסיה מוסיפה הנחות של צורה פונקציונלית, אדיטיביות ומדידה נאמנה.</li>
-<li><strong>Confounder: כן. Mediator: לא (לאפקט כולל). Collider: בשום מצב. מנבא של התוצאה בלבד: לא מזיק ומוסיף דיוק.</strong> הסיווג נקבע לפי מקום המשתנה בגרף.</li>
-<li>“לפקח על הכל” הוא לא אסטרטגיה: הוא יכול לייצר את האומדן הגרוע ביותר.</li>
-<li><strong>Table 2 fallacy:</strong> רק המקדם שסט הפיקוח תוכנן עבורו ניתן לקריאה סיבתית. שאר המקדמים הם אסוציאציות.</li>
-<li><strong>Residual confounding:</strong> מבלבל שנמדד עם שגיאה מפוקח רק חלקית. כל עוד reliability &lt; 1, הפיקוח לא שלם, גם כשהגרף מושלם.</li>
+<li>ההנחות: linearity, homoscedasticity, independence, normality של ה-residuals. הראשונה קובעת את פירוש המקדמים, והשלישית את שגיאות התקן.</li>
+<li>בודקים אותן ב<strong>תרשימי residuals</strong>, כאבחון שמשפר את המודל — לא כמבחן שמכריע איזה מבחן להריץ.</li>
+<li><strong>Overfitting:</strong> מודל שמתאים את עצמו לרעש. <span class="math inline">\(R^2\)</span> רק עולה עם מנבאים נוספים, ולכן אינו יכול לבחור מודל.</li>
+<li>שגיאה על נתונים חדשים יורדת ואז עולה. <strong>Cross-validation</strong> היא הדרך להעריך אותה מבלי לאסוף נתונים חדשים.</li>
+<li><strong>Prediction ו-inference הן מטרות שונות</strong> עם קריטריונים שונים. מודל טוב לאחת אינו בהכרח טוב לשנייה.</li>
 </ul>
 <div class="footer footer-default">
 

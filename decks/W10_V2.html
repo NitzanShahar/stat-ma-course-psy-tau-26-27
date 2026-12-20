@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W10.V2 — מטא-אנליזה: מהמחקר הבודד לאומדן המשותף</title>
+  <title>סטנדרטיזציה ומתאם Pearson</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -323,364 +323,489 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="c">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W10.V2 — מטא-אנליזה: מהמחקר הבודד לאומדן המשותף</h1>
-  <p class="subtitle">גודל אפקט סטנדרטי, שקלול לפי דיוק, והטרוגניות בין מחקרים</p>
+  <p class="week-label">שבוע 10</p>
+  <h1 class="title">סטנדרטיזציה ומתאם Pearson</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">סילום, מירכוז, וקשר בין שני משתנים בלי יחידות מידה</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להבין למה צריך <strong>standardized effect size</strong> (Cohen’s d, Hedges’ g) כדי לאחד מחקרים עם סולמות שונים.</li>
-<li>להבין ששונות הדגימה של גודל האפקט תלויה בגודל המדגם, ולכן מחקרים שונים מדויקים במידה שונה.</li>
-<li>לגזור את <strong>inverse-variance weighting</strong> מה-likelihood, ולראות למה דיוק הוא אינפורמציה.</li>
-<li>להבחין בין <strong>fixed effect</strong> ל-<strong>random effects</strong>, ולקרוא <strong>heterogeneity</strong> (<span class="math inline">\(\tau^2\)</span>, <span class="math inline">\(I^2\)</span>).</li>
-<li>לקרוא <strong>forest plot</strong>: ריבועים, קווי רווח סמך ומעוין.</li>
-</ul>
-</section>
-<section id="הבעיה-מחקרים-שונים-סולמות-שונים" class="slide level2">
-<h2>הבעיה: מחקרים שונים, סולמות שונים</h2>
-<p>שלושה מחקרים בודקים את אותה התערבות. הראשון מודד חרדה ב-0-63, השני ב-0-21, השלישי בשאלון של 1-5.</p>
-<div>
-<ul>
-<li class="fragment">הפרש של 5 נקודות במחקר הראשון ושל 2 נקודות בשני אינם ניתנים להשוואה או לחיבור.</li>
-<li class="fragment">הפתרון: להביע את ההפרש ביחידות של <strong>סטיית התקן</strong>, כלומר בלי יחידות.</li>
-<li class="fragment">כך מקבלים גודל אפקט (<strong>effect size</strong>) שאפשר לשים על אותו ציר.</li>
-</ul>
+<section id="בעיית-הסילום" class="slide level2 part-gate">
+<h2>בעיית הסילום</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="now"></span><span class="later"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">בעיית הסילום</div>
+  <div class="gate-why">אותו קשר, b<sub>1</sub> אחר</div>
 </div>
-</section>
-<section id="cohens-d-ו-hedges-g" class="slide level2">
-<h2>Cohen’s d ו-Hedges’ g</h2>
-<p><span class="math display">\[d = \frac{\bar X_1 - \bar X_2}{s_p}, \qquad s_p = \sqrt{\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}}\]</span></p>
-<p><span class="math inline">\(d\)</span> הוא ההפרש בין הממוצעים ביחידות של סטיית התקן המשותפת. ב-<strong>Hedges’ g</strong> מתקנים הטיה קטנה במדגמים קטנים:</p>
-<p><span class="math display">\[g = J \cdot d, \qquad J \approx 1 - \frac{3}{4(n_1+n_2) - 9}\]</span></p>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>בפועל</strong></p>
-</div>
-<div class="callout-content">
-<p>עבור <span class="math inline">\(n\)</span> גדול <span class="math inline">\(J \approx 1\)</span> ו-<span class="math inline">\(g \approx d\)</span>. בקורס נשתמש ב-<span class="math inline">\(g\)</span> כברירת מחדל, ו”גודל האפקט” יתייחס ל-<span class="math inline">\(g\)</span> אלא אם נאמר אחרת.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="שונות-הדגימה-של-גודל-האפקט" class="slide level2">
-<h2>שונות הדגימה של גודל האפקט</h2>
-<p>גודל האפקט שמחקר מדווח הוא <strong>אומדן</strong>, ולכן יש לו שגיאת דגימה. עבור שתי קבוצות בגודל <span class="math inline">\(n_1, n_2\)</span>:</p>
-<p><span class="math display">\[v = \widehat{\text{Var}}(d) \approx \frac{n_1+n_2}{n_1 n_2} + \frac{d^2}{2(n_1+n_2)}\]</span></p>
-<div>
-<ul>
-<li class="fragment">המחובר הראשון דומיננטי: השונות <strong>יורדת בערך כ-<span class="math inline">\(1/n\)</span></strong>.</li>
-<li class="fragment">מחקר עם 200 נבדקים בכל קבוצה מדויק פי עשרה ממחקר עם 20 בכל קבוצה, במונחי שונות.</li>
-<li class="fragment">זו התפלגות הדגימה מיחידה א, רק שהאומדן כאן הוא גודל אפקט ולא ממוצע.</li>
-</ul>
-</div>
-</section>
-<section id="inverse-variance-weighting-דיוק-הוא-אינפורמציה" class="slide level2">
-<h2>Inverse-variance weighting: דיוק הוא אינפורמציה</h2>
-<p>כל מחקר <span class="math inline">\(i\)</span> נותן אומדן <span class="math inline">\(y_i\)</span> עם שונות ידועה בקירוב <span class="math inline">\(v_i\)</span>. אם כולם מודדים אותו אפקט <span class="math inline">\(\theta\)</span>, ה-likelihood של <span class="math inline">\(\theta\)</span> (כמו ב-likelihood של ממוצע נורמלי מיחידה א):</p>
-<p><span class="math display">\[\log L(\theta) = -\sum_{i=1}^{k} \frac{(y_i-\theta)^2}{2 v_i} + \text{const}\]</span></p>
-<p>גוזרים ומשווים לאפס:</p>
-<p><span class="math display">\[\hat\theta = \frac{\sum w_i\, y_i}{\sum w_i}, \qquad w_i = \frac{1}{v_i}, \qquad \text{Var}(\hat\theta) = \frac{1}{\sum w_i}\]</span></p>
-<div>
-<ul>
-<li class="fragment"><strong>אומדן ה-ML הוא ממוצע משוקלל</strong>, והמשקל של כל מחקר הוא <strong>הדיוק</strong> שלו (<span class="math inline">\(1/v_i\)</span>).</li>
-<li class="fragment">מחקר גדול, עם שונות קטנה, מקבל משקל גדול. זו לא החלטה שרירותית אלא תוצאה ישירה של ה-likelihood.</li>
-<li class="fragment">הדיוקים <strong>מצטברים</strong>: <span class="math inline">\(\text{Var}(\hat\theta) = 1/\sum w_i\)</span>. כל מחקר מוסיף אינפורמציה.</li>
-<li class="fragment">עם prior שטוח, ה-posterior הוא בדיוק ה-likelihood, אז אותם מספרים מתקבלים גם בגישה הבייסיאנית.</li>
-</ul>
-</div>
-</section>
-<section id="fixed-effect-מול-random-effects" class="slide level2">
-<h2>Fixed effect מול random effects</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="fixed-effect">Fixed effect</h3>
-<p><span class="math display">\[y_i = \theta + \epsilon_i, \quad \epsilon_i \sim N(0, v_i)\]</span></p>
-<ul>
-<li><strong>אפקט אמיתי אחד</strong> משותף לכל המחקרים.</li>
-<li>ההבדלים בין המחקרים נובעים רק משגיאת דגימה.</li>
-<li>המשקל: <span class="math inline">\(w_i = 1/v_i\)</span>.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="random-effects">Random effects</h3>
-<p><span class="math display">\[y_i = \theta_i + \epsilon_i, \quad \theta_i \sim N(\mu, \tau^2)\]</span></p>
-<ul>
-<li>לכל מחקר אפקט אמיתי משלו, מתוך <strong>התפלגות של אפקטים אמיתיים</strong>.</li>
-<li><span class="math inline">\(\mu\)</span> הוא ממוצע ההתפלגות ו-<span class="math inline">\(\tau^2\)</span> הפיזור שלה.</li>
-<li>המשקל: <span class="math inline">\(w_i^* = 1/(v_i + \tau^2)\)</span>.</li>
-</ul>
-</div>
-</div>
-<div>
-<ul>
-<li class="fragment">כש-<span class="math inline">\(\tau^2\)</span> גדל, המשקלות <strong>מתקרבים זה לזה</strong>: מחקר גדול מאבד את הדומיננטיות שלו, כי גם הוא מודד אפקט אמיתי מקומי.</li>
-<li class="fragment">רווח הסמך של האומדן המשותף <strong>מתרחב</strong>.</li>
-</ul>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>נחזור לזה</strong></p>
-</div>
-<div class="callout-content">
-<p>random effects הוא בעצם <strong>מודל היררכי</strong>: מחקרים בתוך התפלגות. נפגוש אותו שוב, בצורה מלאה, בשבוע 13.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="heterogeneity-כמה-המחקרים-באמת-שונים" class="slide level2">
-<h2>Heterogeneity: כמה המחקרים באמת שונים</h2>
-<div>
-<ul>
-<li class="fragment"><strong><span class="math inline">\(Q\)</span></strong> מודד את הפיזור של האומדנים סביב האומדן המשותף, ממושקל בדיוקים. תחת אפקט אחד משותף, <span class="math inline">\(E[Q] = k-1\)</span>.</li>
-<li class="fragment"><strong><span class="math inline">\(\tau^2\)</span></strong> היא שונות האפקטים האמיתיים בין המחקרים. <span class="math inline">\(\tau\)</span> נמדד באותן יחידות כמו גודל האפקט, ולכן קל לפרש: <span class="math inline">\(\tau = 0.2\)</span> עם <span class="math inline">\(\mu = 0.4\)</span> אומר שהאפקטים האמיתיים נעים בערך בין 0 ל-0.8.</li>
-<li class="fragment"><strong><span class="math inline">\(I^2\)</span></strong> הוא החלק בפיזור הנצפה שאינו נובע משגיאת דגימה:</li>
-</ul>
-</div>
-<p><span class="math display">\[I^2 = \max\left(0,\; \frac{Q-(k-1)}{Q}\right)\]</span></p>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>זהירות עם <span class="math inline">\(I^2\)</span></strong></p>
-</div>
-<div class="callout-content">
-<p><span class="math inline">\(I^2\)</span> תלוי בדיוק של המחקרים, לא רק ב-<span class="math inline">\(\tau\)</span>. עם מחקרים גדולים מאוד אפילו <span class="math inline">\(\tau\)</span> קטן נותן <span class="math inline">\(I^2\)</span> גבוה, ועם מחקרים קטנים <span class="math inline">\(I^2\)</span> נמוך גם כש-<span class="math inline">\(\tau\)</span> גדול. מדווחים גם <span class="math inline">\(\tau\)</span>, ובאופן אידיאלי גם <strong>prediction interval</strong>: הטווח שבו צפוי האפקט האמיתי של מחקר חדש.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="איך-קוראים-forest-plot" class="slide level2">
-<h2>איך קוראים forest plot</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li><strong>שורה = מחקר.</strong> הנקודה היא האומדן <span class="math inline">\(y_i\)</span>.</li>
-<li><strong>הקו האופקי</strong> הוא רווח הסמך של המחקר.</li>
-<li><strong>גודל הריבוע</strong> מייצג את המשקל: מחקר גדול, ריבוע גדול.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<ul>
-<li><strong>הקו האנכי</strong> הוא אפקט אפס (no effect).</li>
-<li><strong>המעוין בתחתית</strong> הוא האומדן המשותף. מרכזו הוא האומדן, <strong>רוחבו</strong> הוא רווח הסמך.</li>
-<li>מעוין שאינו חוצה את קו האפס: האפקט המשותף שונה מאפס.</li>
-</ul>
-</div>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>שלוש שאלות לכל forest plot</strong></p>
-</div>
-<div class="callout-content">
-<ol type="1">
-<li>האם רווחי הסמך של המחקרים חופפים זה לזה ולמעוין? (רמז להטרוגניות)</li>
-<li>אילו מחקרים גדולים ואילו קטנים, והאם התוצאה נשענת על מחקר אחד?</li>
-<li>האם המעוין רחב? (כמה אינפורמציה יש בסך הכל)</li>
-</ol>
-</div>
-</div>
-</div>
-</section>
-<section id="הדגמה-forest-plot-אינטראקטיבי" class="slide level2">
-<h2>הדגמה: forest plot אינטראקטיבי</h2>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-bottom:6px; font-size:0.78em;">
-    <label>מספר מחקרים: <b id="fk_v">10</b>
-      <input type="range" id="fk" min="3" max="20" step="1" value="10"></label>
-    <label>n מינימלי לקבוצה: <b id="fnmin_v">20</b>
-      <input type="range" id="fnmin" min="10" max="300" step="10" value="20"></label>
-    <label>n מקסימלי לקבוצה: <b id="fnmax_v">200</b>
-      <input type="range" id="fnmax" min="10" max="500" step="10" value="200"></label>
-    <label>הטרוגניות τ: <b id="ftau_v">0.20</b>
-      <input type="range" id="ftau" min="0" max="0.8" step="0.05" value="0.2"></label>
-  </div>
-  <div style="font-size:0.78em; margin-bottom:4px;">
-    ריבועים לפי משקל:
-    <label><input type="radio" name="fwm" value="fixed"> fixed effect</label>
-    <label><input type="radio" name="fwm" value="random" checked=""> random effects</label>
-    &nbsp;·&nbsp; האפקט הממוצע האמיתי μ = 0.40 (קו ירוק מקווקו)
-  </div>
-  <div id="demo-forest" style="width:100%; height:440px;"></div>
-  <div id="forest_out" style="text-align:center; font-weight:bold; font-size:0.85em; padding:8px; border-radius:6px; margin-top:6px;"></div>
-</div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
 <script>
-(function() {
-  function g(id) { return document.getElementById(id); }
-  function mulberry32(a) {
-    return function() {
-      var t = a += 0x6D2B79F5;
-      t = Math.imul(t ^ t >>> 15, t | 1);
-      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  const rng = mulberry32(20260930);
-  function randn() {
-    let u = 0, v = 0;
-    while (u === 0) u = rng();
-    while (v === 0) v = rng();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  // הגרלה אחת קבועה: הסליידרים משנים רק את הפרמטרים, כך שהמחקרים "זזים" בצורה רציפה
-  const KMAX = 20, MU = 0.4;
-  const Z = [], E = [], U = [];
-  for (let i = 0; i < KMAX; i++) { Z.push(randn()); E.push(randn()); U.push(rng()); }
-
-  function diamond(lo, est, hi, yc) {
-    return { x: [lo, est, hi, est, lo], y: [yc, yc + 0.4, yc, yc - 0.4, yc] };
-  }
-
-  function draw() {
-    const k = parseInt(g('fk').value);
-    const nmin = parseInt(g('fnmin').value);
-    const nmax = Math.max(nmin, parseInt(g('fnmax').value));
-    const tau = parseFloat(g('ftau').value);
-    g('fk_v').textContent = k;
-    g('fnmin_v').textContent = nmin;
-    g('fnmax_v').textContent = nmax;
-    g('ftau_v').textContent = tau.toFixed(2);
-    const model = document.querySelector('input[name="fwm"]:checked').value;
-
-    // סימולציה של k מחקרים
-    const y = [], v = [], n = [];
-    for (let i = 0; i < k; i++) {
-      const ni = Math.round(nmin + U[i] * (nmax - nmin));
-      const theta = MU + tau * Z[i];
-      const vgen = 2 / ni + theta * theta / (4 * ni);
-      const d = theta + Math.sqrt(vgen) * E[i];
-      const J = 1 - 3 / (8 * ni - 9);
-      const gi = J * d;
-      const vi = J * J * (2 / ni + d * d / (4 * ni));
-      y.push(gi); v.push(vi); n.push(ni);
+  // ── נתונים וכלים משותפים לכל המצגת ──
+  window.W10V2 = (function () {
+    const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+    // החייזרים מ-W10.V1: אותו מחולל ואותם נתונים
+    const R = rng(2025), AX = [], AY = [];
+    for (let i = 0; i < 500; i++) { const x = 5 + 95 * R(); AX.push(x); AY.push(210 - 0.45 * x + 60 * gauss(R)); }
+    // מצב רוח ומספר הודעות: מתאם אמיתי 0.5
+    const R2 = rng(77), MX = [], MY = [];
+    for (let i = 0; i < 100; i++) { const x = gauss(R2); MX.push(x); MY.push(.5 * x + Math.sqrt(1 - .25) * gauss(R2)); }
+    const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+    const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length); };
+    const z = a => { const m = mean(a), s = sd(a); return a.map(v => (v - m) / s); };
+    const pearson = (x, y) => { const a = z(x), b = z(y); return a.reduce((s, v, i) => s + v * b[i], 0) / a.length; };
+    const slope = (x, y) => { const mx = mean(x), my = mean(y); let sxy = 0, sxx = 0; x.forEach((v, i) => { sxy += (v - mx) * (y[i] - my); sxx += (v - mx) ** 2; }); return sxy / sxx; };
+    // posterior של ρ על רשת, prior אחיד בין 1- ל-1. הנראות של זוגות מתוקננים מהתפלגות נורמלית דו-ממדית
+    const RHO = Array.from({ length: 399 }, (_, i) => -1 + (i + 1) / 200);
+    function postRho(r, n) {
+      const lp = RHO.map(p => n ? -n / 2 * Math.log(1 - p * p) - n * (1 - p * r) / (1 - p * p) : 0), top = Math.max(...lp);
+      let ps = lp.map(v => Math.exp(v - top)); const tot = ps.reduce((a, v) => a + v, 0); ps = ps.map(v => v / tot);
+      const q = p => { let c = 0; for (let i = 0; i < RHO.length; i++) { c += ps[i]; if (c >= p) return RHO[i]; } return RHO[RHO.length - 1]; };
+      let pos = 0; RHO.forEach((p, i) => { if (p > 0) pos += ps[i]; });
+      // צפיפות ב-0 לעומת ה-prior (Savage-Dickey): כמה התחזק או נחלש הערך 0
+      const d0 = ps[199] / (RHO[1] - RHO[0]), BF10 = .5 / d0;
+      return { ps, q, pd: Math.max(pos, 1 - pos), pos, BF10 };
     }
-
-    // fixed effect
-    const w = v.map(x => 1 / x);
-    const sw = w.reduce((a, b) => a + b, 0);
-    const fe = w.reduce((a, wi, i) => a + wi * y[i], 0) / sw;
-    const seFE = 1 / Math.sqrt(sw);
-    // heterogeneity (DerSimonian-Laird)
-    const Q = w.reduce((a, wi, i) => a + wi * Math.pow(y[i] - fe, 2), 0);
-    const df = k - 1;
-    const C = sw - w.reduce((a, wi) => a + wi * wi, 0) / sw;
-    const tau2 = Math.max(0, (Q - df) / C);
-    const I2 = Q > 0 ? Math.max(0, (Q - df) / Q) : 0;
-    // random effects
-    const wr = v.map(x => 1 / (x + tau2));
-    const swr = wr.reduce((a, b) => a + b, 0);
-    const re = wr.reduce((a, wi, i) => a + wi * y[i], 0) / swr;
-    const seRE = 1 / Math.sqrt(swr);
-
-    const ws = model === 'fixed' ? w : wr;
-    const sws = model === 'fixed' ? sw : swr;
-    const wmax = Math.max.apply(null, ws);
-
-    const ypos = [], lo = [], hi = [], sizes = [], ticktext = [];
-    for (let i = 0; i < k; i++) {
-      const yp = k - i;
-      const se = Math.sqrt(v[i]);
-      ypos.push(yp);
-      lo.push(y[i] - 1.96 * se);
-      hi.push(y[i] + 1.96 * se);
-      sizes.push(5 + 24 * Math.sqrt(ws[i] / wmax));
-      ticktext.push('Study ' + (i + 1) + ' (n=' + n[i] + ', ' + (100 * ws[i] / sws).toFixed(0) + '%)');
+    // t של Student: CDF דרך ה-incomplete beta
+    function betacf(a, b, x) { let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; d = 1 / d; let h = d;
+      for (let m = 1; m <= 200; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; d = 1 / d; c = 1 + aa / c; h *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; d = 1 / d; c = 1 + aa / c; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-10) break; } return h; }
+    function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .1208650973866179e-2, -.5395239384953e-5];
+      let y = x, t = x + 5.5; t -= (x + .5) * Math.log(t); let s = 1.000000000190015; c.forEach(v => s += v / ++y); return -t + Math.log(2.5066282746310005 * s / x); }
+    function ibeta(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+      return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
+    // p דו-צדדי למתאם r עם n תצפיות, תחת מתאם אמיתי 0
+    const pval = (r, n) => { const df = n - 2, t = r * Math.sqrt(df / (1 - r * r)); return ibeta(df / 2, .5, df / (df + t * t)); };
+    const fp = p => p < .001 ? 'p < .001' : 'p = ' + p.toFixed(3).replace(/^0/, '');
+    const f2 = v => v.toFixed(2).replace(/^(-?)0\./, '$1.').replace('-', '−');
+    // ציר בסיסי ב-SVG
+    function axes(o) {
+      const { X, Y, x0, x1, y0, y1, xt, yt, xl, yl } = o;
+      let s = '';
+      yt.forEach(v => { s += `<line x1="${X(x0)}" y1="${Y(v)}" x2="${X(x1)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${X(x0) - 9}" y="${Y(v) + 5}" text-anchor="end" font-size="15" fill="var(--ink-soft)">${String(v).replace('-', '−')}</text>`; });
+      xt.forEach(v => { s += `<line x1="${X(v)}" y1="${Y(y0)}" x2="${X(v)}" y2="${Y(y0) + 5}" stroke="var(--ink)"/><text x="${X(v)}" y="${Y(y0) + 22}" text-anchor="middle" font-size="15" fill="var(--ink-soft)">${String(v).replace('-', '−')}</text>`; });
+      s += `<line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x0)}" y2="${Y(y1)}" stroke="var(--ink)" stroke-width="1.6"/>`;
+      s += `<text x="${(X(x0) + X(x1)) / 2}" y="${Y(y0) + 46}" text-anchor="middle" font-size="17" font-style="italic" fill="var(--ink)">${xl}</text>`;
+      s += `<text x="${X(x0) - 50}" y="${(Y(y0) + Y(y1)) / 2}" text-anchor="middle" font-size="17" font-style="italic" fill="var(--ink)" transform="rotate(-90 ${X(x0) - 50} ${(Y(y0) + Y(y1)) / 2})">${yl}</text>`;
+      return s;
     }
-
-    const studies = {
-      x: y, y: ypos, mode: 'markers', type: 'scatter',
-      marker: { symbol: 'square', size: sizes, color: '#2980b9' },
-      error_x: { type: 'data', symmetric: false,
-                 array: hi.map((h, i) => h - y[i]), arrayminus: y.map((yy, i) => yy - lo[i]),
-                 color: '#2980b9', thickness: 1.5, width: 3 },
-      hovertemplate: 'g = %{x:.2f}<extra></extra>', showlegend: false
-    };
-    const dFE = diamond(fe - 1.96 * seFE, fe, fe + 1.96 * seFE, -0.6);
-    const dRE = diamond(re - 1.96 * seRE, re, re + 1.96 * seRE, -1.8);
-    const trFE = { x: dFE.x, y: dFE.y, mode: 'lines', fill: 'toself', fillcolor: 'rgba(230,126,34,0.75)',
-                   line: { color: '#a1690a', width: 1 }, hoverinfo: 'skip', showlegend: false };
-    const trRE = { x: dRE.x, y: dRE.y, mode: 'lines', fill: 'toself', fillcolor: 'rgba(192,57,43,0.75)',
-                   line: { color: '#7b241c', width: 1 }, hoverinfo: 'skip', showlegend: false };
-
-    const layout = {
-      xaxis: { title: 'Hedges g', range: [-1.6, 2.4], zeroline: false },
-      yaxis: { range: [-2.6, k + 1], tickvals: ypos.concat([-0.6, -1.8]),
-               ticktext: ticktext.concat(['Fixed effect', 'Random effects']),
-               tickfont: { size: 10 }, showgrid: false, zeroline: false },
-      margin: { t: 10, b: 45, l: 190, r: 20 },
-      shapes: [
-        { type: 'line', x0: 0, x1: 0, y0: -2.6, y1: k + 1, line: { color: '#555', width: 1.5 } },
-        { type: 'line', x0: MU, x1: MU, y0: -2.6, y1: k + 1, line: { color: '#27ae60', width: 2, dash: 'dash' } }
-      ]
-    };
-    g('demo-forest').style.height = Math.max(330, 110 + 16 * (k + 3)) + 'px';
-    Plotly.newPlot('demo-forest', [studies, trFE, trRE], layout, { displayModeBar: false });
-
-    const el = g('forest_out');
-    el.textContent =
-      'Fixed: ' + fe.toFixed(2) + ' [' + (fe - 1.96 * seFE).toFixed(2) + ', ' + (fe + 1.96 * seFE).toFixed(2) + ']' +
-      '  ·  Random: ' + re.toFixed(2) + ' [' + (re - 1.96 * seRE).toFixed(2) + ', ' + (re + 1.96 * seRE).toFixed(2) + ']' +
-      '  ·  Q = ' + Q.toFixed(1) + ' (df = ' + df + ')' +
-      '  ·  I² = ' + (100 * I2).toFixed(0) + '%' +
-      '  ·  τ נאמד = ' + Math.sqrt(tau2).toFixed(2) + ' (אמיתי: ' + tau.toFixed(2) + ')';
-    if (I2 < 0.25) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-    else if (I2 < 0.6) { el.style.background = '#fdf3e3'; el.style.color = '#a1690a'; }
-    else { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-  }
-  ['fk', 'fnmin', 'fnmax', 'ftau'].forEach(id => g(id).addEventListener('input', draw));
-  document.querySelectorAll('input[name="fwm"]').forEach(r => r.addEventListener('change', draw));
-  setTimeout(draw, 400);
-})();
+    // עקומת posterior של ρ: שטח ועקומה, ורווח 90% מוצלל
+    function rhoCurve(P, X, y0, y1, ci) {
+      const top = Math.max(...P.ps); let d = '';
+      RHO.forEach((p, i) => { d += (i ? 'L' : 'M') + X(p).toFixed(1) + ',' + (y1 - P.ps[i] / top * (y1 - y0)).toFixed(1); });
+      let s = `<path d="${d}L${X(1)},${y1}L${X(-1)},${y1}Z" fill="var(--hidden)" opacity=".15"/>`;
+      if (ci) { const a = P.q(.05), b = P.q(.95); let e = ''; RHO.forEach((p, i) => { if (p >= a && p <= b) e += (e ? 'L' : 'M') + X(p).toFixed(1) + ',' + (y1 - P.ps[i] / top * (y1 - y0)).toFixed(1); });
+        if (e) s += `<path d="${e}L${X(b)},${y1}L${X(a)},${y1}Z" fill="var(--hidden)" opacity=".25"/>`; }
+      return s + `<path d="${d}" fill="none" stroke="var(--hidden)" stroke-width="2.5"/>`;
+    }
+    const hookFrag = (el, f) => { const h = () => ['fragmentshown', 'fragmenthidden', 'slidechanged', 'ready'].forEach(e => Reveal.on(e, f)); if (window.Reveal && Reveal.on) h(); else window.addEventListener('load', () => { if (window.Reveal) h(); f(); }); };
+    return { AX, AY, MX, MY, mean, sd, z, pearson, slope, RHO, postRho, pval, fp, f2, axes, rhoCurve, rng, gauss, hookFrag };
+  })();
 </script>
 </section>
-<section id="מה-ההדגמה-מראה" class="slide level2">
-<h2>מה ההדגמה מראה</h2>
+<section id="בעיית-הסילום-1" class="slide level2">
+<h2>בעיית הסילום</h2>
+<div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>הגדילו את טווח ה-<span class="math inline">\(n\)</span></strong> (למשל 20 עד 400): המחקרים הגדולים מקבלים ריבועים גדולים ורווחי סמך צרים, והמעוין נצמד אליהם.</li>
-<li class="fragment"><strong>הגדילו את <span class="math inline">\(\tau\)</span> מ-0 ל-0.6</strong>: ה-<span class="math inline">\(I^2\)</span> עולה; ב-random effects הריבועים מתקרבים בגודלם ומעוין ה-random effects <strong>מתרחב</strong> ביחס למעוין ה-fixed, שנשאר צר ומטעה.</li>
-<li class="fragment"><strong>הפחיתו את מספר המחקרים ל-3 עד 5</strong>: האומדן ל-<span class="math inline">\(\tau^2\)</span> עצמו לא יציב. בפועל, כשיש מעט מחקרים אי אפשר להסתמך על האומדן של ההטרוגניות.</li>
-<li class="fragment">כש-<span class="math inline">\(\tau = 0\)</span> שני המעוינים כמעט חופפים, כי שני המודלים מתלכדים.</li>
+<li class="fragment"><strong>שני דברים קובעים את הערך של <span class="math inline">\(b_1\)</span>:</strong>
+<ul>
+<li class="fragment">הקשר האמיתי בין המשתנים: חשוב ומהותי לנו.</li>
+<li class="fragment">אמות המידה של המשתנים: לא חשוב לנו, ובכל זאת משנה את המספר.</li>
+</ul></li>
+<li class="fragment"><strong>למשל:</strong> בחייזרים מ-W10.V1, <span class="math inline">\(b_1\)</span> של הגובה בס”מ שונה מ-<span class="math inline">\(b_1\)</span> של הגובה במטרים, ושונה שוב באינצ’ים.</li>
+<li class="fragment">לכן הסטטיסטיקאים של תחילת המאה העשרים חיפשו דרך להעריך את הקשר בלי ההשפעה של אמות המידה.</li>
 </ul>
-</div>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הנקודה</strong></p>
-</div>
-<div class="callout-content">
-<p>בחירה ב-fixed effect כשיש הטרוגניות אמיתית מייצרת <strong>ביטחון-יתר</strong>: רווח סמך צר מדי לשאלה “מה האפקט הצפוי במחקר חדש”.</p>
-</div>
 </div>
 </div>
 </section>
-<section id="סיכום-w10.v2" class="slide level2">
-<h2>סיכום W10.V2</h2>
+<section id="אותו-קשר-שלוש-יחידות" class="slide level2 example-slide">
+<h2>אותו קשר, שלוש יחידות</h2>
+<div class="demo-panel" id="un-panel" style="padding:6px 12px;">
+  <div dir="ltr" style="display:flex; gap:20px; align-items:center;">
+    <svg id="un-svg" viewbox="0 0 640 420" style="flex:1.3; min-width:0; height:auto; display:block;" aria-label="נתוני החייזרים, עם הגובה ביחידה שנבחרה"></svg>
+    <div style="flex:1; min-width:0; text-align:center;">
+      <div dir="rtl" style="display:flex; gap:6px; justify-content:center; font-size:.5em;">
+        <button class="demo-btn" data-u="0">ס"מ</button><button class="demo-btn ghost" data-u="1">מטר</button><button class="demo-btn ghost" data-u="2">אינץ'</button>
+      </div>
+      <div style="margin-top:1em; font-size:.55em; color:var(--ink-soft); font-weight:600;">b<sub>1</sub>: השינוי בגובה לכל אחוז מים</div>
+      <div id="un-b1" style="font-size:1.6em; font-weight:700; color:var(--hidden); font-variant-numeric:tabular-nums;"></div>
+      <div class="fragment" style="margin-top:.6em;">
+        <div style="font-size:.55em; color:var(--ink-soft); font-weight:600;">Pearson r</div>
+        <div id="un-r" style="font-size:1.6em; font-weight:700; color:var(--hidden); font-variant-numeric:tabular-nums;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const V = window.W10V2, svg = document.getElementById('un-svg');
+    if (!V || !svg) return;
+    const N = 60, x = V.AX.slice(0, N), U = [{ k: 1, lab: 'cm', t: [0, 100, 200, 300, 400], dp: 2 }, { k: .01, lab: 'm', t: [0, 1, 2, 3, 4], dp: 4 }, { k: 1 / 2.54, lab: 'in', t: [0, 40, 80, 120, 160], dp: 3 }];
+    let u = 0;
+    function draw() {
+      const q = U[u], y = V.AY.slice(0, N).map(v => v * q.k), top = q.t[q.t.length - 1];
+      const o = { x0: 0, x1: 100, y0: 0, y1: top, xt: [0, 25, 50, 75, 100], yt: q.t, xl: 'H₂O (%)', yl: `Alien height (${q.lab})` };
+      o.X = v => 80 + v / 100 * 530; o.Y = v => 360 - v / top * 330;
+      const b1 = V.slope(x, y), b0 = V.mean(y) - b1 * V.mean(x);
+      let s = V.axes(o);
+      s += `<line x1="${o.X(0)}" y1="${o.Y(b0)}" x2="${o.X(100)}" y2="${o.Y(b0 + 100 * b1)}" stroke="var(--model)" stroke-width="2.5"/>`;
+      x.forEach((v, i) => { if (y[i] >= 0 && y[i] <= top) s += `<circle cx="${o.X(v)}" cy="${o.Y(y[i])}" r="5" fill="var(--seen)" opacity=".8"/>`; });
+      svg.innerHTML = s;
+      document.getElementById('un-b1').textContent = b1.toFixed(q.dp).replace('-', '−') + ' ' + q.lab;
+      document.getElementById('un-r').textContent = V.f2(V.pearson(x, y));
+      document.querySelectorAll('#un-panel [data-u]').forEach(b => b.classList.toggle('ghost', +b.dataset.u !== u));
+    }
+    document.querySelectorAll('#un-panel [data-u]').forEach(b => b.onclick = () => { u = +b.dataset.u; draw(); });
+    draw();
+  })();
+</script>
+<div class="demo-note">
+<p>אותם 60 חייזרים, ואותו קשר. רק הסרגל השתנה, ו-<span class="math inline">\(b_1\)</span> השתנה איתו פי 100 או פי 2.54. מקדם Pearson לא זז.</p>
+</div>
+</section>
+<section id="סטנדרטיזציה" class="slide level2 part-gate">
+<h2>סטנדרטיזציה</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="now"></span><span class="later"></span><span class="later"></span></div>
+  <div class="gate-title">סטנדרטיזציה</div>
+  <div class="gate-why">מירכוז וסילום</div>
+</div>
+</section>
+<section id="בעיית-הסטנדרטיזציה" class="slide level2">
+<h2>בעיית הסטנדרטיזציה</h2>
+<div class="centered-content">
+<p>משתנים שונים נמצאים על סקאלות שונות, ואפילו אותו משתנה יכול להיות בסקאלות שונות.</p>
+<div style="margin-top:.6em;">
 <ul>
-<li><strong>Cohen’s d ו-Hedges’ g</strong> מאפשרים לשים על ציר אחד מחקרים עם סולמות שונים, והשונות שלהם יורדת בערך כ-<span class="math inline">\(1/n\)</span>.</li>
-<li><strong>Inverse-variance weighting</strong> הוא לא כלל אצבע: הוא נובע ישירות מה-likelihood. דיוק הוא אינפורמציה, ולכן מחקר גדול נשקל יותר.</li>
-<li><strong>fixed effect</strong> מניח אפקט אמיתי אחד; <strong>random effects</strong> מניח התפלגות של אפקטים אמיתיים (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\tau^2\)</span>), ומייצר משקלות מאוזנים יותר ורווח סמך רחב יותר. נחזור אליו כמודל היררכי בשבוע 13.</li>
-<li><strong><span class="math inline">\(\tau\)</span></strong> מודד את ההטרוגניות ביחידות גודל האפקט; <strong><span class="math inline">\(I^2\)</span></strong> תלוי גם בדיוק המחקרים, ולכן מדווחים את שניהם.</li>
-<li>ב-<strong>forest plot</strong>: ריבוע = מחקר (גודלו הוא משקלו), קו = רווח סמך, מעוין = האומדן המשותף.</li>
+<li class="fragment"><strong>דימוי עצמי:</strong> בין 0 ל-10, או בין 0 ל-100.</li>
+<li class="fragment"><strong>משקל:</strong> בקילוגרמים, או בגרמים.</li>
+<li class="fragment"><strong>אינטליגנציה:</strong> ביחידות של 1 עד 100, או של 50 עד 150.</li>
 </ul>
+</div>
+</div>
+</section>
+<section id="מירכוז-וסילום" class="slide level2">
+<h2>מירכוז וסילום</h2>
+<div class="centered-content">
+<div class="pair-cards">
+  <div class="soft-card"><h3>מירכוז (centering)</h3><p>מחסירים את הממוצע מכל תצפית. הממוצע של המשתנה החדש יהיה בהכרח 0.</p><p class="ltr" style="text-align:center;">\(X_{centered} = X - \bar{X}\)</p></div>
+  <div class="soft-card fragment"><h3>סילום (scaling)</h3><p>מחסירים את הממוצע מכל תצפית, ומחלקים בסטיית התקן של אותו משתנה. הממוצע יהיה בהכרח 0, וסטיית התקן 1. אלה <b>ציוני תקן</b>.</p><p class="ltr" style="text-align:center;">\(Z = \dfrac{X - \bar{X}}{s_X}\)</p></div>
+</div>
+</div>
+</section>
+<section id="מה-קורה-לנתונים" class="slide level2 example-slide">
+<h2>מה קורה לנתונים</h2>
+<div class="demo-panel" id="st-panel" style="padding:8px 14px;">
+  <svg id="st-svg" viewbox="0 0 1100 300" style="width:100%; height:auto; display:block;" aria-label="הגבהים של 20 חייזרים על ציר, לפני ואחרי מירכוז וסילום" dir="ltr"></svg>
+  <div dir="rtl" style="display:flex; gap:8px; justify-content:center; font-size:.5em; margin-top:.4em;">
+    <button class="demo-btn" data-m="0">הגובה בס"מ</button><button class="demo-btn ghost" data-m="1">מירכוז</button><button class="demo-btn ghost" data-m="2">ציוני תקן</button>
+  </div>
+</div>
+<script>
+  (function () {
+    const V = window.W10V2, svg = document.getElementById('st-svg');
+    if (!V || !svg) return;
+    const raw = V.AY.slice(0, 20), m = V.mean(raw), s = V.sd(raw);
+    const M = [{ v: raw, lo: 0, hi: 400, t: [0, 100, 200, 300, 400], lab: 'Alien height (cm)' },
+               { v: raw.map(x => x - m), lo: -200, hi: 200, t: [-200, -100, 0, 100, 200], lab: 'Height − mean (cm)' },
+               { v: raw.map(x => (x - m) / s), lo: -3, hi: 3, t: [-3, -2, -1, 0, 1, 2, 3], lab: 'Z' }];
+    let k = 0;
+    function draw() {
+      const q = M[k], X = v => 60 + (v - q.lo) / (q.hi - q.lo) * 980, mm = V.mean(q.v), ss = V.sd(q.v), f = v => (Math.round(v * 100) / 100).toString().replace('-', '−');
+      let h = `<line x1="60" y1="200" x2="1040" y2="200" stroke="var(--ink)" stroke-width="1.6"/>`;
+      q.t.forEach(t => { h += `<line x1="${X(t)}" y1="200" x2="${X(t)}" y2="207" stroke="var(--ink)"/><text x="${X(t)}" y="228" text-anchor="middle" font-size="18" fill="var(--ink-soft)">${String(t).replace('-', '−')}</text>`; });
+      h += `<text x="550" y="270" text-anchor="middle" font-size="19" font-style="italic" fill="var(--ink)">${q.lab}</text>`;
+      h += `<rect x="${X(mm - ss)}" y="90" width="${X(mm + ss) - X(mm - ss)}" height="90" fill="var(--model-bg)"/>
+        <line x1="${X(mm)}" y1="70" x2="${X(mm)}" y2="200" stroke="var(--model)" stroke-width="3"/>
+        <text x="${X(mm)}" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="var(--model)">mean = ${f(mm)}</text>
+        <text x="${X(mm + ss) + 6}" y="110" font-size="16" fill="var(--model)">± SD = ${f(ss)}</text>`;
+      q.v.forEach((v, i) => { h += `<circle cx="${X(v)}" cy="${150 + (i % 4) * 9 - 13}" r="7" fill="var(--seen)" opacity=".85"/>`; });
+      svg.innerHTML = h;
+      document.querySelectorAll('#st-panel [data-m]').forEach(b => b.classList.toggle('ghost', +b.dataset.m !== k));
+    }
+    document.querySelectorAll('#st-panel [data-m]').forEach(b => b.onclick = () => { k = +b.dataset.m; draw(); });
+    draw();
+  })();
+</script>
+<div class="demo-note">
+<p>מירכוז מזיז את כל התצפיות יחד, כך שהממוצע יושב על 0. סילום גם מכווץ את הציר, כך שסטיית תקן אחת היא יחידה אחת. הסדר בין התצפיות והמרחקים היחסיים ביניהן לא משתנים.</p>
+</div>
+</section>
+<section id="מתאם-pearson" class="slide level2 part-gate">
+<h2>מתאם Pearson</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="now"></span><span class="later"></span></div>
+  <div class="gate-title">מתאם Pearson</div>
+  <div class="gate-why">אותה רגרסיה, על ציוני תקן</div>
+</div>
+</section>
+<section id="מתאם-pearson-1" class="slide level2">
+<h2>מתאם Pearson</h2>
+<div class="centered-content">
+<p>מתאם Pearson מבטא את הקשר בין ציוני התקן, במקום המדדים עצמם.</p>
+<div class="ltr" style="text-align:center; font-size:1.1em; margin:.4em 0;">
+<p>במקום לנבא את <span class="math inline">\(y\)</span> מ-<span class="math inline">\(x\)</span> ← לנבא את <span class="math inline">\(Z_y\)</span> מ-<span class="math inline">\(Z_x\)</span></p>
+</div>
+<div class="discuss fragment">
+<p>מה הרווחנו, ומה איבדנו, במעבר מרגרסיה לא מתוקננת למתאם Pearson?</p>
+</div>
+<div class="pair-cards" style="margin-top:.4em;">
+  <div class="compare-card warn fragment"><h3>חיסרון</h3><p>ציוני תקן מנבאים רק מיקום בהתפלגות. אי אפשר לחזור מהם לציונים עצמם: "סטיית תקן אחת" אינה ס"מ ואינה דקות.</p></div>
+  <div class="compare-card fragment"><h3>יתרון</h3><p>b<sub>0</sub> יהיה תמיד 0, ו-b<sub>1</sub> יהיה תמיד בין 1- ל-1. כלומר, b<sub>1</sub> הוא מתאם Pearson.</p></div>
+</div>
+</div>
+</section>
+<section id="המודל-המייצר-בציוני-תקן" class="slide level2">
+<h2>המודל המייצר, בציוני תקן</h2>
+<div class="centered-content">
+<div class="flow-diagram" style="max-width:80%;">
+<div class="flow-node hidden-node">
+<p><strong><span class="math inline">\(r = \blacksquare\)</span></strong> · חבוי בטבע</p>
+</div>
+<div class="flow-arrow">
+<p>▼</p>
+</div>
+<div class="flow-node ltr">
+<p><span class="math display">\[\begin{aligned} Z_y &amp;\sim \text{Normal}(\mu,\ \sigma) \\ \mu &amp;= 0 + r \cdot Z_x \end{aligned}\]</span></p>
+</div>
+<div class="flow-arrow">
+<p>▼</p>
+</div>
+<div class="flow-node seen-node">
+<p><strong><span class="math inline">\((Z_{x_1}, Z_{y_1}),\ (Z_{x_2}, Z_{y_2}),\ \dots\)</span></strong> · התצפיות המתוקננות</p>
+</div>
+</div>
+<div class="discuss fragment">
+<p>קו ה-ML עובר תמיד בנקודת הממוצעים <span class="math inline">\((\bar{x}, \bar{y})\)</span>. מה אפשר לדעת בוודאות על הקו במודל עם ציוני תקן?</p>
+</div>
+<div class="demo-note fragment">
+<p>הוא עובר תמיד ב-<span class="math inline">\((0, 0)\)</span>, כי שם הממוצעים. לכן האינטרספט הוא תמיד 0, ואין צורך להעריך אותו: נשאר פרמטר אחד, <span class="math inline">\(r\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="posterior-של-r" class="slide level2 example-slide">
+<h2>Posterior של r</h2>
+<div class="demo-panel" id="pr-panel" style="padding:6px 12px;">
+  <div dir="ltr" style="display:flex; gap:18px; align-items:center;">
+    <svg id="pr-svg" viewbox="0 0 560 420" style="flex:1.1; min-width:0; height:auto; display:block;" aria-label="ציוני התקן של מצב הרוח ומספר ההודעות, וקווים מה-posterior של r"></svg>
+    <div style="flex:1; min-width:0;">
+      <svg id="pr-post" viewbox="0 0 440 260" style="width:100%; height:auto; display:block;" aria-label="ה-posterior של r"></svg>
+      <div dir="rtl" style="display:flex; gap:6px; justify-content:center; font-size:.5em; margin-top:.4em;">
+        <button class="demo-btn" data-n="0">N = 0</button><button class="demo-btn ghost" data-n="5">N = 5</button><button class="demo-btn ghost" data-n="30">N = 30</button><button class="demo-btn ghost" data-n="100">N = 100</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const V = window.W10V2, svg = document.getElementById('pr-svg'), ps = document.getElementById('pr-post');
+    if (!V || !svg) return;
+    const o = { x0: -2.5, x1: 2.5, y0: -2.5, y1: 2.5, xt: [-2, -1, 0, 1, 2], yt: [-2, -1, 0, 1, 2], xl: 'Zx · #messages', yl: 'Zy · mood' };
+    o.X = v => 80 + (v + 2.5) / 5 * 450; o.Y = v => 360 - (v + 2.5) / 5 * 330;
+    let n = 0;
+    function draw() {
+      const zx = n ? V.z(V.MX.slice(0, n)) : [], zy = n ? V.z(V.MY.slice(0, n)) : [], r = n ? V.pearson(V.MX.slice(0, n), V.MY.slice(0, n)) : 0, P = V.postRho(r, n);
+      let s = V.axes(o);
+      // קווים דרך (0, 0), עם שיפועים שנדגמו מה-posterior
+      const R = V.rng(5 + n);
+      for (let k = 0; k < 160; k++) { const b = P.q(R()), a = Math.min(2.5, 2.5 / Math.max(Math.abs(b), 1e-9));
+        s += `<line x1="${o.X(-a)}" y1="${o.Y(-a * b)}" x2="${o.X(a)}" y2="${o.Y(a * b)}" stroke="var(--ink)" stroke-width="1" opacity=".12"/>`; }
+      zx.forEach((v, i) => { if (Math.abs(v) < 2.5 && Math.abs(zy[i]) < 2.5) s += `<circle cx="${o.X(v)}" cy="${o.Y(zy[i])}" r="5" fill="var(--seen)"/>`; });
+      s += `<text x="520" y="30" text-anchor="end" font-size="22" font-weight="700" fill="var(--ink)">N = ${n}</text>`;
+      svg.innerHTML = s;
+      const X = v => 40 + (v + 1) / 2 * 380;
+      let p = V.rhoCurve(P, X, 20, 200, n > 0);
+      p += `<line x1="40" y1="200" x2="420" y2="200" stroke="var(--ink)" stroke-width="1.3"/><line x1="${X(0)}" y1="15" x2="${X(0)}" y2="200" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+      [-1, -.5, 0, .5, 1].forEach(t => { p += `<text x="${X(t)}" y="220" text-anchor="middle" font-size="14" fill="var(--ink-soft)">${String(t).replace('-', '−')}</text>`; });
+      p += `<text x="230" y="246" text-anchor="middle" font-size="15" fill="var(--ink)">possible values of r</text>`;
+      ps.innerHTML = p;
+      document.querySelectorAll('#pr-panel [data-n]').forEach(b => b.classList.toggle('ghost', +b.dataset.n !== n));
+    }
+    document.querySelectorAll('#pr-panel [data-n]').forEach(b => b.onclick = () => { n = +b.dataset.n; draw(); });
+    draw();
+  })();
+</script>
+<div class="demo-note">
+<p>כל הקווים עוברים דרך <span class="math inline">\((0, 0)\)</span>, והשיפוע של כל אחד הוא ערך של <span class="math inline">\(r\)</span> מה-<span class="term">posterior</span>. ה-prior: כל ערך בין 1- ל-1 סביר באותה מידה. כאן המתאם האמיתי הוא 0.5.</p>
+</div>
+</section>
+<section id="דיווח-bayesian" class="slide level2 example-slide">
+<h2>דיווח Bayesian</h2>
+<h3 class="paper-kicker">כך זה נראה במאמר</h3>
+<div class="paper" style="max-width:1000px; margin:0 auto;">
+  <div class="paper-head"><span>TEXTING AND MOOD</span><span>7</span></div>
+  <p class="paper-h">Results</p>
+  <div class="paper-text">
+    <p>We estimated the Pearson correlation between the number of messages sent and mood (N = 100) using Bayesian correlation estimation with a uniform prior. We found strong evidence in favor of a positive association (median posterior correlation = <span id="bp-m"></span>; 90% CI <span class="nw">[<span id="bp-a"></span>, <span id="bp-c"></span>]</span>, pd = <span id="bp-pd"></span>, BF<sub>10</sub> = <span id="bp-bf"></span>).</p>
+  </div>
+</div>
+<script>
+  (function () {
+    const V = window.W10V2; if (!V) return;
+    const P = V.postRho(V.pearson(V.MX, V.MY), 100);
+    document.getElementById('bp-m').textContent = V.f2(P.q(.5));
+    document.getElementById('bp-a').textContent = V.f2(P.q(.05));
+    document.getElementById('bp-c').textContent = V.f2(P.q(.95));
+    document.getElementById('bp-pd').textContent = P.pd > .9995 ? '~100%' : (100 * P.pd).toFixed(1) + '%';
+    document.getElementById('bp-bf').textContent = P.BF10 > 1e4 ? '> 10,000' : Math.round(P.BF10).toLocaleString('en-US');
+  })();
+</script>
+<div class="demo-note">
+<p>BF<sub>10</sub>: פי כמה הנתונים צפויים יותר אם יש מתאם, מאשר אם המתאם הוא 0. מחושב כאן מהיחס בין ה-prior ל-posterior בנקודה 0.</p>
+</div>
+</section>
+<section id="דיווח-שכיחותני" class="slide level2 example-slide">
+<h2>דיווח שכיחותני</h2>
+<div class="demo-panel" id="fq-panel" style="padding:6px 12px;">
+  <div dir="ltr" style="display:flex; gap:20px; align-items:center;">
+    <div style="flex:1; min-width:0; font-size:.62em;" dir="rtl">
+      <ol style="margin:0;">
+        <li>את ערך המתאם בנקודת ה-ML מוצאים בנוסחה:<div class="ltr" style="text-align:center; margin:.3em 0;">\(r = \dfrac{\sum_{i=1}^{n} Z_{x_i} Z_{y_i}}{n}\)</div></li>
+        <li class="fragment">מייצרים התפלגות דגימה ממתאם אמיתי של 0, ובודקים מה הסיכוי לקבל מתאם רחוק מ-0 לפחות כמו שקיבלנו (p-value).</li>
+      </ol>
+      <div class="fragment" style="margin-top:.6em;"><button class="demo-btn" id="fq-sim">עוד 1,000 מחקרים עם מתאם 0</button></div>
+    </div>
+    <svg id="fq-svg" viewbox="0 0 560 360" style="flex:1.1; min-width:0; height:auto; display:block;" aria-label="התפלגות הדגימה של r כשהמתאם האמיתי 0, והערך שקיבלנו"></svg>
+  </div>
+</div>
+<script>
+  (function () {
+    const V = window.W10V2, svg = document.getElementById('fq-svg');
+    if (!V || !svg) return;
+    // 30 התצפיות הראשונות מהדוגמה של מצב הרוח
+    const n = 30, r = V.pearson(V.MX.slice(0, n), V.MY.slice(0, n)), sims = [];
+    const X = v => 40 + (v + 1) / 2 * 480, B = 50, cnt = Array(B).fill(0);
+    function sim(k) { const R = Math.random; for (let j = 0; j < k; j++) { const a = [], b = []; for (let i = 0; i < n; i++) { a.push(V.gauss(R)); b.push(V.gauss(R)); } const v = V.pearson(a, b); sims.push(v); cnt[Math.min(B - 1, Math.floor((v + 1) / 2 * B))]++; } }
+    function draw() {
+      const top = Math.max(1, ...cnt), bw = 480 / B;
+      let s = `<line x1="40" y1="290" x2="520" y2="290" stroke="var(--ink)" stroke-width="1.4"/>`;
+      cnt.forEach((c, i) => { const lo = -1 + i * 2 / B, tail = Math.abs(lo + 1 / B) >= Math.abs(r);
+        s += `<rect x="${40 + i * bw + 1}" y="${290 - c / top * 240}" width="${bw - 2}" height="${c / top * 240}" fill="${tail ? 'var(--curve)' : 'var(--ink-faint)'}" opacity="${tail ? .8 : .45}"/>`; });
+      [-1, -.5, 0, .5, 1].forEach(t => { s += `<text x="${X(t)}" y="312" text-anchor="middle" font-size="15" fill="var(--ink-soft)">${String(t).replace('-', '−')}</text>`; });
+      s += `<line x1="${X(r)}" y1="30" x2="${X(r)}" y2="290" stroke="var(--seen)" stroke-width="3"/><text x="${X(r) + 6}" y="44" font-size="17" font-weight="700" fill="var(--seen)">r = ${V.f2(r)}</text>
+        <line x1="${X(-r)}" y1="30" x2="${X(-r)}" y2="290" stroke="var(--seen)" stroke-width="2" stroke-dasharray="5 4"/>`;
+      const far = sims.filter(v => Math.abs(v) >= Math.abs(r)).length;
+      s += `<text x="280" y="344" text-anchor="middle" font-size="16" fill="var(--ink)">${sims.length ? `${sims.length.toLocaleString('en-US')} studies with ρ = 0, n = ${n}: ${far} as far as ours → p ≈ ${(far / sims.length).toFixed(3).replace(/^0/, '')}` : `r under ρ = 0, n = ${n}`}</text>`;
+      svg.innerHTML = s;
+    }
+    document.getElementById('fq-sim').onclick = () => { sim(1000); draw(); };
+    draw();
+  })();
+</script>
+<div class="paper freq fragment" style="max-width:900px; margin:.5em auto 0; padding:8px 30px;">
+  <div class="paper-text"><p style="text-indent:0;">“We found a positive association between the number of messages and mood (Pearson <i>r</i> = <span id="fq-r"></span>, <span id="fq-p"></span>, N = 30).”</p></div>
+</div>
+<script>
+  (function () { const V = window.W10V2; if (!V) return; const r = V.pearson(V.MX.slice(0, 30), V.MY.slice(0, 30));
+    document.getElementById('fq-r').textContent = V.f2(r); document.getElementById('fq-p').textContent = V.fp(V.pval(r, 30)); })();
+</script>
+</section>
+<section id="הנתונים-שלנו" class="slide level2 part-gate">
+<h2>הנתונים שלנו</h2>
+<div class="gate">
+  <div class="gate-dots"><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <div class="gate-title">הנתונים שלנו</div>
+  <div class="gate-why">הסקר הכיתתי</div>
+</div>
+</section>
+<section id="הסקר-הכיתתי" class="slide level2 example-slide">
+<h2>הסקר הכיתתי</h2>
+<div class="demo-panel" id="cl-panel" style="padding:6px 12px;">
+  <div dir="ltr" style="display:flex; gap:16px; align-items:stretch;">
+    <svg id="cl-svg" viewbox="0 0 600 430" style="flex:1.25; min-width:0; height:auto; display:block;" aria-label="הנתונים של הכיתה: נקודה לכל סטודנט"></svg>
+    <div style="flex:1; min-width:0; font-size:.46em; display:flex; flex-direction:column; gap:6px;" dir="rtl">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+        <button class="demo-btn" data-d="last">תשפ״ה (N = 77)</button><button class="demo-btn ghost" data-d="paste">הדבקת נתונים</button>
+      </div>
+      <textarea id="cl-text" dir="ltr" rows="4" placeholder="העתיקו שתי עמודות (או יותר) מהגיליון והדביקו כאן, כולל שורת הכותרות" style="display:none; width:100%; font:inherit; font-size:.95em; border:1px solid var(--rule); border-radius:6px; padding:4px;"></textarea>
+      <div style="display:flex; gap:8px; align-items:center; justify-content:center;">
+        <label>x <select id="cl-x" style="font:inherit; max-width:11em;"></select></label>
+        <label>y <select id="cl-y" style="font:inherit; max-width:11em;"></select></label>
+        <label><input type="checkbox" id="cl-z"> ציוני תקן</label>
+      </div>
+      <svg id="cl-post" viewbox="0 0 440 190" style="width:100%; height:auto; display:block; direction:ltr;" aria-label="ה-posterior של r בנתונים של הכיתה" dir="ltr"></svg>
+      <div id="cl-out" class="demo-readout" style="text-align:center; line-height:1.6;"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const V = window.W10V2, svg = document.getElementById('cl-svg');
+    if (!V || !svg) return;
+    const $ = id => document.getElementById(id);
+    // תשפ״ה (9.12.2024): זמן שימוש בטלפון בשבוע האחרון (דקות), ואנרגיה וחיוניות בשבוע האחרון (1-9)
+    const LAST = { cols: ['זמן טלפון בשבוע (דקות)', 'אנרגיה (1-9)'], rows: [[1806,7],[367,6],[286,7],[1421,7],[354,1],[2318,2],[1449,8],[2449,7],[2282,6],[973,4],[3120,2],[6300,7],[2143,4],[980,4],[1800,7],[1102,8],[208,6],[360,5],[1440,7],[1176,4],[1813,7],[14,7],[2034,9],[1710,6],[1431,5],[1736,8],[23,9],[1652,6],[840,5],[2332,8],[1368,7],[2050,4],[3005,3],[1380,9],[1980,7],[2569,6],[2500,5],[1050,7],[2004,7],[2793,8],[1710,7],[2449,7],[1050,7],[1421,7],[3005,3],[1431,5],[1449,8],[1440,7],[2500,5],[2082,7],[2143,4],[1176,4],[1102,8],[2332,8],[2047,4],[1806,7],[1710,6],[840,7],[1800,7],[3150,2],[980,4],[1737,8],[2324,6],[2074,9],[2318,2],[2100,1],[1985,7],[2569,6],[2793,8],[1650,7],[990,4],[1560,9],[1660,6],[1813,7],[1764,7],[1568,6],[1368,7]] };
+    let D = LAST, xi = 0, yi = 1;
+    // הדבקה מגיליון: עמודות מופרדות בטאב, בפסיק או ב-;. עמודה נשמרת אם רוב הערכים בה מספרים
+    function parse(txt) {
+      const lines = txt.trim().split(/\r?\n/).filter(l => l.trim()); if (lines.length < 3) return null;
+      const sep = lines[0].includes('\t') ? '\t' : (lines[0].includes(';') ? ';' : ',');
+      const cells = lines.map(l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, '')));
+      const num = c => { if (c === '') return NaN; const m = c.match(/^(\d+):(\d{2})(?::\d{2})?$/); return m ? +m[1] + m[2] / 60 : +c.replace(/[^\d.\-]/g, '') * (c.replace(/[^\d.\-]/g, '') === '' ? NaN : 1); };
+      const head = cells[0].some(c => isNaN(num(c))) ? cells.shift() : cells[0].map((_, j) => 'עמודה ' + (j + 1));
+      const keep = head.map((_, j) => j).filter(j => cells.filter(r => !isNaN(num(r[j] ?? ''))).length >= cells.length * .6);
+      if (keep.length < 2) return null;
+      return { cols: keep.map(j => head[j] || 'עמודה ' + (j + 1)), rows: cells.map(r => keep.map(j => num(r[j] ?? ''))) };
+    }
+    function opts() {
+      ['cl-x', 'cl-y'].forEach((id, k) => { $(id).innerHTML = D.cols.map((c, j) => `<option value="${j}">${c}</option>`).join(''); $(id).value = k ? yi : xi; });
+    }
+    function draw() {
+      const pr = D.rows.filter(r => isFinite(r[xi]) && isFinite(r[yi])), n = pr.length;
+      const zOn = $('cl-z').checked;
+      let x = pr.map(r => r[xi]), y = pr.map(r => r[yi]);
+      if (n < 3) { svg.innerHTML = ''; $('cl-out').textContent = 'אין מספיק נתונים'; return; }
+      if (zOn) { x = V.z(x); y = V.z(y); }
+      const nice = (lo, hi) => { const span = hi - lo || 1, st = Math.pow(10, Math.floor(Math.log10(span / 4))), m = [1, 2, 2.5, 5, 10].find(k => span / (k * st) <= 5) * st;
+        const a = Math.floor(lo / m) * m, b = Math.ceil(hi / m) * m, t = []; for (let v = a; v <= b + 1e-9; v += m) t.push(+v.toFixed(6)); return t; };
+      const tx = nice(Math.min(...x), Math.max(...x)), ty = nice(Math.min(...y), Math.max(...y));
+      const o = { x0: tx[0], x1: tx[tx.length - 1], y0: ty[0], y1: ty[ty.length - 1], xt: tx, yt: ty, xl: zOn ? 'Z · ' + D.cols[xi] : D.cols[xi], yl: zOn ? 'Z · ' + D.cols[yi] : D.cols[yi] };
+      o.X = v => 90 + (v - o.x0) / (o.x1 - o.x0) * 490; o.Y = v => 370 - (v - o.y0) / (o.y1 - o.y0) * 340;
+      const r = V.pearson(x, y), b1 = V.slope(x, y), b0 = V.mean(y) - b1 * V.mean(x);
+      let s = V.axes(o).replace(/font-style="italic"/g, 'direction="rtl"');
+      const ya = b0 + b1 * o.x0, yb = b0 + b1 * o.x1;
+      s += `<line x1="${o.X(o.x0)}" y1="${o.Y(Math.max(o.y0, Math.min(o.y1, ya)))}" x2="${o.X(o.x1)}" y2="${o.Y(Math.max(o.y0, Math.min(o.y1, yb)))}" stroke="var(--model)" stroke-width="2.5"/>`;
+      // נקודות שחוזרות על עצמן מוצגות כהות יותר, כמו בשקיפות
+      x.forEach((v, i) => { s += `<circle cx="${o.X(v)}" cy="${o.Y(y[i])}" r="6" fill="var(--seen)" opacity=".45"/>`; });
+      svg.innerHTML = s;
+      const P = V.postRho(r, n), X = v => 30 + (v + 1) / 2 * 390;
+      let p = V.rhoCurve(P, X, 10, 140, true) + `<line x1="30" y1="140" x2="420" y2="140" stroke="var(--ink)" stroke-width="1.2"/><line x1="${X(0)}" y1="5" x2="${X(0)}" y2="140" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+      [-1, -.5, 0, .5, 1].forEach(t => { p += `<text x="${X(t)}" y="158" text-anchor="middle" font-size="13" fill="var(--ink-soft)">${String(t).replace('-', '−')}</text>`; });
+      p += `<text x="225" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">posterior of r</text>`;
+      $('cl-post').innerHTML = p;
+      $('cl-out').innerHTML = `<span dir="ltr">N = ${n} · r = ${V.f2(r)} · ${V.fp(V.pval(r, n))}</span><br><span dir="ltr">median ${V.f2(P.q(.5))}, 90% CI [${V.f2(P.q(.05))}, ${V.f2(P.q(.95))}], pd = ${(100 * P.pd).toFixed(1)}%</span>`;
+    }
+    function use(d) { D = d; xi = 0; yi = Math.min(1, D.cols.length - 1); opts(); draw(); }
+    document.querySelectorAll('#cl-panel [data-d]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#cl-panel [data-d]').forEach(c => c.classList.toggle('ghost', c !== b));
+      const paste = b.dataset.d === 'paste'; $('cl-text').style.display = paste ? 'block' : 'none';
+      if (!paste) use(LAST); else $('cl-text').focus();
+    });
+    $('cl-text').addEventListener('input', () => { const d = parse($('cl-text').value); if (d) use(d); });
+    // מקשי החצים בתוך שדה הטקסט לא מעבירים שקף
+    $('cl-text').addEventListener('keydown', e => e.stopPropagation());
+    $('cl-x').onchange = e => { xi = +e.target.value; draw(); };
+    $('cl-y').onchange = e => { yi = +e.target.value; draw(); };
+    $('cl-z').onchange = draw;
+    use(LAST);
+  })();
+</script>
+<div class="demo-note">
+<p>בשנה שעברה: זמן הטלפון בשבוע ותחושת האנרגיה. כדי לראות את השנה, מעתיקים מהגיליון של הסקר את העמודות (עם הכותרות) ומדביקים ב”הדבקת נתונים”. שעות בפורמט 3:25 נקראות כ-3.42 שעות.</p>
+</div>
+</section>
+<section id="סיכום" class="slide level2 summary-slide">
+<h2>סיכום</h2>
+<div>
+<ul>
+<li class="fragment"><strong>בעיית הסילום:</strong> <span class="math inline">\(b_1\)</span> תלוי גם בקשר וגם ביחידות המידה. אותו קשר, ביחידות אחרות, נותן <span class="math inline">\(b_1\)</span> אחר.</li>
+<li class="fragment"><strong>מירכוז:</strong> <span class="math inline">\(X - \bar{X}\)</span>, והממוצע הוא 0. <strong>סילום:</strong> <span class="math inline">\((X - \bar{X}) / s_X\)</span>, ממוצע 0 וסטיית תקן 1: ציוני תקן.</li>
+<li class="fragment"><strong>Pearson:</strong> רגרסיה של <span class="math inline">\(Z_y\)</span> על <span class="math inline">\(Z_x\)</span>. האינטרספט תמיד 0, והשיפוע <span class="math inline">\(r\)</span> תמיד בין 1- ל-1.</li>
+<li class="fragment"><strong>המחיר:</strong> ניבוי של מיקום בהתפלגות, ולא של הציון עצמו.</li>
+<li class="fragment"><strong>Bayesian:</strong> <span class="term">posterior</span> של <span class="math inline">\(r\)</span>, עם חציון, רווח אמינות 90%, pd ו-BF₁₀.</li>
+<li class="fragment"><strong>שכיחותני:</strong> <span class="math inline">\(r = \sum Z_x Z_y / n\)</span>, ו-p הוא הסיכוי למתאם רחוק כמו שלנו כשהמתאם האמיתי 0.</li>
+</ul>
+</div>
 <div class="footer footer-default">
 
 </div>

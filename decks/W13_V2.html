@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W13.V2 — interaction בין מנבאים רציפים</title>
+  <title>W13.V2 — DAG: confounding, collider ו-backdoor criterion</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -325,64 +325,28 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W13.V2 — interaction בין מנבאים רציפים</h1>
-  <p class="subtitle">משטח שהשיפוע שלו משתנה ברציפות, פירוש המקדמים אחרי מירכוז, ו-simple slopes</p>
+  <h1 class="title">W13.V2 — DAG: confounding, collider ו-backdoor criterion</h1>
+  <p class="subtitle">ריבוד הוא אותה פעולה בדיוק בשני המקרים, עם תוצאה הפוכה</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>להרחיב את איבר המכפלה ממשתנים קטגוריאליים (W7.V2) למשתנים <strong>רציפים</strong>.</li>
-<li>להבין את ההבדל המושגי: לא “שני קווים” אלא <strong>משטח שהשיפוע שלו משתנה ברציפות</strong>.</li>
-<li>לפרש את המקדמים בתלות במירכוז — ולקשר זאת ל-W11.V2.</li>
-<li>לנתח את האינטראקציה באמצעות <strong>simple slopes</strong> בערכים נבחרים של המשתנה המווסת (moderator).</li>
-<li>להכיר את הבעיה של <strong>כוח סטטיסטי</strong> באינטראקציות, ואת תרומתה לממצאים לא יציבים.</li>
+<li>לקרוא <strong>DAG</strong>: מה גרף מקודד, ומה הוא בכלל לא אומר.</li>
+<li>להכיר את שלושת המבנים היסודיים: <strong>chain</strong> (mediator), <strong>fork</strong> (confounder) ו-<strong>collider</strong>.</li>
+<li>לספור ביד, בטבלה של 400 מועמדים, איך התניה על collider <strong>יוצרת</strong> קשר שלא קיים.</li>
+<li>להבין את הניגוד המרכזי: <strong>ריבוד (stratification) מסיר קשר מדומה ב-confounding, ויוצר אותו ב-collider</strong>.</li>
+<li>לנסח את ה-<strong>backdoor criterion</strong> ולראות איפה כלי הריבוד מגיע לקצה.</li>
 </ul>
 </section>
-<section id="מהמקרה-הקטגוריאלי-לרציף" class="slide level2">
-<h2>מהמקרה הקטגוריאלי לרציף</h2>
-<p>המודל זהה בצורתו למה שראיתם בשבוע 7, כאשר <span class="math inline">\(X\)</span> ו-<span class="math inline">\(W\)</span> (המווסת) רציפים:</p>
-<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \beta_2 W_i + \beta_3 (X_i \cdot W_i) + \varepsilon_i\]</span></p>
+<section id="מה-גרף-מקודד-ומה-לא" class="slide level2">
+<h2>מה גרף מקודד, ומה לא</h2>
 <div>
 <ul>
-<li class="fragment">בשבוע 7: <span class="math inline">\(\beta_3\)</span> הוא “ההבדל בין ההבדלים” — הפרש בין <strong>שני</strong> אפקטים, אחד בכל תנאי של <span class="math inline">\(B\)</span>.</li>
-<li class="fragment">כאן אין שני תנאים. ל-<span class="math inline">\(W\)</span> יש אינסוף ערכים, ולכן יש <strong>אינסוף אפקטים</strong> של <span class="math inline">\(X\)</span> — אחד לכל ערך של <span class="math inline">\(W\)</span>.</li>
-<li class="fragment"><span class="math inline">\(\beta_3\)</span> הוא הקצב שבו האפקט של <span class="math inline">\(X\)</span> משתנה כאשר <span class="math inline">\(W\)</span> עולה ביחידה אחת.</li>
-</ul>
-</div>
-</section>
-<section id="אין-שני-קווים-יש-משטח" class="slide level2">
-<h2>אין שני קווים: יש משטח</h2>
-<p>מסדרים מחדש את המשוואה:</p>
-<p><span class="math display">\[Y = \beta_0 + \beta_2 W + \underbrace{(\beta_1 + \beta_3 W)}_{\text{השיפוע של } X} \cdot X + \varepsilon\]</span></p>
-<div>
-<ul>
-<li class="fragment"><strong>השיפוע של <span class="math inline">\(X\)</span> הוא פונקציה ליניארית של <span class="math inline">\(W\)</span>:</strong> <span class="math inline">\(\beta_1 + \beta_3 W\)</span>.</li>
-<li class="fragment"><strong>וסימטרית:</strong> השיפוע של <span class="math inline">\(W\)</span> הוא <span class="math inline">\(\beta_2 + \beta_3 X\)</span>. אין הבדל מתמטי בין מי מהם “המווסת” — זו בחירה תאורטית.</li>
-<li class="fragment">גאומטרית, המישור של W13.V1 נעשה <strong>משטח מעוקל</strong>. כל חתך שלו בערך קבוע של <span class="math inline">\(W\)</span> הוא עדיין קו — אבל בשיפוע אחר בכל חתך.</li>
-</ul>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>השוואה לקטגוריאלי</strong></p>
-</div>
-<div class="callout-content">
-<p>קטגוריאלי: שיפוע אחד בכל קבוצה, ושתי קבוצות → שני קווים. רציף: שיפוע שונה בכל ערך של <span class="math inline">\(W\)</span> → משפחת קווים רציפה. המקרה הקטגוריאלי הוא מקרה פרטי כש-<span class="math inline">\(W\)</span> מקבל רק שני ערכים.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="פירוש-המקדמים-תלוי-במירכוז" class="slide level2">
-<h2>פירוש המקדמים תלוי במירכוז</h2>
-<div>
-<ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא השיפוע של <span class="math inline">\(X\)</span> <strong>כאשר <span class="math inline">\(W = 0\)</span></strong>. <span class="math inline">\(\beta_2\)</span> הוא השיפוע של <span class="math inline">\(W\)</span> כאשר <span class="math inline">\(X = 0\)</span>.</li>
-<li class="fragment">אם <span class="math inline">\(W\)</span> הוא למשל ציון בשאלון שנע בין 20 ל-80, אז “<span class="math inline">\(W = 0\)</span>” הוא ערך שאיש במדגם לא מקבל, ו-<span class="math inline">\(\beta_1\)</span> הוא <strong>אקסטרפולציה שאין לה משמעות</strong>.</li>
-<li class="fragment"><strong>הפתרון (W11.V2):</strong> ממרכזים. אחרי <span class="math inline">\(W_c = W - \bar{W}\)</span>, המקדם <span class="math inline">\(\beta_1\)</span> הוא האפקט של <span class="math inline">\(X\)</span> <strong>בערך הממוצע של <span class="math inline">\(W\)</span></strong> — ערך ממשי ואינפורמטיבי.</li>
+<li class="fragment"><strong>צמתים</strong> הם משתנים. <strong>חץ</strong> מ-A ל-B אומר: A <em>עשוי</em> להשפיע ישירות על B.</li>
+<li class="fragment"><strong>היעדר חץ</strong> הוא הטענה החזקה: A אינו משפיע ישירות על B. זו ההנחה שאתם מתחייבים אליה.</li>
+<li class="fragment">הגרף <strong>directed</strong> (חצים עם כיוון) ו-<strong>acyclic</strong> (אין מעגלים: אף משתנה לא גורם לעצמו).</li>
+<li class="fragment">הגרף <strong>לא-פרמטרי</strong> בהגדרה: הוא לא אומר דבר על צורת הקשר (ליניארי? סף? אינטראקציה?), על גודלו או על סימנו.</li>
 </ul>
 </div>
 <div class="callout callout-important callout-captioned callout-style-default">
@@ -391,135 +355,142 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה משתנה ומה לא</strong></p>
+<p><strong>מאין מגיע הגרף</strong></p>
 </div>
 <div class="callout-content">
-<p>מירכוז <strong>לא</strong> משנה את <span class="math inline">\(\beta_3\)</span>, את הניבוי או את ה-<span class="math inline">\(R^2\)</span>. הוא משנה את <span class="math inline">\(\beta_1\)</span> ו-<span class="math inline">\(\beta_2\)</span> (ואת שגיאות התקן שלהם), כי הוא משנה את השאלה שהם עונים עליה. לפני שמפרשים “אפקט ראשי” במודל עם אינטראקציה — שואלים: <strong>אפקט באיזה ערך של המשתנה האחר?</strong></p>
+<p>מהידע התאורטי שלכם, <strong>לא מהנתונים</strong>. שני גרפים שונים לגמרי יכולים להפיק בדיוק אותה טבלה. כמה מהר נראה את זה בהדגמה.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-השיפוע-של-x-משתנה-ברציפות" class="slide level2">
-<h2>הדגמה אינטראקטיבית: השיפוע של X משתנה ברציפות</h2>
-<p><span class="math inline">\(\beta_1 = 0.5\)</span> ו-<span class="math inline">\(\beta_2 = 0.3\)</span> קבועים. <span class="math inline">\(X\)</span> ממורכז. הזיזו את <span class="math inline">\(\beta_3\)</span> ואת ערך המווסת, והפעילו את מתג המירכוז.</p>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>β3 (אינטראקציה): <b id="b3val_ct">0.4</b>
-      <input type="range" id="b3_ct" min="-1" max="1" step="0.1" value="0.4"></label>
-    <label>ערך המווסת (ביחידות SD מהממוצע): <b id="zval_ct">1.0</b>
-      <input type="range" id="z_ct" min="-2" max="2" step="0.1" value="1"></label>
-    <label><input type="checkbox" id="cent_ct" checked=""> W ממורכז (ממוצע 0)</label>
-  </div>
-  <div style="display:flex; flex-wrap:wrap; gap:8px;">
-    <div id="demo-ct-lines" style="flex:1 1 320px; height:310px;"></div>
-    <div id="demo-ct-slope" style="flex:1 1 320px; height:310px;"></div>
-  </div>
-  <div id="out_ct" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
+<section id="שלושה-מבנים-יסודיים" class="slide level2 smaller">
+<h2>שלושה מבנים יסודיים</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<h3 id="chain-mediator">Chain (mediator)</h3>
+<svg viewbox="0 0 220 140" style="width:100%; background:#fff; border:1px solid #ddd; border-radius:8px;">
+  <defs><marker id="ah1" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"></path></marker></defs>
+  <line x1="57" y1="70" x2="86" y2="70" stroke="#333" stroke-width="2.5" marker-end="url(#ah1)"></line>
+  <line x1="132" y1="70" x2="161" y2="70" stroke="#333" stroke-width="2.5" marker-end="url(#ah1)"></line>
+  <circle cx="35" cy="70" r="20" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle><text x="35" y="77" text-anchor="middle" font-size="18" font-weight="bold">X</text>
+  <circle cx="110" cy="70" r="20" fill="#fdf3e3" stroke="#a1690a" stroke-width="2"></circle><text x="110" y="77" text-anchor="middle" font-size="18" font-weight="bold">M</text>
+  <circle cx="185" cy="70" r="20" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle><text x="185" y="77" text-anchor="middle" font-size="18" font-weight="bold">Y</text>
+</svg>
+<ul>
+<li><strong>בלי ריבוד:</strong> X ו-Y קשורים. הקשר עובר דרך M.</li>
+<li><strong>ריבוד לפי M:</strong> חוסם את הנתיב. הקשר נעלם.</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3 id="fork-confounder">Fork (confounder)</h3>
+<svg viewbox="0 0 220 140" style="width:100%; background:#fff; border:1px solid #ddd; border-radius:8px;">
+  <defs><marker id="ah2" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"></path></marker></defs>
+  <line x1="94.4" y1="45.6" x2="52" y2="88" stroke="#333" stroke-width="2.5" marker-end="url(#ah2)"></line>
+  <line x1="125.6" y1="45.6" x2="168" y2="88" stroke="#333" stroke-width="2.5" marker-end="url(#ah2)"></line>
+  <circle cx="110" cy="30" r="20" fill="#fdf3e3" stroke="#a1690a" stroke-width="2"></circle><text x="110" y="37" text-anchor="middle" font-size="18" font-weight="bold">C</text>
+  <circle cx="35" cy="105" r="20" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle><text x="35" y="112" text-anchor="middle" font-size="18" font-weight="bold">X</text>
+  <circle cx="185" cy="105" r="20" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle><text x="185" y="112" text-anchor="middle" font-size="18" font-weight="bold">Y</text>
+</svg>
+<ul>
+<li><strong>בלי ריבוד:</strong> קשר <strong>מדומה</strong>. C גורם לשניהם.</li>
+<li><strong>ריבוד לפי C:</strong> חוסם. הקשר המדומה נעלם.</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3 id="collider">Collider</h3>
+<svg viewbox="0 0 220 140" style="width:100%; background:#fff; border:1px solid #ddd; border-radius:8px;">
+  <defs><marker id="ah3" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"></path></marker></defs>
+  <line x1="50.6" y1="45.6" x2="93" y2="88" stroke="#333" stroke-width="2.5" marker-end="url(#ah3)"></line>
+  <line x1="169.4" y1="45.6" x2="127" y2="88" stroke="#333" stroke-width="2.5" marker-end="url(#ah3)"></line>
+  <circle cx="35" cy="30" r="20" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle><text x="35" y="37" text-anchor="middle" font-size="18" font-weight="bold">X</text>
+  <circle cx="185" cy="30" r="20" fill="#eef5fa" stroke="#185fa5" stroke-width="2"></circle><text x="185" y="37" text-anchor="middle" font-size="18" font-weight="bold">Y</text>
+  <circle cx="110" cy="105" r="20" fill="#fdecea" stroke="#c0392b" stroke-width="2"></circle><text x="110" y="112" text-anchor="middle" font-size="18" font-weight="bold">K</text>
+</svg>
+<ul>
+<li><strong>בלי ריבוד:</strong> אין קשר. הנתיב <strong>סגור</strong> כברירת מחדל.</li>
+<li><strong>ריבוד לפי K:</strong> <strong>פותח</strong> את הנתיב. קשר מדומה נוצר.</li>
+</ul>
 </div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  const B0 = 0, B1 = 0.5, B2 = 0.3, RAWMEAN = 5;
-
-  function draw() {
-    const b3 = parseFloat(document.getElementById('b3_ct').value);
-    const z = parseFloat(document.getElementById('z_ct').value);
-    const cent = document.getElementById('cent_ct').checked;
-    document.getElementById('b3val_ct').textContent = b3.toFixed(1);
-    document.getElementById('zval_ct').textContent = z.toFixed(1);
-
-    // תרשים שמאלי: משפחת קווים של Y מול X
-    const xs = [-2, 2];
-    const traces = [];
-    [-1, 0, 1].forEach(function(zz) {
-      traces.push({
-        x: xs, y: xs.map(x => B0 + B2 * zz + (B1 + b3 * zz) * x),
-        mode: 'lines', name: 'W = ' + (zz > 0 ? '+' : '') + zz + ' SD',
-        line: { color: '#95a5a6', width: 2, dash: 'dot' }
-      });
-    });
-    const slopeAtZ = B1 + b3 * z;
-    traces.push({
-      x: xs, y: xs.map(x => B0 + B2 * z + slopeAtZ * x),
-      mode: 'lines', name: 'W = ' + z.toFixed(1) + ' SD (נבחר)',
-      line: { color: '#c0392b', width: 4 }
-    });
-    Plotly.newPlot('demo-ct-lines', traces, {
-      title: { text: 'Y מנובא מול X, בערכים שונים של המווסת', font: { size: 13 } },
-      xaxis: { title: 'X (ממורכז)', range: [-2, 2] },
-      yaxis: { title: 'Y מנובא', range: [-6, 6] },
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
-      margin: { t: 40, b: 80, l: 45, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    // תרשים ימני: השיפוע של X כפונקציה של W
-    const off = cent ? 0 : RAWMEAN;           // ההיסט של סקאלת W המוצגת
-    const wr = cent ? [-4, 4] : [off - 5, off + 4];
-    const wcGrid = [];
-    for (let k = wr[0] - off; k <= wr[1] - off + 1e-9; k += 0.25) wcGrid.push(k);
-    const line = { x: wcGrid.map(w => w + off), y: wcGrid.map(w => B1 + b3 * w),
-                   mode: 'lines', name: 'שיפוע X', line: { color: '#2980b9', width: 3 } };
-    const chosen = { x: [z + off], y: [slopeAtZ], mode: 'markers', name: 'הערך הנבחר',
-                     marker: { color: '#c0392b', size: 13 } };
-    const printed = B1 + b3 * (0 - off);       // השיפוע ב-W=0 בסקאלה המוצגת: המקדם "בפלט"
-    const atZero = { x: [0], y: [printed], mode: 'markers', name: 'המקדם של X בפלט (W=0)',
-                     marker: { color: '#f39c12', size: 12, symbol: 'diamond' } };
-    Plotly.newPlot('demo-ct-slope', [line, chosen, atZero], {
-      title: { text: 'השיפוע של X כפונקציה של W', font: { size: 13 } },
-      xaxis: { title: cent ? 'W (ממורכז)' : 'W (גולמי, ממוצע 5, SD=1)', range: wr, zeroline: true },
-      yaxis: { title: 'השיפוע של X', range: [-7, 7] },
-      shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: off - 2, x1: off + 2, y0: 0, y1: 1,
-                 fillcolor: 'rgba(41,128,185,0.10)', line: { width: 0 } }],
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
-      margin: { t: 40, b: 80, l: 45, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const el = document.getElementById('out_ct');
-    let txt = 'השיפוע של X בערך הנבחר: ' + slopeAtZ.toFixed(2) +
-              '  ·  המקדם של X בפלט: ' + printed.toFixed(2);
-    if (cent) {
-      txt += '  (=β1, השיפוע בממוצע של W)';
-      el.style.background = '#eef5fa'; el.style.color = '#185fa5';
-    } else {
-      txt += '  (השיפוע ב-W=0, מחוץ לטווח הנתונים — האזור הכחול)';
-      el.style.background = '#fdecea'; el.style.color = '#a32d2d';
-    }
-    el.textContent = txt;
-  }
-
-  ['b3_ct', 'z_ct', 'cent_ct'].forEach(id => document.getElementById(id).addEventListener('input', draw));
-  document.getElementById('cent_ct').addEventListener('change', draw);
-  if (window.Reveal && Reveal.on) {
-    Reveal.on('slidechanged', function() {
-      setTimeout(function() {
-        try { Plotly.Plots.resize('demo-ct-lines'); Plotly.Plots.resize('demo-ct-slope'); } catch (e) {}
-      }, 150);
-    });
-  }
-  setTimeout(draw, 400);
-})();
-</script>
+</div>
 </section>
-<section id="מה-ההדגמה-מראה" class="slide level2">
-<h2>מה ההדגמה מראה</h2>
+<section id="collider-ביד-400-מועמדים" class="slide level2 smaller">
+<h2>Collider ביד: 400 מועמדים</h2>
+<p>מועמדים לתוכנית דוקטורט. <strong>ציונים גבוהים</strong> ו<strong>מכתבי המלצה חזקים</strong> הם בלתי תלויים לחלוטין: 100 מועמדים בכל שילוב. כלל הקבלה: מתקבלים אם יש <strong>לפחות אחד</strong> משני היתרונות.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="כל-400-המועמדים">כל 400 המועמדים</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>מכתבים חזקים</th>
+<th>מכתבים חלשים</th>
+<th>סה”כ</th>
+<th>% מכתבים חזקים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ציונים גבוהים</td>
+<td>100</td>
+<td>100</td>
+<td>200</td>
+<td><strong>50%</strong></td>
+</tr>
+<tr class="even">
+<td>ציונים נמוכים</td>
+<td>100</td>
+<td>100</td>
+<td>200</td>
+<td><strong>50%</strong></td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:50%;">
+<h3 id="רק-300-המתקבלים">רק 300 המתקבלים</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>מכתבים חזקים</th>
+<th>מכתבים חלשים</th>
+<th>סה”כ</th>
+<th>% מכתבים חזקים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ציונים גבוהים</td>
+<td>100</td>
+<td>100</td>
+<td>200</td>
+<td><strong>50%</strong></td>
+</tr>
+<tr class="even">
+<td>ציונים נמוכים</td>
+<td>100</td>
+<td>0</td>
+<td>100</td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <div>
 <ul>
-<li class="fragment">כש-<span class="math inline">\(\beta_3 = 0\)</span> הקווים מקבילים: המודל אדיטיבי, והשיפוע של <span class="math inline">\(X\)</span> קבוע.</li>
-<li class="fragment">כש-<span class="math inline">\(\beta_3 \ne 0\)</span> הקווים מתפזרים כמניפה; <strong>השיפוע בתרשים הימני הוא קו ישר</strong> ב-<span class="math inline">\(W\)</span>, ו-<span class="math inline">\(\beta_3\)</span> הוא שיפוע הקו הזה.</li>
-<li class="fragment">במודל <strong>ללא מירכוז</strong>, המקדם של <span class="math inline">\(X\)</span> בפלט הוא השיפוע ב-<span class="math inline">\(W = 0\)</span> — נקודה רחוקה מהנתונים, שבה הערך (ולעיתים גם הסימן) שונה לחלוטין מהאפקט בערכים הממשיים של <span class="math inline">\(W\)</span>. אחרי מירכוז, אותה נקודה היא הממוצע.</li>
-<li class="fragment"><strong>ההתאמה לנתונים והניבוי זהים</strong> בשני המצבים; רק הפירוש של <span class="math inline">\(\beta_1\)</span> השתנה.</li>
+<li class="fragment"><strong>באוכלוסייה אין קשר:</strong> 50% בשתי השורות.</li>
+<li class="fragment"><strong>בקרב המתקבלים הקשר שלילי וחזק:</strong> מי שציוניו נמוכים חייב מכתבים חזקים, אחרת לא היה מתקבל. הפער: <strong>50 נקודות אחוז</strong>.</li>
+<li class="fragment">100 המועמדים בשילוב “נמוך + חלש” <strong>נעלמו מהטבלה</strong>. אלה הם שהיו מאזנים אותה.</li>
 </ul>
 </div>
 </section>
-<section id="simple-slopes-אפקט-של-x-בערכים-נבחרים-של-w" class="slide level2">
-<h2>Simple slopes: אפקט של X בערכים נבחרים של W</h2>
-<p>הרעיון: לא מפרשים את <span class="math inline">\(\beta_3\)</span> לבדו, אלא מחשבים את השיפוע של <span class="math inline">\(X\)</span> בכמה ערכים אינפורמטיביים של <span class="math inline">\(W\)</span>:</p>
-<p><span class="math display">\[\hat\beta_{\text{simple}}(w) = \hat\beta_1 + \hat\beta_3 w, \qquad SE = \sqrt{Var(\hat\beta_1) + 2w\,Cov(\hat\beta_1,\hat\beta_3) + w^2\,Var(\hat\beta_3)}\]</span></p>
+<section id="למה-זה-קורה" class="slide level2">
+<h2>למה זה קורה</h2>
+<p>התניה על קבלה = “בתוך אלה שהתקבלו”. כשאתם יודעים שמועמד התקבל, שני היתרונות <strong>מתחרים</strong> על ההסבר.</p>
 <div>
 <ul>
-<li class="fragment">הבחירה המקובלת: <strong>ממוצע, ומינוס ואחד SD</strong> — או ערכים בעלי משמעות תוכנית (אחוזונים, סף קליני).</li>
-<li class="fragment">המירכוז שהוזכר קודם הופך את זה לפשוט: מרכזים את <span class="math inline">\(W\)</span> סביב הערך שמעניין אותנו, ו-<span class="math inline">\(\hat\beta_1\)</span> <strong>הוא</strong> ה-simple slope שם, עם שגיאת התקן שלו.</li>
-<li class="fragment">חלופה שאינה תלויה בבחירה שרירותית: <strong>Johnson-Neyman</strong> — מחשבים באילו טווחים של <span class="math inline">\(W\)</span> הרווח סמך של השיפוע אינו כולל אפס.</li>
+<li class="fragment">מתקבל עם ציונים נמוכים? בהכרח יש לו מכתבים חזקים. ההסבר היחיד.</li>
+<li class="fragment">מתקבל עם ציונים גבוהים? כבר הוסבר. המכתבים יכולים להיות כל דבר.</li>
+<li class="fragment">זה <strong>explaining away</strong>: מידע על סיבה אחת מפחית את הצורך בשנייה.</li>
 </ul>
 </div>
 <div class="callout callout-warning callout-captioned callout-style-default">
@@ -528,44 +499,165 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>אותו כשל מ-W7.V2</strong></p>
+<p><strong>זה לא רק קבלה לתוכנית</strong></p>
 </div>
 <div class="callout-content">
-<p>“ב-<span class="math inline">\(W\)</span> גבוה השיפוע מובהק, וב-<span class="math inline">\(W\)</span> נמוך לא, ולכן יש אינטראקציה” — טעות גם כאן. ההבדל בין מובהק ללא מובהק אינו מובהק. את קיום האינטראקציה בוחנים ב-<span class="math inline">\(\beta_3\)</span>; ה-simple slopes מתארים <strong>אופי</strong> של אינטראקציה שכבר קיימת.</p>
+<p>כל מסנן שמושפע משני משתנים הוא collider: מי שמתפרסם (מובהק <strong>או</strong> גדול), מי שמגיע למרפאה (תסמין א <strong>או</strong> ב), מי שנשאר במדגם (טיפול <strong>וגם</strong> תוצאה, כפי שראינו ב-W13.V1). המדגם עצמו יכול להיות ההתניה.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="אזהרה-אינטראקציה-דורשת-הרבה-יותר-כוח" class="slide level2">
-<h2>אזהרה: אינטראקציה דורשת הרבה יותר כוח</h2>
-<div>
-<ul>
-<li class="fragment">במערך 2×2 מאוזן, שגיאת התקן של אינטראקציה גדולה פי <strong>2</strong> משגיאת התקן של אפקט ראשי (כי היא הפרש של הפרשים: ארבע ממוצעי תאים במקום שניים).</li>
-<li class="fragment">אם האינטראקציה קטנה בחצי מהאפקט הראשי — וזה כבר נדיב — היחס אפקט/שגיאה קטן פי 4, וצריך בערך <strong>פי 16 מהמדגם</strong> כדי להגיע לאותו כוח (Gelman).</li>
-<li class="fragment">ברציפים המצב חמור יותר: מדידה עם שגיאה (reliability &lt; 1) פוגעת ב-<span class="math inline">\(X\)</span> וב-<span class="math inline">\(W\)</span>, והמכפלה <span class="math inline">\(X \cdot W\)</span> יורשת את שניהם — ה-reliability של המכפלה נמוכה מזו של כל אחד מהם.</li>
-</ul>
+<section id="אותו-כלי-על-confounding" class="slide level2 smaller">
+<h2>אותו כלי על confounding</h2>
+<p>400 ילדים. <strong>X</strong> = מידת נעל, <strong>Y</strong> = קריאה טובה. <strong>C</strong> = גיל. הגיל משפיע על שניהם. אין שום השפעה של נעל על קריאה.</p>
+<div class="columns">
+<div class="column" style="width:42%;">
+<h3 id="כל-400-הילדים">כל 400 הילדים</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>קריאה טובה</th>
+<th>קריאה חלשה</th>
+<th>סה”כ</th>
+<th>% טובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>נעל גדולה</td>
+<td>136</td>
+<td>64</td>
+<td>200</td>
+<td><strong>68%</strong></td>
+</tr>
+<tr class="even">
+<td>נעל קטנה</td>
+<td>64</td>
+<td>136</td>
+<td>200</td>
+<td><strong>32%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>פער של <strong>36 נקודות אחוז</strong>.</p>
+</div><div class="column" style="width:58%;">
+<h3 id="מחולקים-לפי-גיל-ריבוד">מחולקים לפי גיל (ריבוד)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>גיל</th>
+<th>נעל</th>
+<th>טובה</th>
+<th>חלשה</th>
+<th>% טובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6-7</td>
+<td>גדולה</td>
+<td>8</td>
+<td>32</td>
+<td><strong>20%</strong></td>
+</tr>
+<tr class="even">
+<td>6-7</td>
+<td>קטנה</td>
+<td>32</td>
+<td>128</td>
+<td><strong>20%</strong></td>
+</tr>
+<tr class="odd">
+<td>9-10</td>
+<td>גדולה</td>
+<td>128</td>
+<td>32</td>
+<td><strong>80%</strong></td>
+</tr>
+<tr class="even">
+<td>9-10</td>
+<td>קטנה</td>
+<td>32</td>
+<td>8</td>
+<td><strong>80%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>בתוך כל רובד: <strong>פער אפס</strong>.</p>
 </div>
-<div class="callout callout-danger callout-captioned callout-style-default">
+</div>
+<div class="callout callout-tip callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>ההשלכה לספרות</strong></p>
+<p><strong>הפעם הריבוד תיקן</strong></p>
 </div>
 <div class="callout-content">
-<p>מחקר במדגם של 100-200 אנשים, שמחפש אינטראקציה ברציפים, הוא כמעט תמיד מחקר <strong>בלי כוח</strong> — ומחקר בלי כוח שמצא אינטראקציה מובהקת מדווח בדרך כלל אפקט מנופח, ולעיתים חיובי-שגוי. זו אחת הסיבות לכך שאינטראקציות מהספרות לא משוחזרות (ראו W8.V3, משבר הרפליקציה).</p>
+<p>הקשר המקורי היה מדומה: ילדים גדולים יותר גם נועלים נעל גדולה וגם קוראים טוב יותר. פיצול לפי הגיל חושף שאין דבר.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="עוד-סיבה-לחשד-אינטראקציה-מדומה" class="slide level2">
-<h2>עוד סיבה לחשד: אינטראקציה מדומה</h2>
+<section id="הניגוד-המרכזי" class="slide level2">
+<h2>הניגוד המרכזי</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>בלי ריבוד</th>
+<th>עם ריבוד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Confounding</strong> (נעל וקריאה, מבלבל: גיל)</td>
+<td>פער של +36 נק’</td>
+<td><strong>0</strong>: הקשר המדומה <strong>נעלם</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Collider</strong> (ציונים ומכתבים, קולידר: קבלה)</td>
+<td>פער של 0</td>
+<td><strong>−50</strong> נק’: קשר מדומה <strong>נוצר</strong></td>
+</tr>
+</tbody>
+</table>
 <div>
 <ul>
-<li class="fragment">אם <span class="math inline">\(X\)</span> ו-<span class="math inline">\(W\)</span> מתואמים, והאפקט האמיתי של <span class="math inline">\(X\)</span> הוא <strong>לא ליניארי</strong> (למשל <span class="math inline">\(X^2\)</span>), רגרסיה עם איבר <span class="math inline">\(X \cdot W\)</span> בלבד עלולה “לתפוס” את העקמומיות ולהציג אותה כאינטראקציה (Lubinski &amp; Humphreys, 1990).</li>
-<li class="fragment">אותו דבר בכיוון ההפוך: אינטראקציה אמיתית עלולה להיראות כאפקט ריבועי.</li>
-<li class="fragment"><strong>הבדיקה:</strong> להוסיף למודל גם את <span class="math inline">\(X^2\)</span> ו-<span class="math inline">\(W^2\)</span> ולשאול אם <span class="math inline">\(\beta_3\)</span> שורד.</li>
+<li class="fragment">זו <strong>אותה פעולה טכנית בדיוק</strong>: מפצלים את הטבלה לפי משתנה שלישי ומסתכלים בכל חלק.</li>
+<li class="fragment">התוצאה <strong>הפוכה</strong>. מה שקובע אם זה תיקון או נזק הוא לא הטבלה, אלא <strong>מי גורם למי בגרף</strong>.</li>
+<li class="fragment">ברגרסיה (שבועות 11-12) שני המקרים נראים זהים: “הוספתי מנבא”. ההבדל בין תיקון להרס נעלם מהעין. לכן מלמדים את זה <strong>כאן</strong>, בטבלאות, כשעוד אפשר לראות כל תא.</li>
+</ul>
+</div>
+</section>
+<section id="ה-backdoor-criterion" class="slide level2">
+<h2>ה-backdoor criterion</h2>
+<p><strong>Backdoor path</strong> מ-X ל-Y: כל נתיב שמתחיל בחץ <strong>שנכנס</strong> ל-X (<code>X ← ...</code>). נתיב סיבתי מתחיל בחץ שיוצא מ-X.</p>
+<div class="callout callout-important callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>הקריטריון</strong></p>
+</div>
+<div class="callout-content">
+<p>קבוצת משתנים Z מספיקה לזיהוי האפקט של X על Y אם: <strong>(1)</strong> היא חוסמת כל backdoor path מ-X ל-Y, <strong>(2)</strong> אין בה צאצא של X (בפרט: mediator).</p>
+</div>
+</div>
+</div>
+<div>
+<ul>
+<li class="fragment">נתיב <strong>נחסם</strong> אם מרבדים על <strong>non-collider</strong> שעליו (chain או fork).</li>
+<li class="fragment">נתיב עם <strong>collider</strong> חסום מעצמו, כל עוד לא מרבדים עליו, <strong>ולא על אף צאצא שלו</strong>.</li>
+<li class="fragment"><strong>אל תרבדו על mediator</strong> אם רוצים את האפקט הכולל: זה חוסם את האפקט עצמו.</li>
 </ul>
 </div>
 <div class="callout callout-tip callout-captioned callout-style-default">
@@ -574,10 +666,235 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>כלל אצבע</strong></p>
+<p><strong>שני מקרי קצה</strong></p>
 </div>
 <div class="callout-content">
-<p>אינטראקציה שנמצאה בסריקה חלקית של הנתונים, בלי השערה תאורטית לגבי <strong>כיוון וצורה</strong> מראש — מייצרת מרחב חיפוש (forking paths) גדול מאוד. ההשערה צריכה להגיד לא רק “יש אינטראקציה” אלא “השיפוע של <span class="math inline">\(X\)</span> <strong>עולה</strong> עם <span class="math inline">\(W\)</span>”.</p>
+<p>בניסוי אקראי אין חצים נכנסים ל-X, כלומר אין backdoor paths, ו-Z ריקה. בנעל וקריאה: <code>X ← גיל → Y</code>, ולכן Z = {גיל}.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="הדגמה-מתי-הריבוד-מתקן-ומתי-הוא-הורס" class="slide level2">
+<h2>הדגמה: מתי הריבוד מתקן, ומתי הוא הורס</h2>
+
+<style>
+  .dm-tb { border-collapse: collapse; font-size: 0.6em; flex: 1 1 0; min-width: 150px; background: #fff; }
+  .dm-tb th, .dm-tb td { border: 1px solid #ccc; padding: 3px 5px; text-align: center; }
+  .dm-tb th { background: #f4f4f4; }
+  .dm-tb caption { font-weight: bold; padding: 3px; caption-side: top; }
+</style>
+<div style="background:#fff; padding:14px; border-radius:8px; border:1px solid #ddd; margin-top:4px;">
+  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:6px; font-size:0.8em;">
+    <label>מבנה: <b id="stval">confounder</b>
+      <input type="range" id="st" min="1" max="3" step="1" value="1"></label>
+    <label>עוצמת הקשרים: <b id="sgval">0.80</b>
+      <input type="range" id="sg" min="0" max="1" step="0.05" value="0.8"></label>
+    <span id="gtxt" style="font-size:0.95em;"></span>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:stretch;">
+    <div id="tables" style="display:flex; gap:8px; flex:2 1 540px;"></div>
+    <div id="demo-dag" style="flex:1 1 250px; height:200px;"></div>
+  </div>
+  <div id="banner" style="text-align:center; font-weight:bold; padding:7px; border-radius:6px; margin-top:8px; font-size:0.8em;"></div>
+  <div style="font-size:0.7em; text-align:center; margin-top:4px; color:#555;">עברו בין מבנה 1 ל-3 ושימו לב שהמספרים בטבלאות <b>אינם משתנים</b>. רק ההחלטה הנכונה משתנה.</div>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<script>
+(function() {
+  const N = 800;
+  const GRAPH = { 1: 'X ← Z → Y', 2: 'X → Z ← Y', 3: 'X → Z → Y' };
+  const NAME = { 1: 'confounder', 2: 'collider', 3: 'mediator' };
+  const ZDESC = { 1: 'Z = גיל', 2: 'Z = קבלה', 3: 'Z = מתווך' };
+  const OK = { bg: '#e6f4ea', fg: '#1e7e34', bar: '#27ae60' };
+  const BAD = { bg: '#fdecea', fg: '#a32d2d', bar: '#c0392b' };
+  const NEU = { bg: '#eef5fa', fg: '#185fa5', bar: '#2980b9' };
+  const $ = id => document.getElementById(id);
+
+  // p[x][y][z]: ההסתברות המשותפת בכל אחד משמונת התאים
+  function joint(st, s) {
+    const p = [[[0, 0], [0, 0]], [[0, 0], [0, 0]]];
+    for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) for (let z = 0; z < 2; z++) {
+      let v;
+      if (st === 1) {            // X ← Z → Y
+        const a = 0.5 + 0.4 * s * (z ? 1 : -1);
+        v = 0.5 * (x ? a : 1 - a) * (y ? a : 1 - a);
+      } else if (st === 2) {     // X → Z ← Y
+        const k = 0.5 + 0.48 * s * (x + y - 1);
+        v = 0.25 * (z ? k : 1 - k);
+      } else {                   // X → Z → Y
+        const m = 0.5 + 0.4 * s * (x ? 1 : -1);
+        const yy = 0.5 + 0.4 * s * (z ? 1 : -1);
+        v = 0.5 * (z ? m : 1 - m) * (y ? yy : 1 - yy);
+      }
+      p[x][y][z] = v;
+    }
+    return p;
+  }
+
+  function stats(p, zs) {
+    const n = [[0, 0], [0, 0]];
+    let mass = 0;
+    for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) {
+      n[x][y] = zs.reduce((a, z) => a + p[x][y][z], 0);
+      mass += n[x][y];
+    }
+    const p1 = n[1][1] / (n[1][0] + n[1][1]);
+    const p0 = n[0][1] / (n[0][0] + n[0][1]);
+    return { n: n, p1: p1, p0: p0, rd: p1 - p0, mass: mass };
+  }
+
+  const pp = v => (v >= 0 ? '+' : '') + Math.round(v * 100);
+
+  function tbl(title, S, col) {
+    const f = v => Math.round(N * v);
+    return '<table class="dm-tb"><caption>' + title + '</caption>' +
+      '<tr><th></th><th>Y=1</th><th>Y=0</th><th>% Y=1</th></tr>' +
+      '<tr><th>X=1</th><td>' + f(S.n[1][1]) + '</td><td>' + f(S.n[1][0]) + '</td><td>' + Math.round(S.p1 * 100) + '%</td></tr>' +
+      '<tr><th>X=0</th><td>' + f(S.n[0][1]) + '</td><td>' + f(S.n[0][0]) + '</td><td>' + Math.round(S.p0 * 100) + '%</td></tr>' +
+      '<tr><td colspan="4" style="background:' + col.bg + '; color:' + col.fg + '; font-weight:bold;">הפרש: ' + pp(S.rd) + ' נק\'</td></tr>' +
+      '</table>';
+  }
+
+  function draw() {
+    const st = parseInt($('st').value);
+    const s = parseFloat($('sg').value);
+    $('stval').textContent = NAME[st];
+    $('sgval').textContent = s.toFixed(2);
+    $('gtxt').innerHTML = '<span dir="ltr" style="font-weight:bold;">' + GRAPH[st] + '</span> &nbsp;(' + ZDESC[st] + ')';
+
+    const p = joint(st, s);
+    const all = stats(p, [0, 1]);
+    const z1 = stats(p, [1]);
+    const z0 = stats(p, [0]);
+    const strat = (z1.mass * z1.rd + z0.mass * z0.rd) / (z1.mass + z0.mass);
+    const truth = (st === 3) ? all.rd : 0;   // באפקט הכולל דרך mediator, האפקט הסיבתי הוא הקשר הגולמי
+
+    const crudeOK = Math.abs(all.rd - truth) < 0.03;
+    const stratOK = Math.abs(strat - truth) < 0.03;
+    let cCrude, cStrat, msg, cBan;
+    if (crudeOK && stratOK) {
+      cCrude = NEU; cStrat = NEU; cBan = NEU;
+      msg = 'הקשרים חלשים מדי: שתי המדידות מסכימות, ואין מה לתקן ואין מה להרוס.';
+    } else if (!crudeOK && stratOK) {
+      cCrude = BAD; cStrat = OK; cBan = OK;
+      msg = 'הריבוד תיקן: בלי ריבוד הקשר מדומה. בתוך רבדים הוא נעלם.';
+    } else if (crudeOK && !stratOK && st === 2) {
+      cCrude = OK; cStrat = BAD; cBan = BAD;
+      msg = 'הריבוד הרס: באוכלוסייה אין קשר, ובתוך רבדי Z נוצר קשר שלא היה.';
+    } else {
+      cCrude = OK; cStrat = BAD; cBan = BAD;
+      msg = 'הריבוד הרס: Z הוא mediator, והריבוד חסם את האפקט הסיבתי עצמו (over-control).';
+    }
+
+    $('tables').innerHTML =
+      tbl('מדידה א: כל האוכלוסייה', all, cCrude) +
+      tbl('מדידה ב: רובד Z=1', z1, cStrat) +
+      tbl('מדידה ב: רובד Z=0', z0, cStrat);
+
+    const ban = $('banner');
+    ban.textContent = msg + '   (האפקט הסיבתי האמיתי: ' + pp(truth) + ' נק\')';
+    ban.style.background = cBan.bg; ban.style.color = cBan.fg;
+
+    const trace = {
+      type: 'bar', orientation: 'h',
+      y: ['האפקט האמיתי', 'בלי ריבוד', 'עם ריבוד'],
+      x: [truth * 100, all.rd * 100, strat * 100],
+      text: [pp(truth), pp(all.rd), pp(strat)], textposition: 'outside', cliponaxis: false,
+      marker: { color: ['#34495e', cCrude.bar, cStrat.bar] }
+    };
+    const layout = {
+      xaxis: { title: 'הפרש באחוזים (נק\')', range: [-45, 85], zeroline: true },
+      yaxis: { autorange: 'reversed' },
+      margin: { t: 10, b: 45, l: 95, r: 20 }
+    };
+    Plotly.newPlot('demo-dag', [trace], layout, { displayModeBar: false });
+  }
+
+  ['st', 'sg'].forEach(id => $(id).addEventListener('input', draw));
+  setTimeout(draw, 400);
+})();
+</script>
+</section>
+<section id="מה-ההדגמה-מראה" class="slide level2">
+<h2>מה ההדגמה מראה</h2>
+<div>
+<ul>
+<li class="fragment"><strong>Confounder:</strong> בלי ריבוד יש קשר חזק. בתוך כל רובד הוא מתאפס. <strong>הריבוד תיקן</strong>.</li>
+<li class="fragment"><strong>Collider:</strong> בלי ריבוד אין קשר. בתוך כל רובד הוא מופיע. <strong>הריבוד הרס</strong>.</li>
+<li class="fragment"><strong>Mediator:</strong> בלי ריבוד רואים את האפקט הכולל. בתוך הרבדים הוא נעלם, כי חסמנו את הנתיב שדרכו האפקט עובר. <strong>גם כאן הריבוד הרס.</strong></li>
+<li class="fragment">שימו לב: <strong>הטבלאות של confounder ושל mediator זהות במספרים.</strong> הנתונים אינם יכולים לומר מה נכון לעשות. <strong>הגרף הוא זה שמחליט.</strong></li>
+</ul>
+</div>
+<div class="callout callout-important callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>הלקח</strong></p>
+</div>
+<div class="callout-content">
+<p>אין כלל טכני “תמיד לרבד” או “אל תרבד”. השאלה היחידה: מה מקומו של Z בגרף ביחס ל-X ול-Y.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ה-cliffhanger-הגרף-אמר-לרבד-לפי-גיל" class="slide level2">
+<h2>ה-cliffhanger: הגרף אמר לרבד לפי גיל</h2>
+<p>הגרף אמר מה לפקח. הוא לא אמר <strong>איך</strong>. בדוגמת הנעל חילקנו את הגיל לשתי קבוצות. אבל גיל הוא משתנה רציף, ובמציאות יש יותר ממבלבל אחד.</p>
+<table>
+<thead>
+<tr class="header">
+<th>מבלבלים</th>
+<th>רמות</th>
+<th>רבדים</th>
+<th>תצפיות ממוצעות לרובד (n=400)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>גיל</td>
+<td>10</td>
+<td>10</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>+ מין</td>
+<td>2</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>+ מעמד סוציו-אקונומי</td>
+<td>5</td>
+<td>100</td>
+<td><strong>4</strong></td>
+</tr>
+<tr class="even">
+<td>+ עוד שלושה משתנים בינריים</td>
+<td>2 × 2 × 2</td>
+<td>800</td>
+<td><strong>0.5</strong></td>
+</tr>
+</tbody>
+</table>
+<div>
+<ul>
+<li class="fragment">חלוקה גסה של גיל משאירה <strong>residual confounding</strong> בתוך הרבדים.</li>
+<li class="fragment">חלוקה עדינה מחלקת את המדגם לרבדים ריקים.</li>
+<li class="fragment">בכל רובד צריך <em>גם</em> ילדים עם נעל גדולה <em>וגם</em> עם נעל קטנה, אחרת אין מה להשוות.</li>
+</ul>
+</div>
+<div class="callout callout-warning callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>הריבוד קורס</strong></p>
+</div>
+<div class="callout-content">
+<p>הידיעה <strong>מה</strong> לפקח קיימת. חסר כלי שמפקח על כמה מבלבלים, גם רציפים, <strong>בלי לחתוך</strong> את המדגם לרבדים. זו בדיוק השאלה ששבוע 11 פותח בה.</p>
 </div>
 </div>
 </div>
@@ -585,11 +902,11 @@
 <section id="סיכום-w13.v2" class="slide level2">
 <h2>סיכום W13.V2</h2>
 <ul>
-<li>באינטראקציה בין רציפים אין שני קווים אלא <strong>משטח</strong>: השיפוע של <span class="math inline">\(X\)</span> הוא <span class="math inline">\(\beta_1 + \beta_3 W\)</span>, פונקציה ליניארית של המווסת.</li>
-<li><span class="math inline">\(\beta_1\)</span> הוא השיפוע בנקודה <span class="math inline">\(W = 0\)</span> — ולכן מירכוז (W11.V2) קובע מה המקדם בכלל אומר. הוא לא משנה את <span class="math inline">\(\beta_3\)</span> ואת הניבוי.</li>
-<li><strong>Simple slopes</strong> הם דרך לתאר את האינטראקציה בערכים נבחרים של <span class="math inline">\(W\)</span>; הקיום עצמו נבדק ב-<span class="math inline">\(\beta_3\)</span>, לא בהשוואת מובהקויות.</li>
-<li>אינטראקציה דורשת מדגם גדול בהרבה מאפקט ראשי, ובמיוחד כשהמדידה רועשת. חוסר כוח הוא סיבה נפוצה לממצאים לא יציבים.</li>
-<li>לפני שמאמינים לאינטראקציה, בודקים שהיא לא מסתירה אי-ליניאריות.</li>
+<li>גרף (<strong>DAG</strong>) הוא לא-פרמטרי: הוא מקודד מי גורם למי, לא באיזו צורה ובאיזו עוצמה. הוא בא מתאוריה, לא מנתונים.</li>
+<li>שלושה מבנים: <strong>chain</strong> ו-<strong>fork</strong> פתוחים כברירת מחדל וריבוד חוסם אותם. <strong>Collider</strong> סגור כברירת מחדל, וריבוד <strong>פותח</strong> אותו.</li>
+<li><strong>אותה פעולה, תוצאה הפוכה:</strong> ריבוד מסיר קשר מדומה ב-confounding ויוצר אותו ב-collider. לכן החלטה על פיקוח באה מהגרף, לא מהטבלה.</li>
+<li><strong>Backdoor criterion:</strong> חוסמים את כל הנתיבים שנכנסים ל-X, בלי לפתוח collider ובלי לרבד על צאצא של X.</li>
+<li>ריבוד קורס כשהמבלבלים רבים או רציפים. <strong>שבוע 11</strong> נפתח כתשובה לשאלה איך מפקחים בלי לחתוך.</li>
 </ul>
 <div class="footer footer-default">
 

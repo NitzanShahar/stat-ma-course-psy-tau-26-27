@@ -42,7 +42,7 @@ UNIT_COLORS = {
     'ד': ('#6a47a0', '#c3b2de', '#f2edf9'),
     'ה': ('#9b3d55', '#e0b3bd', '#f9ecef'),
 }
-UNIT_SHORT = {'א': 'מהמודל המייצר אל הפרמטר', 'ב': 'פאקטוריאלי', 'ג': 'הסקה', 'ד': 'רציפים', 'ה': 'הרחבות'}
+UNIT_SHORT = {'א': 'מהמודל המייצר אל הפרמטר', 'ב': 'פאקטוריאלי', 'ג': 'רציפים', 'ד': 'הסקה', 'ה': 'הרחבות'}
 DAYS = ['שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת', 'ראשון']  # date.weekday(): Monday = 0
 MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר']
 NEVER_KINDS = {'M'}  # 'הודעת וואטסאפ לסטודנטים' — never on any version of the site
@@ -65,9 +65,9 @@ UNIT_ICONS = {
     'א': _UI.format('<path d="M17 11c-2.6-3.6-4.6-5.4-7-5.4a5.4 5.4 0 0 0 0 10.8c2.4 0 4.4-1.8 7-5.4s4.6-5.4 7-5.4a5.4 5.4 0 0 1 0 10.8c-2.4 0-4.4-1.8-7-5.4z"/>'),
     'ב': _UI.format('<path d="M5 20h24"/><path d="M11 4v3M11 14v3M8.5 4h5M8.5 17h5"/><rect x="7.5" y="7" width="7" height="7" rx=".6"/><path d="M7.5 10.5h7"/>'
                     '<path d="M23 2v2.5M23 10v3M20.5 2h5M20.5 13h5"/><rect x="19.5" y="4.5" width="7" height="5.5" rx=".6"/><path d="M19.5 7h7"/>'),
-    'ג': _UI.format('<circle cx="17" cy="4.5" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><circle cx="27.5" cy="17" r="2.6"/>'
+    'ד': _UI.format('<circle cx="17" cy="4.5" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><circle cx="27.5" cy="17" r="2.6"/>'
                     '<path d="M15.3 6.5l-6.4 7.6M18.7 6.5l6.4 7.6M9.4 17h14.6M21.9 15.3l2.1 1.7-2.1 1.7M7.6 11.6l1.3 2.5 2.6-1M24.9 11.3l.2 2.8-2.7.6"/>'),
-    'ד': _UI.format('<path d="M6 2v18h24"/><g fill="currentColor" stroke="none"><circle cx="10" cy="16" r="1.2"/><circle cx="13" cy="13.5" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="20" cy="11.5" r="1.2"/><circle cx="22.5" cy="7.5" r="1.2"/><circle cx="25.5" cy="6" r="1.2"/><circle cx="27" cy="8.5" r="1.2"/></g>'),
+    'ג': _UI.format('<path d="M6 2v18h24"/><g fill="currentColor" stroke="none"><circle cx="10" cy="16" r="1.2"/><circle cx="13" cy="13.5" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="20" cy="11.5" r="1.2"/><circle cx="22.5" cy="7.5" r="1.2"/><circle cx="25.5" cy="6" r="1.2"/><circle cx="27" cy="8.5" r="1.2"/></g>'),
     'ה': _UI.format('<path d="M3.0 18.95L3.5 18.94 4.0 18.93 4.5 18.91 5.0 18.89 5.5 18.87 6.0 18.84 6.5 18.80 7.0 18.76 7.5 18.70 8.0 18.63 8.5 18.55 9.0 18.45 9.5 18.33 10.0 18.18 10.5 18.00 11.0 17.79 11.5 17.53 12.0 17.23 12.5 16.87 13.0 16.46 13.5 15.98 14.0 15.44 14.5 14.83 15.0 14.15 15.5 13.42 16.0 12.64 16.5 11.83 17.0 11.00 17.5 10.17 18.0 9.36 18.5 8.58 19.0 7.85 19.5 7.17 20.0 6.56 20.5 6.02 21.0 5.54 21.5 5.13 22.0 4.77 22.5 4.47 23.0 4.21 23.5 4.00 24.0 3.82 24.5 3.67 25.0 3.55 25.5 3.45 26.0 3.37 26.5 3.30 27.0 3.24 27.5 3.20 28.0 3.16 28.5 3.13 29.0 3.11 29.5 3.09 30.0 3.07 30.5 3.06 31.0 3.05"/><g fill="currentColor" stroke="none"><circle cx="4" cy="21" r="1"/><circle cx="7.5" cy="21" r="1"/><circle cx="11" cy="21" r="1"/><circle cx="14.5" cy="21" r="1"/><circle cx="19.5" cy="1" r="1"/><circle cx="23" cy="1" r="1"/><circle cx="26.5" cy="1" r="1"/><circle cx="30" cy="1" r="1"/></g>'),
 }
 CHEV_BACK = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>'
@@ -554,7 +554,8 @@ class Site:
                 pdf = self.deck_pdf(it['code'])
         elif it.get('link'):
             folder = 'files/' + it['code'].replace('.', '_')
-            link = self.copy_file(it['link'], folder)
+            # an external link (e.g. the class survey form) is kept as it is
+            link = it['link'] if re.match(r'https?://', it['link']) else self.copy_file(it['link'], folder)
             icon = ICON_VIDEO if it['link'].lower().endswith('.mp4') else {'K': ICON_HAND, 'H': ICON_READ, 'R': ICON_READ, 'B': ICON_PENCIL}.get(k0, ICON_DOC)
         if not sub:
             sub = rest

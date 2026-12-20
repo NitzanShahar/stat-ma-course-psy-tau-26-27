@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W12.V2 — סטנדרטיזציה, מירכוז ונרמול</title>
+  <title>W12.V2 — מטא-אנליזה: מהמחקר הבודד לאומדן המשותף</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -325,27 +325,102 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W12.V2 — סטנדרטיזציה, מירכוז ונרמול</h1>
-  <p class="subtitle">איפה שמים את האפס, באילו יחידות מודדים, ומה נשאר זהה</p>
+  <h1 class="title">W12.V2 — מטא-אנליזה: מהמחקר הבודד לאומדן המשותף</h1>
+  <p class="subtitle">גודל אפקט סטנדרטי, שקלול לפי דיוק, והטרוגניות בין מחקרים</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>להבין מה עושה <strong>centering</strong> (מירכוז): מזיז את ראשית הצירים, משנה את ה-intercept ולא את השיפוע.</li>
-<li>להבין מה עושה <strong>z-scoring</strong> (תקנון): משנה גם את יחידות השיפוע והופך אותו ל-<strong>standardized coefficient</strong>.</li>
-<li>לדעת מתי כל אחד מהם מועיל ומתי מזיק.</li>
-<li>להבין למה <strong>מירכוז לפני interaction</strong> הוא כמעט חובה, ולחבר זאת לשבוע 7.</li>
-<li>לא לקרוא מקדמים סטנדרטיים כגדלי אפקט בין מדגמים שונים.</li>
+<li>להבין למה צריך <strong>standardized effect size</strong> (Cohen’s d, Hedges’ g) כדי לאחד מחקרים עם סולמות שונים.</li>
+<li>להבין ששונות הדגימה של גודל האפקט תלויה בגודל המדגם, ולכן מחקרים שונים מדויקים במידה שונה.</li>
+<li>לגזור את <strong>inverse-variance weighting</strong> מה-likelihood, ולראות למה דיוק הוא אינפורמציה.</li>
+<li>להבחין בין <strong>fixed effect</strong> ל-<strong>random effects</strong>, ולקרוא <strong>heterogeneity</strong> (<span class="math inline">\(\tau^2\)</span>, <span class="math inline">\(I^2\)</span>).</li>
+<li>לקרוא <strong>forest plot</strong>: ריבועים, קווי רווח סמך ומעוין.</li>
 </ul>
 </section>
-<section id="שתי-שאלות-שרגרסיה-רציפה-מכריחה-לשאול" class="slide level2">
-<h2>שתי שאלות שרגרסיה רציפה מכריחה לשאול</h2>
-<p>במשתנה דמה לא הייתה ברירה: האפס היה קבוצת הייחוס והיחידה הייתה “מעבר בין קבוצות”. ב-X רציף שתי ההחלטות הן שלנו.</p>
+<section id="הבעיה-מחקרים-שונים-סולמות-שונים" class="slide level2">
+<h2>הבעיה: מחקרים שונים, סולמות שונים</h2>
+<p>שלושה מחקרים בודקים את אותה התערבות. הראשון מודד חרדה ב-0-63, השני ב-0-21, השלישי בשאלון של 1-5.</p>
 <div>
 <ul>
-<li class="fragment"><strong>איפה האפס?</strong> <span class="math inline">\(\beta_0\)</span> הוא הערך המנובא כש-<span class="math inline">\(X = 0\)</span>. אבל גיל 0, IQ 0 ושעות שינה 0 לא קיימים במדגם. ה-intercept הופך להארכה של הקו אל מקום שאין בו נתונים.</li>
-<li class="fragment"><strong>מה היחידה?</strong> אותו קשר בדיוק נותן שיפוע של 0.5 לשנה או 0.04 לחודש. המספר תלוי ביחידה שבחרנו.</li>
+<li class="fragment">הפרש של 5 נקודות במחקר הראשון ושל 2 נקודות בשני אינם ניתנים להשוואה או לחיבור.</li>
+<li class="fragment">הפתרון: להביע את ההפרש ביחידות של <strong>סטיית התקן</strong>, כלומר בלי יחידות.</li>
+<li class="fragment">כך מקבלים גודל אפקט (<strong>effect size</strong>) שאפשר לשים על אותו ציר.</li>
+</ul>
+</div>
+</section>
+<section id="cohens-d-ו-hedges-g" class="slide level2">
+<h2>Cohen’s d ו-Hedges’ g</h2>
+<p><span class="math display">\[d = \frac{\bar X_1 - \bar X_2}{s_p}, \qquad s_p = \sqrt{\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}}\]</span></p>
+<p><span class="math inline">\(d\)</span> הוא ההפרש בין הממוצעים ביחידות של סטיית התקן המשותפת. ב-<strong>Hedges’ g</strong> מתקנים הטיה קטנה במדגמים קטנים:</p>
+<p><span class="math display">\[g = J \cdot d, \qquad J \approx 1 - \frac{3}{4(n_1+n_2) - 9}\]</span></p>
+<div class="callout callout-note callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>בפועל</strong></p>
+</div>
+<div class="callout-content">
+<p>עבור <span class="math inline">\(n\)</span> גדול <span class="math inline">\(J \approx 1\)</span> ו-<span class="math inline">\(g \approx d\)</span>. בקורס נשתמש ב-<span class="math inline">\(g\)</span> כברירת מחדל, ו”גודל האפקט” יתייחס ל-<span class="math inline">\(g\)</span> אלא אם נאמר אחרת.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="שונות-הדגימה-של-גודל-האפקט" class="slide level2">
+<h2>שונות הדגימה של גודל האפקט</h2>
+<p>גודל האפקט שמחקר מדווח הוא <strong>אומדן</strong>, ולכן יש לו שגיאת דגימה. עבור שתי קבוצות בגודל <span class="math inline">\(n_1, n_2\)</span>:</p>
+<p><span class="math display">\[v = \widehat{\text{Var}}(d) \approx \frac{n_1+n_2}{n_1 n_2} + \frac{d^2}{2(n_1+n_2)}\]</span></p>
+<div>
+<ul>
+<li class="fragment">המחובר הראשון דומיננטי: השונות <strong>יורדת בערך כ-<span class="math inline">\(1/n\)</span></strong>.</li>
+<li class="fragment">מחקר עם 200 נבדקים בכל קבוצה מדויק פי עשרה ממחקר עם 20 בכל קבוצה, במונחי שונות.</li>
+<li class="fragment">זו התפלגות הדגימה מיחידה א, רק שהאומדן כאן הוא גודל אפקט ולא ממוצע.</li>
+</ul>
+</div>
+</section>
+<section id="inverse-variance-weighting-דיוק-הוא-אינפורמציה" class="slide level2">
+<h2>Inverse-variance weighting: דיוק הוא אינפורמציה</h2>
+<p>כל מחקר <span class="math inline">\(i\)</span> נותן אומדן <span class="math inline">\(y_i\)</span> עם שונות ידועה בקירוב <span class="math inline">\(v_i\)</span>. אם כולם מודדים אותו אפקט <span class="math inline">\(\theta\)</span>, ה-likelihood של <span class="math inline">\(\theta\)</span> (כמו ב-likelihood של ממוצע נורמלי מיחידה א):</p>
+<p><span class="math display">\[\log L(\theta) = -\sum_{i=1}^{k} \frac{(y_i-\theta)^2}{2 v_i} + \text{const}\]</span></p>
+<p>גוזרים ומשווים לאפס:</p>
+<p><span class="math display">\[\hat\theta = \frac{\sum w_i\, y_i}{\sum w_i}, \qquad w_i = \frac{1}{v_i}, \qquad \text{Var}(\hat\theta) = \frac{1}{\sum w_i}\]</span></p>
+<div>
+<ul>
+<li class="fragment"><strong>אומדן ה-ML הוא ממוצע משוקלל</strong>, והמשקל של כל מחקר הוא <strong>הדיוק</strong> שלו (<span class="math inline">\(1/v_i\)</span>).</li>
+<li class="fragment">מחקר גדול, עם שונות קטנה, מקבל משקל גדול. זו לא החלטה שרירותית אלא תוצאה ישירה של ה-likelihood.</li>
+<li class="fragment">הדיוקים <strong>מצטברים</strong>: <span class="math inline">\(\text{Var}(\hat\theta) = 1/\sum w_i\)</span>. כל מחקר מוסיף אינפורמציה.</li>
+<li class="fragment">עם prior שטוח, ה-posterior הוא בדיוק ה-likelihood, אז אותם מספרים מתקבלים גם בגישה הבייסיאנית.</li>
+</ul>
+</div>
+</section>
+<section id="fixed-effect-מול-random-effects" class="slide level2">
+<h2>Fixed effect מול random effects</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="fixed-effect">Fixed effect</h3>
+<p><span class="math display">\[y_i = \theta + \epsilon_i, \quad \epsilon_i \sim N(0, v_i)\]</span></p>
+<ul>
+<li><strong>אפקט אמיתי אחד</strong> משותף לכל המחקרים.</li>
+<li>ההבדלים בין המחקרים נובעים רק משגיאת דגימה.</li>
+<li>המשקל: <span class="math inline">\(w_i = 1/v_i\)</span>.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="random-effects">Random effects</h3>
+<p><span class="math display">\[y_i = \theta_i + \epsilon_i, \quad \theta_i \sim N(\mu, \tau^2)\]</span></p>
+<ul>
+<li>לכל מחקר אפקט אמיתי משלו, מתוך <strong>התפלגות של אפקטים אמיתיים</strong>.</li>
+<li><span class="math inline">\(\mu\)</span> הוא ממוצע ההתפלגות ו-<span class="math inline">\(\tau^2\)</span> הפיזור שלה.</li>
+<li>המשקל: <span class="math inline">\(w_i^* = 1/(v_i + \tau^2)\)</span>.</li>
+</ul>
+</div>
+</div>
+<div>
+<ul>
+<li class="fragment">כש-<span class="math inline">\(\tau^2\)</span> גדל, המשקלות <strong>מתקרבים זה לזה</strong>: מחקר גדול מאבד את הדומיננטיות שלו, כי גם הוא מודד אפקט אמיתי מקומי.</li>
+<li class="fragment">רווח הסמך של האומדן המשותף <strong>מתרחב</strong>.</li>
 </ul>
 </div>
 <div class="callout callout-note callout-captioned callout-style-default">
@@ -354,191 +429,221 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>הרעיון המרכזי</strong></p>
+<p><strong>נחזור לזה</strong></p>
 </div>
 <div class="callout-content">
-<p>שני התיקונים הם <strong>טרנספורמציות ליניאריות של X</strong>. הם לא משנים את הקו, את ה-residuals או את הניבויים. הם משנים רק <strong>על איזו שאלה כל מקדם עונה</strong>.</p>
+<p>random effects הוא בעצם <strong>מודל היררכי</strong>: מחקרים בתוך התפלגות. נפגוש אותו שוב, בצורה מלאה, בשבוע 13.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="centering-להזיז-את-האפס" class="slide level2">
-<h2>Centering: להזיז את האפס</h2>
-<p><span class="math display">\[X^{c}_i = X_i - c \qquad (\text{בדרך כלל } c = \bar{X})\]</span></p>
-<p>נציב <span class="math inline">\(X_i = X_i^c + c\)</span> במשוואה המקורית:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 (X_i^c + c) + \epsilon_i = \underbrace{(\beta_0 + \beta_1 c)}_{\beta_0^{c}} + \beta_1 X_i^c + \epsilon_i\]</span></p>
+<section id="heterogeneity-כמה-המחקרים-באמת-שונים" class="slide level2">
+<h2>Heterogeneity: כמה המחקרים באמת שונים</h2>
 <div>
 <ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> <strong>לא משתנה</strong>: אותו קו, אותו שיפוע.</li>
-<li class="fragment"><span class="math inline">\(\beta_0^c = \beta_0 + \beta_1 c\)</span> משתנה: זה הערך המנובא ב-<span class="math inline">\(X = c\)</span>. כשמרכזים סביב הממוצע, <span class="math inline">\(\beta_0^c = \bar{y}\)</span>, כלומר <strong>הניחוש הטוב ביותר לנבדק ממוצע</strong>.</li>
-<li class="fragment">ההתאמה של המודל זהה: אותם residuals, אותו <span class="math inline">\(R^2\)</span>.</li>
+<li class="fragment"><strong><span class="math inline">\(Q\)</span></strong> מודד את הפיזור של האומדנים סביב האומדן המשותף, ממושקל בדיוקים. תחת אפקט אחד משותף, <span class="math inline">\(E[Q] = k-1\)</span>.</li>
+<li class="fragment"><strong><span class="math inline">\(\tau^2\)</span></strong> היא שונות האפקטים האמיתיים בין המחקרים. <span class="math inline">\(\tau\)</span> נמדד באותן יחידות כמו גודל האפקט, ולכן קל לפרש: <span class="math inline">\(\tau = 0.2\)</span> עם <span class="math inline">\(\mu = 0.4\)</span> אומר שהאפקטים האמיתיים נעים בערך בין 0 ל-0.8.</li>
+<li class="fragment"><strong><span class="math inline">\(I^2\)</span></strong> הוא החלק בפיזור הנצפה שאינו נובע משגיאת דגימה:</li>
 </ul>
 </div>
-</section>
-<section id="z-scoring-להזיז-את-האפס-ולשנות-את-היחידה" class="slide level2">
-<h2>Z-scoring: להזיז את האפס ולשנות את היחידה</h2>
-<p><span class="math display">\[z_i = \frac{X_i - \bar{X}}{s_X} \qquad\Longrightarrow\qquad \beta_1^{z} = \beta_1 \cdot s_X\]</span></p>
-<div>
-<ul>
-<li class="fragment">השיפוע עכשיו הוא: <strong>בכמה יחידות Y משתנה הערך המנובא כש-X עולה בסטיית תקן אחת</strong>.</li>
-<li class="fragment">אם גם Y עובר תקנון, מקבלים <strong>standardized coefficient</strong>:</li>
-</ul>
-<p><span class="math display">\[\beta^{std} = \beta_1 \cdot \frac{s_X}{s_Y}\]</span></p>
-<ul>
-<li class="fragment">ברגרסיה עם מנבא יחיד, <span class="math inline">\(\beta^{std} = r\)</span>. זה החיבור למצגת הקודמת: <span class="math inline">\(r\)</span> הוא השיפוע כששני הצירים מתוקננים.</li>
-<li class="fragment">ברגרסיה מרובה <span class="math inline">\(\beta^{std}\)</span> <strong>אינו</strong> <span class="math inline">\(r\)</span>, כי מפקחים על משתנים נוספים.</li>
-</ul>
+<p><span class="math display">\[I^2 = \max\left(0,\; \frac{Q-(k-1)}{Q}\right)\]</span></p>
+<div class="callout callout-warning callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>זהירות עם <span class="math inline">\(I^2\)</span></strong></p>
+</div>
+<div class="callout-content">
+<p><span class="math inline">\(I^2\)</span> תלוי בדיוק של המחקרים, לא רק ב-<span class="math inline">\(\tau\)</span>. עם מחקרים גדולים מאוד אפילו <span class="math inline">\(\tau\)</span> קטן נותן <span class="math inline">\(I^2\)</span> גבוה, ועם מחקרים קטנים <span class="math inline">\(I^2\)</span> נמוך גם כש-<span class="math inline">\(\tau\)</span> גדול. מדווחים גם <span class="math inline">\(\tau\)</span>, ובאופן אידיאלי גם <strong>prediction interval</strong>: הטווח שבו צפוי האפקט האמיתי של מחקר חדש.</p>
+</div>
+</div>
 </div>
 </section>
-<section id="מתי-זה-מועיל-ומתי-מזיק" class="slide level2">
-<h2>מתי זה מועיל ומתי מזיק</h2>
+<section id="איך-קוראים-forest-plot" class="slide level2">
+<h2>איך קוראים forest plot</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="מועיל">מועיל</h3>
 <ul>
-<li><strong>ה-intercept מקבל פירוש</strong>: ניבוי לאדם ממוצע במקום לאדם שלא קיים.</li>
-<li><strong>prior אחיד על כל המקדמים</strong>: ב-posterior קל יותר להצדיק prior כמו Normal(0, 1) כשכל המנבאים באותה סקאלה.</li>
-<li><strong>מנבאים ביחידות שונות</strong> נראים על אותו ציר. בזהירות, ראו בהמשך.</li>
+<li><strong>שורה = מחקר.</strong> הנקודה היא האומדן <span class="math inline">\(y_i\)</span>.</li>
+<li><strong>הקו האופקי</strong> הוא רווח הסמך של המחקר.</li>
+<li><strong>גודל הריבוע</strong> מייצג את המשקל: מחקר גדול, ריבוע גדול.</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h3 id="מזיק">מזיק</h3>
 <ul>
-<li><strong>מאבדים יחידות טבעיות</strong>: “נקודה לכל שעת שינה” ניתן לתקשר, “0.3 סטיות תקן” הרבה פחות.</li>
-<li><strong>z של משתנה דמה</strong> אינו הפרש בין קבוצות אלא “לכל סטיית תקן של הדמה”, מספר שאף אחד לא יודע לפרש.</li>
-<li><strong>המקדם תלוי במדגם</strong>: סטיית התקן משתנה ממדגם למדגם, ראו שקף אזהרה.</li>
+<li><strong>הקו האנכי</strong> הוא אפקט אפס (no effect).</li>
+<li><strong>המעוין בתחתית</strong> הוא האומדן המשותף. מרכזו הוא האומדן, <strong>רוחבו</strong> הוא רווח הסמך.</li>
+<li>מעוין שאינו חוצה את קו האפס: האפקט המשותף שונה מאפס.</li>
 </ul>
+</div>
+</div>
+<div class="callout callout-tip callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>שלוש שאלות לכל forest plot</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li>האם רווחי הסמך של המחקרים חופפים זה לזה ולמעוין? (רמז להטרוגניות)</li>
+<li>אילו מחקרים גדולים ואילו קטנים, והאם התוצאה נשענת על מחקר אחד?</li>
+<li>האם המעוין רחב? (כמה אינפורמציה יש בסך הכל)</li>
+</ol>
+</div>
 </div>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-מה-זז-ומה-נשאר" class="slide level2">
-<h2>הדגמה אינטראקטיבית: מה זז ומה נשאר</h2>
+<section id="הדגמה-forest-plot-אינטראקטיבי" class="slide level2">
+<h2>הדגמה: forest plot אינטראקטיבי</h2>
 <div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:6px; font-size:0.85em;">
-    <label><input type="radio" name="mode_v2" value="A" checked=""> אותם נתונים, טרנספורמציה של X</label>
-    <label><input type="radio" name="mode_v2" value="B"> מדגם אחר, אותו קו אמיתי (טווח X שונה)</label>
+  <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-bottom:6px; font-size:0.78em;">
+    <label>מספר מחקרים: <b id="fk_v">10</b>
+      <input type="range" id="fk" min="3" max="20" step="1" value="10"></label>
+    <label>n מינימלי לקבוצה: <b id="fnmin_v">20</b>
+      <input type="range" id="fnmin" min="10" max="300" step="10" value="20"></label>
+    <label>n מקסימלי לקבוצה: <b id="fnmax_v">200</b>
+      <input type="range" id="fnmax" min="10" max="500" step="10" value="200"></label>
+    <label>הטרוגניות τ: <b id="ftau_v">0.20</b>
+      <input type="range" id="ftau" min="0" max="0.8" step="0.05" value="0.2"></label>
   </div>
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label><span id="mlabel_v2">מרכז ה-X החדש</span>: <b id="mval_v2">40</b>
-      <input type="range" id="m_v2" min="-20" max="80" step="1" value="40"></label>
-    <label><span id="slabel_v2">סטיית התקן החדשה של X</span>: <b id="sval_v2">10.0</b>
-      <input type="range" id="s_v2" min="1" max="20" step="0.5" value="10"></label>
+  <div style="font-size:0.78em; margin-bottom:4px;">
+    ריבועים לפי משקל:
+    <label><input type="radio" name="fwm" value="fixed"> fixed effect</label>
+    <label><input type="radio" name="fwm" value="random" checked=""> random effects</label>
+    &nbsp;·&nbsp; האפקט הממוצע האמיתי μ = 0.40 (קו ירוק מקווקו)
   </div>
-  <div id="presets_v2" style="display:flex; gap:8px; margin-bottom:6px; font-size:0.85em;">
-    <button id="p_raw_v2" style="padding:3px 10px;">גולמי</button>
-    <button id="p_cen_v2" style="padding:3px 10px;">מירכוז</button>
-    <button id="p_z_v2" style="padding:3px 10px;">תקנון (z)</button>
-  </div>
-  <div id="demo-std2" style="width:100%; height:320px;"></div>
-  <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
-    <div id="c0_v2" style="flex:1 1 150px; text-align:center; padding:8px; border-radius:6px; font-weight:bold;"></div>
-    <div id="c1_v2" style="flex:1 1 150px; text-align:center; padding:8px; border-radius:6px; font-weight:bold;"></div>
-    <div id="c2_v2" style="flex:1 1 150px; text-align:center; padding:8px; border-radius:6px; font-weight:bold;"></div>
-  </div>
-  <div style="font-size:0.75em; color:#666; margin-top:4px;">הרעש בהדגמה מכוון כך שאינו מתואם ל-X, כדי שהמקדמים יתאימו בדיוק לחישוב ולא יתערבבו בתנודות מדגם. הצבע הכחול מציין ערך זהה לנקודת ההתחלה (גולמי, מרכז 40, סטיית תקן 10), והאדום ערך ששונה.</div>
+  <div id="demo-forest" style="width:100%; height:440px;"></div>
+  <div id="forest_out" style="text-align:center; font-weight:bold; font-size:0.85em; padding:8px; border-radius:6px; margin-top:6px;"></div>
 </div>
 <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
 <script>
 (function() {
-  const n = 80, M0 = 40, S0 = 10;
+  function g(id) { return document.getElementById(id); }
+  function mulberry32(a) {
+    return function() {
+      var t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(20260930);
   function randn() {
     let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
+    while (u === 0) u = rng();
+    while (v === 0) v = rng();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-  // בסיס: zx מתוקנן בדיוק (ממוצע 0, סטיית תקן 1), ורעש e ללא מתאם ל-zx, סטיית תקן 5
-  let zx = [], e = [];
-  for (let i = 0; i < n; i++) { zx.push(randn()); e.push(randn()); }
-  let mz = zx.reduce((a, b) => a + b, 0) / n;
-  zx = zx.map(v => v - mz);
-  let sz = Math.sqrt(zx.reduce((a, b) => a + b * b, 0) / n);
-  zx = zx.map(v => v / sz);
-  let me = e.reduce((a, b) => a + b, 0) / n;
-  e = e.map(v => v - me);
-  let c = e.reduce((a, b, i) => a + b * zx[i], 0) / n;
-  e = e.map((v, i) => v - c * zx[i]);
-  let se = Math.sqrt(e.reduce((a, b) => a + b * b, 0) / n);
-  e = e.map(v => 5 * v / se);
+  // הגרלה אחת קבועה: הסליידרים משנים רק את הפרמטרים, כך שהמחקרים "זזים" בצורה רציפה
+  const KMAX = 20, MU = 0.4;
+  const Z = [], E = [], U = [];
+  for (let i = 0; i < KMAX; i++) { Z.push(randn()); E.push(randn()); U.push(rng()); }
 
-  function build(mode, m, s) {
-    const x = [], y = [];
-    for (let i = 0; i < n; i++) {
-      const xi = m + s * zx[i];
-      x.push(xi);
-      // A: Y קבוע (50 + 5*zx + e). B: הקו האמיתי הוא y = 30 + 0.5*x + e
-      y.push(mode === 'A' ? 50 + 5 * zx[i] + e[i] : 30 + 0.5 * xi + e[i]);
-    }
-    return { x: x, y: y };
+  function diamond(lo, est, hi, yc) {
+    return { x: [lo, est, hi, est, lo], y: [yc, yc + 0.4, yc, yc - 0.4, yc] };
   }
-  function fit(d) {
-    let mx = 0, my = 0;
-    for (let i = 0; i < n; i++) { mx += d.x[i]; my += d.y[i]; }
-    mx /= n; my /= n;
-    let sxy = 0, sxx = 0, syy = 0;
-    for (let i = 0; i < n; i++) {
-      sxy += (d.x[i] - mx) * (d.y[i] - my);
-      sxx += (d.x[i] - mx) * (d.x[i] - mx);
-      syy += (d.y[i] - my) * (d.y[i] - my);
-    }
-    const b1 = sxy / sxx;
-    return { b0: my - b1 * mx, b1: b1, r: sxy / Math.sqrt(sxx * syy) };
-  }
-  function mode() { return document.querySelector('input[name="mode_v2"]:checked').value; }
-  function badge(id, title, val, base) {
-    const el = document.getElementById(id);
-    const same = Math.abs(val - base) < 0.005;
-    el.innerHTML = title + ': ' + val.toFixed(2) + '<br><span style="font-size:0.8em;">' + (same ? 'ללא שינוי' : 'השתנה (בסיס ' + base.toFixed(2) + ')') + '</span>';
-    el.style.background = same ? '#eef5fa' : '#fdecea';
-    el.style.color = same ? '#185fa5' : '#a32d2d';
-  }
+
   function draw() {
-    const md = mode();
-    const m = parseFloat(document.getElementById('m_v2').value);
-    const s = parseFloat(document.getElementById('s_v2').value);
-    document.getElementById('mval_v2').textContent = m.toFixed(0);
-    document.getElementById('sval_v2').textContent = s.toFixed(1);
-    document.getElementById('mlabel_v2').textContent = md === 'A' ? 'מרכז ה-X החדש' : 'מרכז ה-X במדגם';
-    document.getElementById('slabel_v2').textContent = md === 'A' ? 'סטיית התקן החדשה של X' : 'סטיית התקן של X במדגם';
-    document.getElementById('presets_v2').style.display = md === 'A' ? 'flex' : 'none';
+    const k = parseInt(g('fk').value);
+    const nmin = parseInt(g('fnmin').value);
+    const nmax = Math.max(nmin, parseInt(g('fnmax').value));
+    const tau = parseFloat(g('ftau').value);
+    g('fk_v').textContent = k;
+    g('fnmin_v').textContent = nmin;
+    g('fnmax_v').textContent = nmax;
+    g('ftau_v').textContent = tau.toFixed(2);
+    const model = document.querySelector('input[name="fwm"]:checked').value;
 
-    const d = build(md, m, s), f = fit(d);
-    const base = fit(build(md, M0, S0));
+    // סימולציה של k מחקרים
+    const y = [], v = [], n = [];
+    for (let i = 0; i < k; i++) {
+      const ni = Math.round(nmin + U[i] * (nmax - nmin));
+      const theta = MU + tau * Z[i];
+      const vgen = 2 / ni + theta * theta / (4 * ni);
+      const d = theta + Math.sqrt(vgen) * E[i];
+      const J = 1 - 3 / (8 * ni - 9);
+      const gi = J * d;
+      const vi = J * J * (2 / ni + d * d / (4 * ni));
+      y.push(gi); v.push(vi); n.push(ni);
+    }
 
-    const xmin = Math.min.apply(null, d.x), xmax = Math.max.apply(null, d.x);
-    const xlo = Math.min(0, xmin), xhi = Math.max(0, xmax);
-    const xpad = 0.08 * (xhi - xlo);
-    const ymin = Math.min.apply(null, d.y), ymax = Math.max.apply(null, d.y);
-    const span = ymax - ymin;
-    let ylo = ymin, yhi = ymax;
-    if (f.b0 > ymin - span && f.b0 < ymax + span) { ylo = Math.min(ylo, f.b0); yhi = Math.max(yhi, f.b0); }
-    const ypad = 0.1 * (yhi - ylo);
-    const X0 = xlo - xpad, X1 = xhi + xpad;
+    // fixed effect
+    const w = v.map(x => 1 / x);
+    const sw = w.reduce((a, b) => a + b, 0);
+    const fe = w.reduce((a, wi, i) => a + wi * y[i], 0) / sw;
+    const seFE = 1 / Math.sqrt(sw);
+    // heterogeneity (DerSimonian-Laird)
+    const Q = w.reduce((a, wi, i) => a + wi * Math.pow(y[i] - fe, 2), 0);
+    const df = k - 1;
+    const C = sw - w.reduce((a, wi) => a + wi * wi, 0) / sw;
+    const tau2 = Math.max(0, (Q - df) / C);
+    const I2 = Q > 0 ? Math.max(0, (Q - df) / Q) : 0;
+    // random effects
+    const wr = v.map(x => 1 / (x + tau2));
+    const swr = wr.reduce((a, b) => a + b, 0);
+    const re = wr.reduce((a, wi, i) => a + wi * y[i], 0) / swr;
+    const seRE = 1 / Math.sqrt(swr);
 
-    Plotly.newPlot('demo-std2', [
-      { x: d.x, y: d.y, mode: 'markers', marker: { color: '#2980b9', size: 7, opacity: 0.75 }, showlegend: false },
-      { x: [X0, X1], y: [f.b0 + f.b1 * X0, f.b0 + f.b1 * X1], mode: 'lines', line: { color: '#c0392b', width: 3 }, showlegend: false },
-      { x: [0], y: [f.b0], mode: 'markers+text', text: ['β0'], textposition: 'top right',
-        marker: { color: '#27ae60', size: 12, symbol: 'diamond' }, showlegend: false }
-    ], {
-      xaxis: { title: 'X', range: [X0, X1], zeroline: true, zerolinecolor: '#27ae60', zerolinewidth: 2 },
-      yaxis: { title: 'Y', range: [ylo - ypad, yhi + ypad] },
-      margin: { t: 15, b: 45, l: 50, r: 15 }
-    }, { displayModeBar: false });
+    const ws = model === 'fixed' ? w : wr;
+    const sws = model === 'fixed' ? sw : swr;
+    const wmax = Math.max.apply(null, ws);
 
-    badge('c0_v2', 'β0 (intercept)', f.b0, base.b0);
-    badge('c1_v2', 'β1 (slope)', f.b1, base.b1);
-    badge('c2_v2', 'β1 מתוקנן (= r)', f.r, base.r);
+    const ypos = [], lo = [], hi = [], sizes = [], ticktext = [];
+    for (let i = 0; i < k; i++) {
+      const yp = k - i;
+      const se = Math.sqrt(v[i]);
+      ypos.push(yp);
+      lo.push(y[i] - 1.96 * se);
+      hi.push(y[i] + 1.96 * se);
+      sizes.push(5 + 24 * Math.sqrt(ws[i] / wmax));
+      ticktext.push('Study ' + (i + 1) + ' (n=' + n[i] + ', ' + (100 * ws[i] / sws).toFixed(0) + '%)');
+    }
+
+    const studies = {
+      x: y, y: ypos, mode: 'markers', type: 'scatter',
+      marker: { symbol: 'square', size: sizes, color: '#2980b9' },
+      error_x: { type: 'data', symmetric: false,
+                 array: hi.map((h, i) => h - y[i]), arrayminus: y.map((yy, i) => yy - lo[i]),
+                 color: '#2980b9', thickness: 1.5, width: 3 },
+      hovertemplate: 'g = %{x:.2f}<extra></extra>', showlegend: false
+    };
+    const dFE = diamond(fe - 1.96 * seFE, fe, fe + 1.96 * seFE, -0.6);
+    const dRE = diamond(re - 1.96 * seRE, re, re + 1.96 * seRE, -1.8);
+    const trFE = { x: dFE.x, y: dFE.y, mode: 'lines', fill: 'toself', fillcolor: 'rgba(230,126,34,0.75)',
+                   line: { color: '#a1690a', width: 1 }, hoverinfo: 'skip', showlegend: false };
+    const trRE = { x: dRE.x, y: dRE.y, mode: 'lines', fill: 'toself', fillcolor: 'rgba(192,57,43,0.75)',
+                   line: { color: '#7b241c', width: 1 }, hoverinfo: 'skip', showlegend: false };
+
+    const layout = {
+      xaxis: { title: 'Hedges g', range: [-1.6, 2.4], zeroline: false },
+      yaxis: { range: [-2.6, k + 1], tickvals: ypos.concat([-0.6, -1.8]),
+               ticktext: ticktext.concat(['Fixed effect', 'Random effects']),
+               tickfont: { size: 10 }, showgrid: false, zeroline: false },
+      margin: { t: 10, b: 45, l: 190, r: 20 },
+      shapes: [
+        { type: 'line', x0: 0, x1: 0, y0: -2.6, y1: k + 1, line: { color: '#555', width: 1.5 } },
+        { type: 'line', x0: MU, x1: MU, y0: -2.6, y1: k + 1, line: { color: '#27ae60', width: 2, dash: 'dash' } }
+      ]
+    };
+    g('demo-forest').style.height = Math.max(330, 110 + 16 * (k + 3)) + 'px';
+    Plotly.newPlot('demo-forest', [studies, trFE, trRE], layout, { displayModeBar: false });
+
+    const el = g('forest_out');
+    el.textContent =
+      'Fixed: ' + fe.toFixed(2) + ' [' + (fe - 1.96 * seFE).toFixed(2) + ', ' + (fe + 1.96 * seFE).toFixed(2) + ']' +
+      '  ·  Random: ' + re.toFixed(2) + ' [' + (re - 1.96 * seRE).toFixed(2) + ', ' + (re + 1.96 * seRE).toFixed(2) + ']' +
+      '  ·  Q = ' + Q.toFixed(1) + ' (df = ' + df + ')' +
+      '  ·  I² = ' + (100 * I2).toFixed(0) + '%' +
+      '  ·  τ נאמד = ' + Math.sqrt(tau2).toFixed(2) + ' (אמיתי: ' + tau.toFixed(2) + ')';
+    if (I2 < 0.25) { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
+    else if (I2 < 0.6) { el.style.background = '#fdf3e3'; el.style.color = '#a1690a'; }
+    else { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
   }
-  function setPreset(m, s) {
-    document.getElementById('m_v2').value = m;
-    document.getElementById('s_v2').value = s;
-    draw();
-  }
-  ['m_v2', 's_v2'].forEach(id => document.getElementById(id).addEventListener('input', draw));
-  document.querySelectorAll('input[name="mode_v2"]').forEach(el => el.addEventListener('change', draw));
-  document.getElementById('p_raw_v2').addEventListener('click', function() { setPreset(40, 10); });
-  document.getElementById('p_cen_v2').addEventListener('click', function() { setPreset(0, 10); });
-  document.getElementById('p_z_v2').addEventListener('click', function() { setPreset(0, 1); });
+  ['fk', 'fnmin', 'fnmax', 'ftau'].forEach(id => g(id).addEventListener('input', draw));
+  document.querySelectorAll('input[name="fwm"]').forEach(r => r.addEventListener('change', draw));
   setTimeout(draw, 400);
 })();
 </script>
@@ -547,24 +652,10 @@
 <h2>מה ההדגמה מראה</h2>
 <div>
 <ul>
-<li class="fragment"><strong>מצב “אותם נתונים”:</strong> הזזת המרכז משנה את <span class="math inline">\(\beta_0\)</span> ואת שום דבר אחר. הכפתור “מירכוז” מציב מרכז 0: ה-intercept הופך ל-<span class="math inline">\(\bar{y}\)</span> והשיפוע נשאר 0.5.</li>
-<li class="fragment">הקטנת סטיית התקן של X (טרנספורמציה) <strong>מגדילה</strong> את השיפוע, כי יחידת X קטנה יותר. בכפתור “תקנון” סטיית התקן היא 1 והשיפוע הוא 5: בדיוק <span class="math inline">\(\beta_1 \cdot s_X\)</span>.</li>
-<li class="fragment"><strong><span class="math inline">\(\beta_1\)</span> המתוקנן אינו משתנה אף פעם</strong> תחת טרנספורמציה ליניארית. הוא תמיד <span class="math inline">\(r\)</span>.</li>
-<li class="fragment"><strong>מצב “מדגם אחר”:</strong> כאן הקו האמיתי קבוע. סטיית התקן של X משנה את <span class="math inline">\(\beta_1\)</span> המתוקנן (כלומר <span class="math inline">\(r\)</span>) ולא את השיפוע הגולמי. חכו לשקף האזהרה.</li>
-</ul>
-</div>
-</section>
-<section id="המקרה-החשוב-מירכוז-לפני-interaction" class="slide level2">
-<h2>המקרה החשוב: מירכוז לפני interaction</h2>
-<p>נחזור ליחידה של שבוע 7:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 (X_1 \cdot X_2) + \epsilon_i\]</span></p>
-<p>האפקט של <span class="math inline">\(X_1\)</span> הוא <span class="math inline">\(\beta_1 + \beta_3 X_2\)</span>, כלומר <span class="math inline">\(\beta_1\)</span> הוא האפקט של <span class="math inline">\(X_1\)</span> <strong>כאשר <span class="math inline">\(X_2 = 0\)</span></strong>.</p>
-<div>
-<ul>
-<li class="fragment">בשבוע 7 זה היה טבעי: <span class="math inline">\(X_2 = 0\)</span> הייתה קבוצת הייחוס. ברציף, <span class="math inline">\(X_2 = 0\)</span> הוא לפעמים מקום שאין בו אף אחד. אם <span class="math inline">\(X_2\)</span> הוא גיל, <span class="math inline">\(\beta_1\)</span> הוא האפקט של <span class="math inline">\(X_1\)</span> אצל גיל 0.</li>
-<li class="fragment">מרכזים <span class="math inline">\(X_2\)</span> סביב <span class="math inline">\(c\)</span>: מתקבל <span class="math inline">\(\beta_1^{c} = \beta_1 + \beta_3 c\)</span>, כלומר <strong>האפקט של <span class="math inline">\(X_1\)</span> אצל אדם ממוצע</strong>.</li>
-<li class="fragment"><span class="math inline">\(\beta_3\)</span> ו”ההבדל בין ההבדלים” <strong>לא משתנים</strong>.</li>
-<li class="fragment">גם משתנה דמה כדאי לקודד לפעמים <span class="math inline">\(-\tfrac{1}{2}/+\tfrac{1}{2}\)</span>, וכך האפקט הראשי הוא ממוצע שני האפקטים הפשוטים.</li>
+<li class="fragment"><strong>הגדילו את טווח ה-<span class="math inline">\(n\)</span></strong> (למשל 20 עד 400): המחקרים הגדולים מקבלים ריבועים גדולים ורווחי סמך צרים, והמעוין נצמד אליהם.</li>
+<li class="fragment"><strong>הגדילו את <span class="math inline">\(\tau\)</span> מ-0 ל-0.6</strong>: ה-<span class="math inline">\(I^2\)</span> עולה; ב-random effects הריבועים מתקרבים בגודלם ומעוין ה-random effects <strong>מתרחב</strong> ביחס למעוין ה-fixed, שנשאר צר ומטעה.</li>
+<li class="fragment"><strong>הפחיתו את מספר המחקרים ל-3 עד 5</strong>: האומדן ל-<span class="math inline">\(\tau^2\)</span> עצמו לא יציב. בפועל, כשיש מעט מחקרים אי אפשר להסתמך על האומדן של ההטרוגניות.</li>
+<li class="fragment">כש-<span class="math inline">\(\tau = 0\)</span> שני המעוינים כמעט חופפים, כי שני המודלים מתלכדים.</li>
 </ul>
 </div>
 <div class="callout callout-important callout-captioned callout-style-default">
@@ -573,34 +664,10 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>המודל לא השתנה, השאלה השתנתה</strong></p>
+<p><strong>הנקודה</strong></p>
 </div>
 <div class="callout-content">
-<p>אחרי מירכוז הניבויים, ה-residuals ו-<span class="math inline">\(\beta_3\)</span> זהים. מה שהשתנה הוא הפירוש של האפקטים הראשיים. בלי מירכוז הם עונים על שאלה שאף אחד לא שאל (“מה האפקט אצל בן אדם ב-X2 = 0”), ולכן נעשים חסרי פשר.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="אזהרה-מקדם-סטנדרטי-אינו-גודל-אפקט-בין-מדגמים" class="slide level2">
-<h2>אזהרה: מקדם סטנדרטי אינו גודל אפקט בין מדגמים</h2>
-<p><span class="math display">\[\beta^{std} = \beta_1 \cdot \frac{s_X}{s_Y}\]</span></p>
-<div>
-<ul>
-<li class="fragment">שני מעבדות מוצאות <strong>בדיוק אותו</strong> אפקט אמיתי: 0.5 נקודות לכל שעה.</li>
-<li class="fragment">מעבדה A דגמה מבוגרים בטווח רחב (<span class="math inline">\(s_X = 10\)</span>). מעבדה B דגמה סטודנטים בלבד (<span class="math inline">\(s_X = 3\)</span>), עם אותו רעש.</li>
-<li class="fragment">התוצאה: <span class="math inline">\(r \approx 0.71\)</span> במעבדה A ו-<span class="math inline">\(r \approx 0.29\)</span> במעבדה B. המקדם המתוקנן קטן פי 2.5, והקשר האמיתי לא השתנה.</li>
-</ul>
-</div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הטווח, לא הקשר</strong></p>
-</div>
-<div class="callout-content">
-<p>סטיית התקן של X (ושל Y) נקבעת גם על ידי שיטת הדגימה. השוואת מקדמים סטנדרטיים בין מחקרים מחליפה את ההבדל ביחס בין X ל-Y בהבדל בין האוכלוסיות שנדגמו. כדי להשוות בין מחקרים משווים מקדמים <strong>לא מתוקננים</strong>, ביחידות זהות.</p>
+<p>בחירה ב-fixed effect כשיש הטרוגניות אמיתית מייצרת <strong>ביטחון-יתר</strong>: רווח סמך צר מדי לשאלה “מה האפקט הצפוי במחקר חדש”.</p>
 </div>
 </div>
 </div>
@@ -608,11 +675,11 @@
 <section id="סיכום-w12.v2" class="slide level2">
 <h2>סיכום W12.V2</h2>
 <ul>
-<li><strong>Centering</strong> מזיז את האפס: משנה את ה-intercept ולא את השיפוע. <span class="math inline">\(\beta_0^c = \beta_0 + \beta_1 c\)</span>.</li>
-<li><strong>Z-scoring</strong> משנה גם את היחידה: <span class="math inline">\(\beta_1^z = \beta_1 s_X\)</span>. עם Y מתוקנן מקבלים <span class="math inline">\(\beta^{std}\)</span>, ובמנבא יחיד זה <span class="math inline">\(r\)</span>.</li>
-<li>שני התיקונים הם טרנספורמציות ליניאריות ולא משנים את הקו, את ה-residuals או את הניבויים.</li>
-<li><strong>מירכוז לפני interaction:</strong> בלי מירכוז ה-main effects הם האפקט כשהמשתנה השני הוא 0, לרוב ערך חסר משמעות. אחרי מירכוז הם האפקט אצל אדם ממוצע, ו-<span class="math inline">\(\beta_3\)</span> נשאר זהה.</li>
-<li>מקדם סטנדרטי תלוי בסטיית התקן של המדגם, ולכן אינו גודל אפקט להשוואה בין מדגמים.</li>
+<li><strong>Cohen’s d ו-Hedges’ g</strong> מאפשרים לשים על ציר אחד מחקרים עם סולמות שונים, והשונות שלהם יורדת בערך כ-<span class="math inline">\(1/n\)</span>.</li>
+<li><strong>Inverse-variance weighting</strong> הוא לא כלל אצבע: הוא נובע ישירות מה-likelihood. דיוק הוא אינפורמציה, ולכן מחקר גדול נשקל יותר.</li>
+<li><strong>fixed effect</strong> מניח אפקט אמיתי אחד; <strong>random effects</strong> מניח התפלגות של אפקטים אמיתיים (<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\tau^2\)</span>), ומייצר משקלות מאוזנים יותר ורווח סמך רחב יותר. נחזור אליו כמודל היררכי בשבוע 13.</li>
+<li><strong><span class="math inline">\(\tau\)</span></strong> מודד את ההטרוגניות ביחידות גודל האפקט; <strong><span class="math inline">\(I^2\)</span></strong> תלוי גם בדיוק המחקרים, ולכן מדווחים את שניהם.</li>
+<li>ב-<strong>forest plot</strong>: ריבוע = מחקר (גודלו הוא משקלו), קו = רווח סמך, מעוין = האומדן המשותף.</li>
 </ul>
 <div class="footer footer-default">
 
