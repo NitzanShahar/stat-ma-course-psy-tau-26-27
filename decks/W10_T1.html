@@ -400,10 +400,10 @@
 <div class="centered-content">
 
 <table style="font-size:.85em; margin:0 auto .6em;">
-  <thead><tr><th>השינה נמדדת ב</th><th>b<sub>1</sub></th><th>המשמעות</th></tr></thead>
+  <thead><tr><th style="text-align:right;">השינה נמדדת ב</th><th style="text-align:right;">b<sub>1</sub></th><th style="text-align:right;">המשמעות</th></tr></thead>
   <tbody>
-    <tr><td>שעות</td><td><bdi dir="ltr" class="t1-h"></bdi></td><td>נקודות מצב רוח לכל שעה</td></tr>
-    <tr class="fragment"><td>דקות</td><td><bdi dir="ltr" class="t1-m"></bdi></td><td>נקודות מצב רוח לכל דקה</td></tr>
+    <tr><td style="text-align:right;">שעות</td><td style="text-align:right;"><bdi dir="ltr" class="t1-h"></bdi></td><td style="text-align:right;">נקודות מצב רוח לכל שעה</td></tr>
+    <tr class="fragment"><td style="text-align:right;">דקות</td><td style="text-align:right;"><bdi dir="ltr" class="t1-m"></bdi></td><td style="text-align:right;">נקודות מצב רוח לכל דקה</td></tr>
   </tbody>
 </table>
 <script>
@@ -454,51 +454,52 @@
 <section id="שתי-הרגרסיות-זו-מול-זו" class="slide level2">
 <h2>שתי הרגרסיות זו מול זו</h2>
 <div class="centered-content">
-
-<table style="font-size:.78em; margin:0 auto;">
-  <thead><tr><th></th><th>יחידות מקוריות</th><th>ציוני תקן</th></tr></thead>
-  <tbody>
-    <tr><td><b>b<sub>0</sub></b></td><td>הערך הצפוי של y כש-x הוא 0</td><td>תמיד 0</td></tr>
-    <tr class="fragment"><td><b>b<sub>1</sub></b></td><td>בכמה יחידות משתנה y על כל יחידה של x</td><td>בכמה סטיות תקן משתנה y על כל סטיית תקן של x</td></tr>
-    <tr class="fragment"><td><b>הטווח של b<sub>1</sub></b></td><td>כל מספר, תלוי ביחידות</td><td>בין 1- ל-1. זה Pearson <i>r</i></td></tr>
-    <tr class="fragment"><td><b>מתי נוח</b></td><td>כשליחידות יש משמעות, כמו שעות או שקלים</td><td>כשרוצים לדעת כמה הקשר חזק, או להשוות בין מחקרים</td></tr>
-  </tbody>
-</table>
-<div class="fragment ltr" style="text-align:center; margin-top:.5em;">
-<p><span class="math display">\[r = b_1 \cdot \frac{s_x}{s_y}\]</span></p>
+<p><strong>ביחידות המקוריות</strong></p>
+<div>
+<ul>
+<li class="fragment"><span class="math inline">\(b_0\)</span> הוא הערך הצפוי של <span class="math inline">\(y\)</span> כש-<span class="math inline">\(x\)</span> הוא 0.</li>
+<li class="fragment"><span class="math inline">\(b_1\)</span> אומר בכמה יחידות משתנה <span class="math inline">\(y\)</span> על כל יחידה של <span class="math inline">\(x\)</span>.</li>
+<li class="fragment">נוח כשליחידות יש משמעות, כמו שעות או שקלים.</li>
+</ul>
 </div>
+<div class="fragment" style="margin-top:.8em;">
+<p><strong>בציוני תקן</strong></p>
+</div>
+<div>
+<ul>
+<li class="fragment"><span class="math inline">\(b_0\)</span> הוא תמיד 0.</li>
+<li class="fragment"><span class="math inline">\(b_1\)</span> אומר בכמה סטיות תקן משתנה <span class="math inline">\(y\)</span> על כל סטיית תקן של <span class="math inline">\(x\)</span>. זה מתאם Pearson.</li>
+<li class="fragment">נוח כשרוצים לדעת כמה הקשר חזק, או להשוות בין מחקרים.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="jasp" class="slide level2 part-gate">
+<h2>JASP</h2>
+<div class="gate">
+  <div class="gate-title">JASP</div>
 </div>
 </section>
 <section id="jasp-הנתונים-שלנו" class="slide level2">
 <h2>JASP: הנתונים שלנו</h2>
 <div class="centered-content">
-<p>מורידים מאתר הקורס את קובץ הנתונים (הכפתור “נתונים” ליד המצגת), ופותחים ב-JASP: תשובות לסקר הכיתתי משלוש שנים, שורה לכל סטודנט.</p>
-
-<table style="font-size:.78em; margin:.4em auto;">
-  <thead><tr><th>משתנה</th><th>מה הוא מודד</th></tr></thead>
-  <tbody>
-    <tr><td><span class="ui">year</span></td><td>שנת הלימודים שבה נאספו הנתונים</td></tr>
-    <tr><td><span class="ui">energy</span></td><td>תחושת אנרגיה וחיוניות בשבוע האחרון, בין 1 ל-10</td></tr>
-    <tr><td><span class="ui">mobile_use</span></td><td>זמן שימוש בטלפון בשבוע האחרון, בדקות</td></tr>
-  </tbody>
-</table>
-<div class="fragment">
-<p><strong>חשוב:</strong> ל-<span class="ui">energy</span> יש מעט ערכים שונים, ולכן JASP עלול לזהות אותו כקטגוריאלי. לוחצים על הסמל שליד שם העמודה, ובוחרים <span class="ui">Scale</span> (סמל הסרגל).</p>
+<p>הסקר הכיתתי, משלוש שנים. קובץ הנתונים נמצא באתר הקורס.</p>
+<div>
+<ul>
+<li class="fragment"><span class="ui">energy</span> כמה אנרגיה הרגשתם בשבוע האחרון (1 עד 10)</li>
+<li class="fragment"><span class="ui">mobile_use</span> כמה דקות הייתם בטלפון בשבוע האחרון</li>
+<li class="fragment"><span class="ui">year</span> שנת איסוף הנתונים</li>
+</ul>
+</div>
+<div class="fragment" style="margin-top:.8em;">
+<p>מוודאים ש-<span class="ui">energy</span> מוגדר <span class="ui">Scale</span>.</p>
 </div>
 </div>
 </section>
 <section id="jasp-קודם-מסתכלים" class="slide level2">
 <h2>JASP: קודם מסתכלים</h2>
 <div class="centered-content">
-<div>
-<ul>
-<li class="fragment"><span class="ui">Descriptives</span> ← מעבירים את <span class="ui">mobile_use</span> ואחריו את <span class="ui">energy</span> אל <span class="ui">Variables</span>.</li>
-<li class="fragment">תחת <span class="ui">Customizable Plots</span> מסמנים <span class="ui">Scatter plots</span>.</li>
-</ul>
-</div>
-<div class="discuss fragment">
-<p>האם יש ערכים שלא נראים סבירים? למשל, מישהו דיווח על 14 דקות בשבוע שלם. מה כנראה קרה שם?</p>
-</div>
+<p>השתמשו בידע שצברתם בקורס כדי לבדוק את הסטטיסטיקה התיאורית.</p>
 </div>
 </section>
 <section id="jasp-רגרסיה-ביחידות-המקוריות" class="slide level2">
@@ -526,37 +527,34 @@
   <img class="screen-shot" src="W10_T1 אפשרויות פלט.webp" alt="האפשרויות תחת Output, לפני השינוי: Posterior summary, Model averaged, Credible interval 95" style="max-height:330px;">
 </div>
 </section>
-<section id="jasp-יוצרים-ציוני-תקן" class="slide level2">
-<h2>JASP: יוצרים ציוני תקן</h2>
+<section id="יוצרים-ציוני-תקן-באקסל" class="slide level2">
+<h2>יוצרים ציוני תקן באקסל</h2>
 <div class="centered-content">
+<p>המירו באקסל את שני המשתנים לציוני תקן. הוסיפו לקובץ שתי עמודות:</p>
 <div>
 <ul>
-<li class="fragment">לוחצים על <span class="ui">+</span> שמימין לעמודה האחרונה. בשם כותבים <span class="ui">z_mobile</span>, בוחרים כתיבה ב-R וסוג <span class="ui">Scale</span>, ולוחצים <span class="ui">Create Column</span>.</li>
-<li class="fragment">כותבים את הנוסחה, ולוחצים <span class="ui">Compute column</span>:</li>
+<li class="fragment"><span class="ui">mobile_use_Z</span></li>
+<li class="fragment"><span class="ui">energy_Z</span></li>
 </ul>
 </div>
-<pre class="fragment" dir="ltr" style="font-size:.62em; text-align:left; width:max-content; margin:.4em auto; padding:.6em 1em; background:var(--panel); border-radius:8px; box-shadow:none;">(mobile_use - mean(mobile_use)) / sd(mobile_use)</pre>
-<div>
-<ul>
-<li class="fragment">אותו דבר ל-<span class="ui">z_energy</span>, עם <span class="ui">energy</span> במקום <span class="ui">mobile_use</span>.</li>
-<li class="fragment"><strong>בודקים</strong> ב-<span class="ui">Descriptives</span>: הממוצע של כל עמודה חדשה 0, וסטיית התקן 1.</li>
-</ul>
+<div class="fragment" style="margin-top:.8em;">
+<p>שמרו את הקובץ, ופתחו אותו שוב ב-JASP.</p>
 </div>
 </div>
 </section>
-<section id="jasp-שתי-דרכים-ל-pearson" class="slide level2">
-<h2>JASP: שתי דרכים ל-Pearson</h2>
-<div class="pair-cards">
-  <div class="soft-card"><h3>רגרסיה על ציוני התקן</h3>
-    <p>אותה רגרסיה כמו קודם, עם <span class="ui">z_energy</span> כמשתנה התלוי ו-<span class="ui">z_mobile</span> כמנבא.</p>
-    <p>האינטרספט הוא 0, והשיפוע הוא <i>r</i>.</p></div>
-  <div class="soft-card fragment"><h3>ישירות, בלי ציוני תקן</h3>
-    <p><span class="ui">Regression</span> ← <span class="ui">Bayesian</span> ← <span class="ui">Correlation</span>, ומעבירים את <span class="ui">mobile_use</span> ואת <span class="ui">energy</span>.</p>
-    <p>מסמנים <span class="ui">Credible intervals</span> וכותבים 90.</p>
-    <p>ל-posterior: תחת <span class="ui">Plot Individual Pairs</span> מעבירים את הזוג, ומסמנים <span class="ui">Prior and posterior</span> ו-<span class="ui">Estimation info</span>.</p></div>
+<section id="jasp-שוב-עם-ציוני-התקן" class="slide level2">
+<h2>JASP: שוב, עם ציוני התקן</h2>
+<div class="centered-content">
+<p>השתמשו באותו תפריט, הפעם עם <span class="ui">mobile_use_Z</span> ו-<span class="ui">energy_Z</span>:</p>
+<div>
+<ul>
+<li class="fragment">רגרסיה לינארית</li>
+<li class="fragment">ולאחר מכן קורלציה, עם posterior</li>
+</ul>
 </div>
-<div class="demo-note fragment">
-<p>שתי הדרכים נותנות כמעט אותו מספר. ההבדל הקטן מגיע מה-prior, שאינו זהה בשני הניתוחים.</p>
+<div class="fragment" style="margin-top:.8em;">
+<p><strong>מה ההבדל, ולמה?</strong></p>
+</div>
 </div>
 </section>
 <section id="מה-לזכור" class="slide level2 summary-slide">
@@ -564,8 +562,8 @@
 <div>
 <ul>
 <li class="fragment"><strong>רגרסיה ביחידות המקוריות:</strong> <span class="math inline">\(b_1\)</span> הוא השינוי ב-<span class="math inline">\(y\)</span> על כל יחידה של <span class="math inline">\(x\)</span>, והוא תלוי ביחידות.</li>
-<li class="fragment"><strong>רגרסיה בציוני תקן:</strong> <span class="math inline">\(b_0 = 0\)</span>, ו-<span class="math inline">\(b_1\)</span> הוא מתאם Pearson, בין 1- ל-1.</li>
-<li class="fragment"><strong>ב-JASP:</strong> ציוני תקן בעמודה מחושבת, או <span class="ui">Correlation</span> ישירות.</li>
+<li class="fragment"><strong>רגרסיה בציוני תקן:</strong> <span class="math inline">\(b_0 = 0\)</span>, ו-<span class="math inline">\(b_1\)</span> הוא מתאם Pearson.</li>
+<li class="fragment"><strong>ב-JASP:</strong> רגרסיה על ציוני התקן, או <span class="ui">Correlation</span> ישירות.</li>
 <li class="fragment"><strong>תרגיל להגשה 8:</strong> מעריכים את מתאם Pearson בין זמן הטלפון לאנרגיה, בנתונים האלה.</li>
 </ul>
 </div>
