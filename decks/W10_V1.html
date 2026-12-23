@@ -361,15 +361,15 @@
     <ol style="margin:0;">
       <li><span class="ui">Settings</span> ← <span class="ui">Screen Time</span></li>
       <li><span class="ui">See All App &amp; Website Activity</span> ← <span class="ui">Week</span></li>
-      <li>מעתיקים את הממוצע היומי (<span class="ui">Daily Average</span>)</li>
+      <li>רושמים את הסכום השבועי (<span class="ui">Total Screen Time</span>), בדקות</li>
     </ol>
   </div>
   <div class="soft-card">
     <h3>Android</h3>
     <ol style="margin:0;">
       <li><span class="ui">Settings</span> ← <span class="ui">Digital Wellbeing &amp; parental controls</span></li>
-      <li><span class="ui">Dashboard</span>: זמן המסך היומי והשבועי</li>
-      <li>מעתיקים את הממוצע היומי בשבוע האחרון</li>
+      <li><span class="ui">Dashboard</span>: זמן המסך</li>
+      <li>רושמים את הסכום של השבוע האחרון, בדקות</li>
     </ol>
   </div>
 </div>
@@ -379,14 +379,13 @@
     // הקישור לסקר הכיתתי (W10.K1). ריק = הקופסה לא מוצגת
     const SURVEY_URL = 'https://forms.gle/RhiN6GbRnDBRMXPs7';
     const el = document.getElementById('v1-survey');
-    if (el && SURVEY_URL) { el.style.display = 'block'; el.innerHTML = `<a href="${SURVEY_URL}" target="_blank" class="demo-btn" style="text-decoration:none;">למילוי הסקר</a>`; }
+    if (el && SURVEY_URL) { el.style.display = 'block'; el.innerHTML = `<a href="${SURVEY_URL}" target="_blank" class="demo-btn" style="text-decoration:none; color:#fff;">למילוי הסקר</a>`; }
   })();
 </script>
 <div style="font-size:.8em; margin-top:.5em;">
 <ul>
-<li class="fragment"><strong>זמן מסך:</strong> הממוצע היומי בשבוע האחרון, כפי שהטלפון מדד אותו. לא הערכה מהזיכרון.</li>
-<li class="fragment"><strong>שינה:</strong> כמה שעות ישנתם בממוצע בלילה, בשבוע האחרון.</li>
-<li class="fragment"><strong>אנרגיה:</strong> עד כמה הרגשתם אנרגיות, כוח ותחושת חיוניות בשבוע האחרון (1 עד 9).</li>
+<li class="fragment"><strong>זמן טלפון:</strong> סך הדקות בשבוע האחרון, כפי שהטלפון מדד. לא הערכה מהזיכרון. למשל, 20 שעות הן 1200 דקות.</li>
+<li class="fragment"><strong>אנרגיה:</strong> עד כמה הרגשתם אנרגיות, כוח ותחושת חיוניות בשבוע האחרון (1 עד 10).</li>
 </ul>
 </div>
 </div>
