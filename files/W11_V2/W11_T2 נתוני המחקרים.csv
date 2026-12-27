@@ -1,0 +1,13 @@
+study,country,N,r,SE,fisher_z,fisher_z_SE,media_measure,depression_scale,mean_age,percent_female,quality
+"Banjanin, 2015",Serbia,336,0.05,0.0545,0.0500,0.0548,one item,CES-DC,18,67,15
+"Barry, 2017",USA,226,0.24,0.0628,0.2448,0.0670,one item,DSM-5 checklist,15.27,45.1,17
+"Blomfield, 2014",Australia,1819,-0.09,0.0233,-0.0902,0.0235,several items,4-item scale,14.6,55,16
+"Brunborg, 2017",Norway,851,0.32,0.0308,0.3316,0.0343,several items,PHQ-9,15.5,53.7,16
+"Frison, 2016",Belgium,1621,0.11,0.0245,0.1104,0.0249,several items,CES-DC,14.76,48,18
+"Morin-Major, 2016",Canada,94,-0.097,0.1027,-0.0973,0.1048,one item,CDI,14.5,53.2,17
+"Niu, 2018",China,764,0.206,0.0347,0.2090,0.0362,several items,CES-D,14.23,46.9,17
+"Oberst, 2017",Latin America,1468,0.158,0.0255,0.1593,0.0261,several items,HADS,16.59,74.3,15
+"Pantic, 2012",Serbia,160,0.15,0.0775,0.1511,0.0798,one item,BDI-II,18.02,68.1,15
+"Thorisdottir, 2019",Iceland,10563,0.202,0.0093,0.2048,0.0097,one item,Symptom Checklist,15,50.3,15
+"Twenge, 2018",USA,75371,0.05,0.0036,0.0500,0.0036,one item,Bentler scale,15.5,50.2,15
+"Woods, 2016",Scotland,467,0.11,0.0458,0.1104,0.0464,several items,HADS,14,,16

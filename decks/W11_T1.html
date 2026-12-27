@@ -9,8 +9,8 @@
 <link href="_libs/69e53d53d5/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.2.269">
 
-  <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W11.V3 — interaction בין מנבאים רציפים</title>
+  <meta name="author" content="עידו בן ארצי · גל עטון · רם אשל">
+  <title>חזרה: מאוכלוסייה למטא-אנליזה</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -323,274 +323,300 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="c" data-practice="1">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W11.V3 — interaction בין מנבאים רציפים</h1>
-  <p class="subtitle">משטח שהשיפוע שלו משתנה ברציפות, פירוש המקדמים אחרי מירכוז, ו-simple slopes</p>
-  <p class="author">פרופ’ ניצן שחר</p>
+  <p class="practice-label">תרגול</p>
+  <h1 class="title">חזרה: מאוכלוסייה למטא-אנליזה</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">אוכלוסייה, דגימה וקריאה של מטא-אנליזה, עם תרגול</p>
+  <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להרחיב את איבר המכפלה ממשתנים קטגוריאליים (W7.V2) למשתנים <strong>רציפים</strong>.</li>
-<li>להבין את ההבדל המושגי: לא “שני קווים” אלא <strong>משטח שהשיפוע שלו משתנה ברציפות</strong>.</li>
-<li>לפרש את המקדמים בתלות במירכוז — ולקשר זאת ל-W13.V2.</li>
-<li>לנתח את האינטראקציה באמצעות <strong>simple slopes</strong> בערכים נבחרים של המשתנה המווסת (moderator).</li>
-<li>להכיר את הבעיה של <strong>כוח סטטיסטי</strong> באינטראקציות, ואת תרומתה לממצאים לא יציבים.</li>
-</ul>
-</section>
-<section id="מהמקרה-הקטגוריאלי-לרציף" class="slide level2">
-<h2>מהמקרה הקטגוריאלי לרציף</h2>
-<p>המודל זהה בצורתו למה שראיתם בשבוע 7, כאשר <span class="math inline">\(X\)</span> ו-<span class="math inline">\(W\)</span> (המווסת) רציפים:</p>
-<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \beta_2 W_i + \beta_3 (X_i \cdot W_i) + \varepsilon_i\]</span></p>
+<section id="מי-האוכלוסייה" class="slide level2">
+<h2>מי האוכלוסייה?</h2>
+<div class="centered-content">
+<p>לכל מחקר: <span class="ltr"><strong>Who? Where? When?</strong></span></p>
 <div>
 <ul>
-<li class="fragment">בשבוע 7: <span class="math inline">\(\beta_3\)</span> הוא “ההבדל בין ההבדלים” — הפרש בין <strong>שני</strong> אפקטים, אחד בכל תנאי של <span class="math inline">\(B\)</span>.</li>
-<li class="fragment">כאן אין שני תנאים. ל-<span class="math inline">\(W\)</span> יש אינסוף ערכים, ולכן יש <strong>אינסוף אפקטים</strong> של <span class="math inline">\(X\)</span> — אחד לכל ערך של <span class="math inline">\(W\)</span>.</li>
-<li class="fragment"><span class="math inline">\(\beta_3\)</span> הוא הקצב שבו האפקט של <span class="math inline">\(X\)</span> משתנה כאשר <span class="math inline">\(W\)</span> עולה ביחידה אחת.</li>
+<li class="fragment">סקר כיתתי על זמן טלפון ואנרגיה, בקורס סטטיסטיקה בתל אביב.</li>
+<li class="fragment">הקלטה של 200 יריות מנוירון אחד, אצל קוף אחד.</li>
+<li class="fragment">60 נבדקים עושים מטלת Stroop, עם 100 צעדים בכל תנאי.</li>
 </ul>
 </div>
-</section>
-<section id="אין-שני-קווים-יש-משטח" class="slide level2">
-<h2>אין שני קווים: יש משטח</h2>
-<p>מסדרים מחדש את המשוואה:</p>
-<p><span class="math display">\[Y = \beta_0 + \beta_2 W + \underbrace{(\beta_1 + \beta_3 W)}_{\text{השיפוע של } X} \cdot X + \varepsilon\]</span></p>
-<div>
-<ul>
-<li class="fragment"><strong>השיפוע של <span class="math inline">\(X\)</span> הוא פונקציה ליניארית של <span class="math inline">\(W\)</span>:</strong> <span class="math inline">\(\beta_1 + \beta_3 W\)</span>.</li>
-<li class="fragment"><strong>וסימטרית:</strong> השיפוע של <span class="math inline">\(W\)</span> הוא <span class="math inline">\(\beta_2 + \beta_3 X\)</span>. אין הבדל מתמטי בין מי מהם “המווסת” — זו בחירה תאורטית.</li>
-<li class="fragment">גאומטרית, המישור של W11.V2 נעשה <strong>משטח מעוקל</strong>. כל חתך שלו בערך קבוע של <span class="math inline">\(W\)</span> הוא עדיין קו — אבל בשיפוע אחר בכל חתך.</li>
-</ul>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>השוואה לקטגוריאלי</strong></p>
-</div>
-<div class="callout-content">
-<p>קטגוריאלי: שיפוע אחד בכל קבוצה, ושתי קבוצות → שני קווים. רציף: שיפוע שונה בכל ערך של <span class="math inline">\(W\)</span> → משפחת קווים רציפה. המקרה הקטגוריאלי הוא מקרה פרטי כש-<span class="math inline">\(W\)</span> מקבל רק שני ערכים.</p>
-</div>
+<div class="discuss fragment" style="font-size:.9em; margin-top:1em;">
+<p>על מי תהיו מוכנים להכליל בכל אחד מהם?</p>
 </div>
 </div>
 </section>
-<section id="פירוש-המקדמים-תלוי-במירכוז" class="slide level2">
-<h2>פירוש המקדמים תלוי במירכוז</h2>
-<div>
-<ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא השיפוע של <span class="math inline">\(X\)</span> <strong>כאשר <span class="math inline">\(W = 0\)</span></strong>. <span class="math inline">\(\beta_2\)</span> הוא השיפוע של <span class="math inline">\(W\)</span> כאשר <span class="math inline">\(X = 0\)</span>.</li>
-<li class="fragment">אם <span class="math inline">\(W\)</span> הוא למשל ציון בשאלון שנע בין 20 ל-80, אז “<span class="math inline">\(W = 0\)</span>” הוא ערך שאיש במדגם לא מקבל, ו-<span class="math inline">\(\beta_1\)</span> הוא <strong>אקסטרפולציה שאין לה משמעות</strong>.</li>
-<li class="fragment"><strong>הפתרון (W13.V2):</strong> ממרכזים. אחרי <span class="math inline">\(W_c = W - \bar{W}\)</span>, המקדם <span class="math inline">\(\beta_1\)</span> הוא האפקט של <span class="math inline">\(X\)</span> <strong>בערך הממוצע של <span class="math inline">\(W\)</span></strong> — ערך ממשי ואינפורמטיבי.</li>
-</ul>
-</div>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>מה משתנה ומה לא</strong></p>
-</div>
-<div class="callout-content">
-<p>מירכוז <strong>לא</strong> משנה את <span class="math inline">\(\beta_3\)</span>, את הניבוי או את ה-<span class="math inline">\(R^2\)</span>. הוא משנה את <span class="math inline">\(\beta_1\)</span> ו-<span class="math inline">\(\beta_2\)</span> (ואת שגיאות התקן שלהם), כי הוא משנה את השאלה שהם עונים עליה. לפני שמפרשים “אפקט ראשי” במודל עם אינטראקציה — שואלים: <strong>אפקט באיזה ערך של המשתנה האחר?</strong></p>
-</div>
-</div>
-</div>
-</section>
-<section id="הדגמה-אינטראקטיבית-השיפוע-של-x-משתנה-ברציפות" class="slide level2">
-<h2>הדגמה אינטראקטיבית: השיפוע של X משתנה ברציפות</h2>
-<p><span class="math inline">\(\beta_1 = 0.5\)</span> ו-<span class="math inline">\(\beta_2 = 0.3\)</span> קבועים. <span class="math inline">\(X\)</span> ממורכז. הזיזו את <span class="math inline">\(\beta_3\)</span> ואת ערך המווסת, והפעילו את מתג המירכוז.</p>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>β3 (אינטראקציה): <b id="b3val_ct">0.4</b>
-      <input type="range" id="b3_ct" min="-1" max="1" step="0.1" value="0.4"></label>
-    <label>ערך המווסת (ביחידות SD מהממוצע): <b id="zval_ct">1.0</b>
-      <input type="range" id="z_ct" min="-2" max="2" step="0.1" value="1"></label>
-    <label><input type="checkbox" id="cent_ct" checked=""> W ממורכז (ממוצע 0)</label>
-  </div>
-  <div style="display:flex; flex-wrap:wrap; gap:8px;">
-    <div id="demo-ct-lines" style="flex:1 1 320px; height:310px;"></div>
-    <div id="demo-ct-slope" style="flex:1 1 320px; height:310px;"></div>
-  </div>
-  <div id="out_ct" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
-</div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  const B0 = 0, B1 = 0.5, B2 = 0.3, RAWMEAN = 5;
+<section id="איזו-דגימה-זו" class="slide level2">
+<h2>איזו דגימה זו?</h2>
+<div class="centered-content">
 
-  function draw() {
-    const b3 = parseFloat(document.getElementById('b3_ct').value);
-    const z = parseFloat(document.getElementById('z_ct').value);
-    const cent = document.getElementById('cent_ct').checked;
-    document.getElementById('b3val_ct').textContent = b3.toFixed(1);
-    document.getElementById('zval_ct').textContent = z.toFixed(1);
-
-    // תרשים שמאלי: משפחת קווים של Y מול X
-    const xs = [-2, 2];
-    const traces = [];
-    [-1, 0, 1].forEach(function(zz) {
-      traces.push({
-        x: xs, y: xs.map(x => B0 + B2 * zz + (B1 + b3 * zz) * x),
-        mode: 'lines', name: 'W = ' + (zz > 0 ? '+' : '') + zz + ' SD',
-        line: { color: '#95a5a6', width: 2, dash: 'dot' }
-      });
-    });
-    const slopeAtZ = B1 + b3 * z;
-    traces.push({
-      x: xs, y: xs.map(x => B0 + B2 * z + slopeAtZ * x),
-      mode: 'lines', name: 'W = ' + z.toFixed(1) + ' SD (נבחר)',
-      line: { color: '#c0392b', width: 4 }
-    });
-    Plotly.newPlot('demo-ct-lines', traces, {
-      title: { text: 'Y מנובא מול X, בערכים שונים של המווסת', font: { size: 13 } },
-      xaxis: { title: 'X (ממורכז)', range: [-2, 2] },
-      yaxis: { title: 'Y מנובא', range: [-6, 6] },
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
-      margin: { t: 40, b: 80, l: 45, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    // תרשים ימני: השיפוע של X כפונקציה של W
-    const off = cent ? 0 : RAWMEAN;           // ההיסט של סקאלת W המוצגת
-    const wr = cent ? [-4, 4] : [off - 5, off + 4];
-    const wcGrid = [];
-    for (let k = wr[0] - off; k <= wr[1] - off + 1e-9; k += 0.25) wcGrid.push(k);
-    const line = { x: wcGrid.map(w => w + off), y: wcGrid.map(w => B1 + b3 * w),
-                   mode: 'lines', name: 'שיפוע X', line: { color: '#2980b9', width: 3 } };
-    const chosen = { x: [z + off], y: [slopeAtZ], mode: 'markers', name: 'הערך הנבחר',
-                     marker: { color: '#c0392b', size: 13 } };
-    const printed = B1 + b3 * (0 - off);       // השיפוע ב-W=0 בסקאלה המוצגת: המקדם "בפלט"
-    const atZero = { x: [0], y: [printed], mode: 'markers', name: 'המקדם של X בפלט (W=0)',
-                     marker: { color: '#f39c12', size: 12, symbol: 'diamond' } };
-    Plotly.newPlot('demo-ct-slope', [line, chosen, atZero], {
-      title: { text: 'השיפוע של X כפונקציה של W', font: { size: 13 } },
-      xaxis: { title: cent ? 'W (ממורכז)' : 'W (גולמי, ממוצע 5, SD=1)', range: wr, zeroline: true },
-      yaxis: { title: 'השיפוע של X', range: [-7, 7] },
-      shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: off - 2, x1: off + 2, y0: 0, y1: 1,
-                 fillcolor: 'rgba(41,128,185,0.10)', line: { width: 0 } }],
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
-      margin: { t: 40, b: 80, l: 45, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const el = document.getElementById('out_ct');
-    let txt = 'השיפוע של X בערך הנבחר: ' + slopeAtZ.toFixed(2) +
-              '  ·  המקדם של X בפלט: ' + printed.toFixed(2);
-    if (cent) {
-      txt += '  (=β1, השיפוע בממוצע של W)';
-      el.style.background = '#eef5fa'; el.style.color = '#185fa5';
-    } else {
-      txt += '  (השיפוע ב-W=0, מחוץ לטווח הנתונים — האזור הכחול)';
-      el.style.background = '#fdecea'; el.style.color = '#a32d2d';
-    }
-    el.textContent = txt;
-  }
-
-  ['b3_ct', 'z_ct', 'cent_ct'].forEach(id => document.getElementById(id).addEventListener('input', draw));
-  document.getElementById('cent_ct').addEventListener('change', draw);
-  if (window.Reveal && Reveal.on) {
-    Reveal.on('slidechanged', function() {
-      setTimeout(function() {
-        try { Plotly.Plots.resize('demo-ct-lines'); Plotly.Plots.resize('demo-ct-slope'); } catch (e) {}
-      }, 150);
-    });
-  }
-  setTimeout(draw, 400);
-})();
-</script>
+<div class="centered-table">
+<table style="font-size:.82em; width:100%;">
+  <tbody>
+    <tr><td>בחרו באקראי 8 קיבוצים, וראיינו את כל החברים בהם.</td><td style="width:22%;"><b class="fragment" data-fragment-index="1">אשכולות</b></td></tr>
+    <tr><td>פרסמו קישור לשאלון בקבוצת וואטסאפ של הקורס.</td><td><b class="fragment" data-fragment-index="2">נוחות</b></td></tr>
+    <tr><td>30% מתושבי העיר מעל גיל 65, ולכן דאגו ש-30% מהמדגם יהיו מעל 65, ובחרו באקראי בתוך כל קבוצת גיל.</td><td><b class="fragment" data-fragment-index="3">שכבות</b></td></tr>
+    <tr><td>בחרו באקראי 10 בתי ספר, ובכל אחד בחרו באקראי 20 תלמידים.</td><td><b class="fragment" data-fragment-index="4">אשכולות, בשני שלבים</b></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
 </section>
-<section id="מה-ההדגמה-מראה" class="slide level2">
-<h2>מה ההדגמה מראה</h2>
+<section id="איזו-סקירה-זו" class="slide level2">
+<h2>איזו סקירה זו?</h2>
+<div class="centered-content">
+
+<div class="centered-table">
+<table style="font-size:.82em; width:100%;">
+  <tbody>
+    <tr><td>"נסקור כמה מהמחקרים החשובים בתחום, ונציע כיוונים להמשך."</td><td style="width:24%;"><b class="fragment" data-fragment-index="1">נרטיבית</b></td></tr>
+    <tr><td>"חיפשנו בשלושה מאגרים לפי פרוטוקול שנרשם מראש. 31 מחקרים עמדו בקריטריונים, והם מסוכמים בטבלה."</td><td><b class="fragment" data-fragment-index="2">שיטתית</b></td></tr>
+    <tr><td>"ב-31 המחקרים שנמצאו, האפקט המשותף הוא <span class="ltr">d = 0.35</span>."</td><td><b class="fragment" data-fragment-index="3">מטא-אנליזה</b></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="מה-לא-בסדר-כאן" class="slide level2">
+<h2>מה לא בסדר כאן?</h2>
+<div class="centered-content">
+<div class="soft-card" style="max-width:92%; margin-inline:auto;">
+  <p>"חיפשנו ב-Google Scholar מאמרים על מיינדפולנס ושינה, ובחרנו את 14 המאמרים שנראו לנו הכי רלוונטיים. מחקרים שלא מצאו אפקט לא נכללו, כי כנראה היו בהם בעיות. מהשאר חישבנו אפקט משותף."</p>
+</div>
+<div style="margin-top:.7em;">
+<ul>
+<li class="fragment"><strong>קריטריונים:</strong> לא הוגדרו מראש, וחוקר אחר לא יוכל לשחזר את הבחירה.</li>
+<li class="fragment"><strong>הוצאה לפי תוצאה:</strong> האפקט המשותף ייצא גדול מדי.</li>
+<li class="fragment"><strong>איכות:</strong> “כנראה היו בעיות” זו לא בקרת איכות. צריך ציון לכל מחקר, לפי אותן שאלות.</li>
+<li class="fragment"><strong>Flow chart:</strong> לא ידוע כמה מחקרים נמצאו, וכמה נפסלו.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="השלימו-את-ה-flow-chart" class="slide level2">
+<h2>השלימו את ה-flow chart</h2>
+<div class="centered-content">
+
+<div class="centered-table">
+<table style="font-size:.88em; min-width:78%;">
+  <tbody>
+    <tr><td>רשומות שנמצאו בכל המאגרים</td><td style="width:16%;"><b>800</b></td></tr>
+    <tr><td>כפילויות שהוסרו</td><td><b>150</b></td></tr>
+    <tr><td>רשומות שנסרקו לפי כותרת ותקציר</td><td><b class="fragment" data-fragment-index="1">650</b></td></tr>
+    <tr><td>נפסלו לפי כותרת ותקציר</td><td><b>590</b></td></tr>
+    <tr><td>מאמרים שנקראו במלואם</td><td><b class="fragment" data-fragment-index="2">60</b></td></tr>
+    <tr><td>נפסלו אחרי קריאה מלאה</td><td><b class="fragment" data-fragment-index="3">45</b></td></tr>
+    <tr><td>מחקרים שנכנסו למטא-אנליזה</td><td><b>15</b></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="discuss fragment" data-fragment-index="4" style="font-size:.9em; margin-top:.8em;">
+<p>באיזה שלב חייבים לדווח גם <strong>למה</strong> מחקר נפסל?</p>
+</div>
+</div>
+</section>
+<section id="קוראים-forest-plot" class="slide level2">
+<h2>קוראים forest plot</h2>
+<div style="max-width:900px; margin:0 auto;">
+<svg viewbox="0 0 900 392" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
+<text x="0" y="24" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">Study</text>
+<text x="150" y="24" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">N</text>
+<text x="900" y="24" text-anchor="end" font-size="20" font-weight="700" fill="var(--ink)">d [95% CI]</text>
+<line x1="354.3" y1="38.0" x2="354.3" y2="360.0" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 5"></line>
+<line x1="369.3" y1="66.0" x2="622.7" y2="66.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="488.1" y="58.1" width="15.9" height="15.9" fill="var(--ink)"></rect>
+<text x="0" y="73" text-anchor="start" font-size="20" fill="var(--ink)">Study 1</text>
+<text x="150" y="73" text-anchor="start" font-size="20" fill="var(--ink)">50</text>
+<text x="900" y="73" text-anchor="end" font-size="20" fill="var(--ink)">0.62 [0.07, 1.17]</text>
+<line x1="357.4" y1="116.0" x2="460.9" y2="116.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="396.9" y="103.8" width="24.4" height="24.4" fill="var(--ink)"></rect>
+<text x="0" y="123" text-anchor="start" font-size="20" fill="var(--ink)">Study 2</text>
+<text x="150" y="123" text-anchor="start" font-size="20" fill="var(--ink)">300</text>
+<text x="900" y="123" text-anchor="end" font-size="20" fill="var(--ink)">0.24 [0.01, 0.47]</text>
+<line x1="271.3" y1="166.0" x2="460.2" y2="166.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="356.8" y="157.0" width="17.9" height="17.9" fill="var(--ink)"></rect>
+<text x="0" y="173" text-anchor="start" font-size="20" fill="var(--ink)">Study 3</text>
+<text x="150" y="173" text-anchor="start" font-size="20" fill="var(--ink)">90</text>
+<text x="900" y="173" text-anchor="end" font-size="20" fill="var(--ink)">0.05 [−0.36, 0.46]</text>
+<line x1="397.7" y1="216.0" x2="470.9" y2="216.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="419.1" y="200.8" width="30.4" height="30.4" fill="var(--ink)"></rect>
+<text x="0" y="223" text-anchor="start" font-size="20" fill="var(--ink)">Study 4</text>
+<text x="150" y="223" text-anchor="start" font-size="20" fill="var(--ink)">600</text>
+<text x="900" y="223" text-anchor="end" font-size="20" fill="var(--ink)">0.35 [0.19, 0.51]</text>
+<line x1="390.8" y1="266.0" x2="537.2" y2="266.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="453.9" y="255.9" width="20.2" height="20.2" fill="var(--ink)"></rect>
+<text x="0" y="273" text-anchor="start" font-size="20" fill="var(--ink)">Study 5</text>
+<text x="150" y="273" text-anchor="start" font-size="20" fill="var(--ink)">150</text>
+<text x="900" y="273" text-anchor="end" font-size="20" fill="var(--ink)">0.48 [0.16, 0.80]</text>
+<polygon points="403.1,328 429.1,315 455.1,328 429.1,341" fill="var(--hidden)"></polygon>
+<text x="0" y="335" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">All</text>
+<text x="900" y="335" text-anchor="end" font-size="20" font-weight="700" fill="var(--ink)">0.33 [0.21, 0.44]</text>
+<line x1="240.0" y1="360.0" x2="640.0" y2="360.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<line x1="240.0" y1="360.0" x2="240.0" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="240" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">−0.5</text>
+<line x1="354.3" y1="360.0" x2="354.3" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="354" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0</text>
+<line x1="468.6" y1="360.0" x2="468.6" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="469" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0.5</text>
+<line x1="582.9" y1="360.0" x2="582.9" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="583" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">1</text>
+</svg>
+</div>
+<div style="font-size:.86em;">
+<ul>
+<li class="fragment">באיזה מחקר היו הכי הרבה נבדקים, ואיך רואים את זה? <span class="fragment"><strong>Study 4</strong>: הריבוע הגדול והקו הקצר.</span></li>
+<li class="fragment">באיזה מחקר רווח הסמך כולל את 0? <span class="fragment"><strong>Study 3</strong>.</span></li>
+<li class="fragment">מה האפקט המשותף? <span class="fragment"><strong><span class="math inline">\(d = 0.33\)</span></strong>, וסביר שהוא בין 0.21 ל-0.44.</span></li>
+</ul>
+</div>
+</section>
+<section id="איפה-ה-i²-גבוה-יותר" class="slide level2">
+<h2>איפה ה-I² גבוה יותר?</h2>
+<div class="two-col" style="gap:70px; margin-top:-8px;">
+  <div><svg viewbox="0 0 480 282" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
+<line x1="211.5" y1="4.0" x2="211.5" y2="236.0" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 5"></line>
+<line x1="213.4" y1="32.0" x2="355.0" y2="32.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="275.5" y="23.3" width="17.5" height="17.5" fill="var(--ink)"></rect>
+<text x="0" y="39" text-anchor="start" font-size="20" fill="var(--ink)">1</text>
+<line x1="199.0" y1="64.0" x2="314.6" y2="64.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="247.2" y="54.4" width="19.1" height="19.1" fill="var(--ink)"></rect>
+<text x="0" y="71" text-anchor="start" font-size="20" fill="var(--ink)">2</text>
+<line x1="224.9" y1="96.0" x2="314.5" y2="96.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="258.8" y="85.1" width="21.8" height="21.8" fill="var(--ink)"></rect>
+<text x="0" y="103" text-anchor="start" font-size="20" fill="var(--ink)">3</text>
+<line x1="232.2" y1="128.0" x2="358.9" y2="128.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="286.4" y="118.8" width="18.3" height="18.3" fill="var(--ink)"></rect>
+<text x="0" y="135" text-anchor="start" font-size="20" fill="var(--ink)">4</text>
+<line x1="222.9" y1="160.0" x2="323.0" y2="160.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="262.7" y="149.7" width="20.5" height="20.5" fill="var(--ink)"></rect>
+<text x="0" y="167" text-anchor="start" font-size="20" fill="var(--ink)">5</text>
+<polygon points="249.2,204 273.8,191 298.5,204 273.8,217" fill="var(--hidden)"></polygon>
+<text x="0" y="211" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">All</text>
+<line x1="50.0" y1="236.0" x2="470.0" y2="236.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<line x1="50.0" y1="236.0" x2="50.0" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="50" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">−1</text>
+<line x1="211.5" y1="236.0" x2="211.5" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="212" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0</text>
+<line x1="373.1" y1="236.0" x2="373.1" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="373" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">1</text>
+</svg><p style="text-align:center; margin:0;"><b class="fragment" data-fragment-index="1"><span class="ltr">I² = 0%</span></b></p></div>
+  <div><svg viewbox="0 0 480 282" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
+<line x1="211.5" y1="4.0" x2="211.5" y2="236.0" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 5"></line>
+<line x1="302.3" y1="32.0" x2="443.9" y2="32.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="364.4" y="23.3" width="17.5" height="17.5" fill="var(--ink)"></rect>
+<text x="0" y="39" text-anchor="start" font-size="20" fill="var(--ink)">1</text>
+<line x1="121.4" y1="64.0" x2="237.0" y2="64.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="169.7" y="54.4" width="19.1" height="19.1" fill="var(--ink)"></rect>
+<text x="0" y="71" text-anchor="start" font-size="20" fill="var(--ink)">2</text>
+<line x1="287.9" y1="96.0" x2="377.5" y2="96.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="321.8" y="85.1" width="21.8" height="21.8" fill="var(--ink)"></rect>
+<text x="0" y="103" text-anchor="start" font-size="20" fill="var(--ink)">3</text>
+<line x1="156.3" y1="128.0" x2="282.9" y2="128.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="210.4" y="118.8" width="18.3" height="18.3" fill="var(--ink)"></rect>
+<text x="0" y="135" text-anchor="start" font-size="20" fill="var(--ink)">4</text>
+<line x1="209.9" y1="160.0" x2="310.1" y2="160.0" stroke="var(--ink)" stroke-width="2"></line>
+<rect x="249.7" y="149.7" width="20.5" height="20.5" fill="var(--ink)"></rect>
+<text x="0" y="167" text-anchor="start" font-size="20" fill="var(--ink)">5</text>
+<polygon points="250.3,204 274.9,191 299.6,204 274.9,217" fill="var(--hidden)"></polygon>
+<text x="0" y="211" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">All</text>
+<line x1="50.0" y1="236.0" x2="470.0" y2="236.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<line x1="50.0" y1="236.0" x2="50.0" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="50" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">−1</text>
+<line x1="211.5" y1="236.0" x2="211.5" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="212" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0</text>
+<line x1="373.1" y1="236.0" x2="373.1" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="373" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">1</text>
+</svg><p style="text-align:center; margin:0;"><b class="fragment" data-fragment-index="1"><span class="ltr">I² = 85%</span></b></p></div>
+</div>
+<div style="font-size:.86em;">
+<ul>
+<li class="fragment">האפקט המשותף כמעט זהה, 0.39. באיזה מהשניים הוא מתאר טוב יותר את המחקרים?</li>
+<li class="fragment">“I² גבוה, אז האפקט חזק.” נכון? <span class="fragment"><strong>לא.</strong> I² אומר כמה מההבדלים בין המחקרים הם מעבר למקריות.</span></li>
+<li class="fragment">מה יכול להסביר את ההבדלים בצד שמאל? <span class="fragment">אוכלוסיות שונות, או שיטות מדידה שונות.</span></li>
+</ul>
+</div>
+</section>
+<section id="מה-חסר-ב-funnel-plot" class="slide level2">
+<h2>מה חסר ב-funnel plot?</h2>
+<div class="two-col" style="gap:70px;">
+  <div><svg viewbox="0 0 500 330" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
+<polygon points="275.0,16.0 106.2,260.0 443.8,260.0" fill="var(--unit-bg)" stroke="var(--unit-line)"></polygon>
+<line x1="275.0" y1="16.0" x2="275.0" y2="260.0" stroke="var(--unit)" stroke-width="2" stroke-dasharray="5 5"></line>
+<line x1="70.0" y1="16.0" x2="70.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<line x1="70.0" y1="260.0" x2="480.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="60" y="22" text-anchor="end" font-size="17" fill="var(--ink-soft)">0</text>
+<text x="60" y="138" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.2</text>
+<text x="60" y="254" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.4</text>
+<text x="111" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">−0.5</text>
+<text x="214" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0</text>
+<text x="316" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0.5</text>
+<text x="418" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">1</text>
+<text x="275" y="322" text-anchor="middle" font-size="18" fill="var(--ink)">Effect size (d)</text>
+<text x="18" y="138" text-anchor="middle" font-size="18" fill="var(--ink)" transform="rotate(-90 18 138)">SE</text>
+<circle cx="279.1" cy="45.0" r="7" fill="var(--ink)"></circle>
+<circle cx="264.8" cy="62.5" r="7" fill="var(--ink)"></circle>
+<circle cx="291.4" cy="74.1" r="7" fill="var(--ink)"></circle>
+<circle cx="250.4" cy="97.3" r="7" fill="var(--ink)"></circle>
+<circle cx="299.6" cy="103.1" r="7" fill="var(--ink)"></circle>
+<circle cx="275.0" cy="120.6" r="7" fill="var(--ink)"></circle>
+<circle cx="223.8" cy="138.0" r="7" fill="var(--ink)"></circle>
+<circle cx="326.2" cy="143.8" r="7" fill="var(--ink)"></circle>
+<circle cx="264.8" cy="161.2" r="7" fill="var(--ink)"></circle>
+<circle cx="188.9" cy="184.5" r="7" fill="var(--ink)"></circle>
+<circle cx="357.0" cy="178.7" r="7" fill="var(--ink)"></circle>
+<circle cx="299.6" cy="196.1" r="7" fill="var(--ink)"></circle>
+<circle cx="209.4" cy="213.5" r="7" fill="var(--ink)"></circle>
+<circle cx="340.6" cy="219.3" r="7" fill="var(--ink)"></circle>
+<circle cx="162.2" cy="236.8" r="7" fill="var(--ink)"></circle>
+<circle cx="393.9" cy="231.0" r="7" fill="var(--ink)"></circle>
+<circle cx="270.9" cy="242.6" r="7" fill="var(--ink)"></circle>
+</svg><p style="text-align:center; margin:.1em 0 0;"><b class="fragment" data-fragment-index="1">סימטרי</b></p></div>
+  <div><svg viewbox="0 0 500 330" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
+<polygon points="275.0,16.0 106.2,260.0 443.8,260.0" fill="var(--unit-bg)" stroke="var(--unit-line)"></polygon>
+<line x1="275.0" y1="16.0" x2="275.0" y2="260.0" stroke="var(--unit)" stroke-width="2" stroke-dasharray="5 5"></line>
+<line x1="70.0" y1="16.0" x2="70.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<line x1="70.0" y1="260.0" x2="480.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
+<text x="60" y="22" text-anchor="end" font-size="17" fill="var(--ink-soft)">0</text>
+<text x="60" y="138" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.2</text>
+<text x="60" y="254" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.4</text>
+<text x="111" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">−0.5</text>
+<text x="214" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0</text>
+<text x="316" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0.5</text>
+<text x="418" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">1</text>
+<text x="275" y="322" text-anchor="middle" font-size="18" fill="var(--ink)">Effect size (d)</text>
+<text x="18" y="138" text-anchor="middle" font-size="18" fill="var(--ink)" transform="rotate(-90 18 138)">SE</text>
+<circle cx="279.1" cy="45.0" r="7" fill="var(--ink)"></circle>
+<circle cx="264.8" cy="62.5" r="7" fill="var(--ink)"></circle>
+<circle cx="291.4" cy="74.1" r="7" fill="var(--ink)"></circle>
+<circle cx="250.4" cy="97.3" r="7" fill="var(--ink)"></circle>
+<circle cx="299.6" cy="103.1" r="7" fill="var(--ink)"></circle>
+<circle cx="275.0" cy="120.6" r="7" fill="var(--ink)"></circle>
+<circle cx="326.2" cy="143.8" r="7" fill="var(--ink)"></circle>
+<circle cx="357.0" cy="178.7" r="7" fill="var(--ink)"></circle>
+<circle cx="299.6" cy="196.1" r="7" fill="var(--ink)"></circle>
+<circle cx="340.6" cy="219.3" r="7" fill="var(--ink)"></circle>
+<circle cx="393.9" cy="231.0" r="7" fill="var(--ink)"></circle>
+</svg><p style="text-align:center; margin:.1em 0 0;"><b class="fragment" data-fragment-index="1">חסרים מחקרים קטנים עם אפקט קטן</b></p></div>
+</div>
+<div style="font-size:.86em;">
+<ul>
+<li class="fragment">לאן נעלמו המחקרים החסרים? <span class="fragment">ייתכן שלא פורסמו: <strong>הטיית פרסום</strong>.</span></li>
+<li class="fragment">מה זה עושה לאפקט המשותף? <span class="fragment">מגדיל אותו.</span></li>
+</ul>
+</div>
+</section>
+<section id="מה-לזכור" class="slide level2 summary-slide">
+<h2>מה לזכור</h2>
 <div>
 <ul>
-<li class="fragment">כש-<span class="math inline">\(\beta_3 = 0\)</span> הקווים מקבילים: המודל אדיטיבי, והשיפוע של <span class="math inline">\(X\)</span> קבוע.</li>
-<li class="fragment">כש-<span class="math inline">\(\beta_3 \ne 0\)</span> הקווים מתפזרים כמניפה; <strong>השיפוע בתרשים הימני הוא קו ישר</strong> ב-<span class="math inline">\(W\)</span>, ו-<span class="math inline">\(\beta_3\)</span> הוא שיפוע הקו הזה.</li>
-<li class="fragment">במודל <strong>ללא מירכוז</strong>, המקדם של <span class="math inline">\(X\)</span> בפלט הוא השיפוע ב-<span class="math inline">\(W = 0\)</span> — נקודה רחוקה מהנתונים, שבה הערך (ולעיתים גם הסימן) שונה לחלוטין מהאפקט בערכים הממשיים של <span class="math inline">\(W\)</span>. אחרי מירכוז, אותה נקודה היא הממוצע.</li>
-<li class="fragment"><strong>ההתאמה לנתונים והניבוי זהים</strong> בשני המצבים; רק הפירוש של <span class="math inline">\(\beta_1\)</span> השתנה.</li>
+<li class="fragment"><strong>אוכלוסייה:</strong> Who, Where, When. סוג הדגימה קובע כמה המדגם מייצג אותה.</li>
+<li class="fragment"><strong>סקירה שיטתית</strong> מגדירה הכול מראש, וחוקר אחר יכול לשחזר אותה. <strong>מטא-אנליזה</strong> מוסיפה לה אפקט משותף.</li>
+<li class="fragment"><strong>Forest plot:</strong> שורה לכל מחקר, ומעוין לאפקט המשותף.</li>
+<li class="fragment"><strong>I²:</strong> איזה חלק מההבדלים בין המחקרים הוא מעבר למקריות.</li>
+<li class="fragment"><strong>Funnel plot</strong> לא סימטרי מעלה חשד להטיית פרסום.</li>
 </ul>
 </div>
-</section>
-<section id="simple-slopes-אפקט-של-x-בערכים-נבחרים-של-w" class="slide level2">
-<h2>Simple slopes: אפקט של X בערכים נבחרים של W</h2>
-<p>הרעיון: לא מפרשים את <span class="math inline">\(\beta_3\)</span> לבדו, אלא מחשבים את השיפוע של <span class="math inline">\(X\)</span> בכמה ערכים אינפורמטיביים של <span class="math inline">\(W\)</span>:</p>
-<p><span class="math display">\[\hat\beta_{\text{simple}}(w) = \hat\beta_1 + \hat\beta_3 w, \qquad SE = \sqrt{Var(\hat\beta_1) + 2w\,Cov(\hat\beta_1,\hat\beta_3) + w^2\,Var(\hat\beta_3)}\]</span></p>
-<div>
-<ul>
-<li class="fragment">הבחירה המקובלת: <strong>ממוצע, ומינוס ואחד SD</strong> — או ערכים בעלי משמעות תוכנית (אחוזונים, סף קליני).</li>
-<li class="fragment">המירכוז שהוזכר קודם הופך את זה לפשוט: מרכזים את <span class="math inline">\(W\)</span> סביב הערך שמעניין אותנו, ו-<span class="math inline">\(\hat\beta_1\)</span> <strong>הוא</strong> ה-simple slope שם, עם שגיאת התקן שלו.</li>
-<li class="fragment">חלופה שאינה תלויה בבחירה שרירותית: <strong>Johnson-Neyman</strong> — מחשבים באילו טווחים של <span class="math inline">\(W\)</span> הרווח סמך של השיפוע אינו כולל אפס.</li>
-</ul>
-</div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>אותו כשל מ-W7.V2</strong></p>
-</div>
-<div class="callout-content">
-<p>“ב-<span class="math inline">\(W\)</span> גבוה השיפוע מובהק, וב-<span class="math inline">\(W\)</span> נמוך לא, ולכן יש אינטראקציה” — טעות גם כאן. ההבדל בין מובהק ללא מובהק אינו מובהק. את קיום האינטראקציה בוחנים ב-<span class="math inline">\(\beta_3\)</span>; ה-simple slopes מתארים <strong>אופי</strong> של אינטראקציה שכבר קיימת.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="אזהרה-אינטראקציה-דורשת-הרבה-יותר-כוח" class="slide level2">
-<h2>אזהרה: אינטראקציה דורשת הרבה יותר כוח</h2>
-<div>
-<ul>
-<li class="fragment">במערך 2×2 מאוזן, שגיאת התקן של אינטראקציה גדולה פי <strong>2</strong> משגיאת התקן של אפקט ראשי (כי היא הפרש של הפרשים: ארבע ממוצעי תאים במקום שניים).</li>
-<li class="fragment">אם האינטראקציה קטנה בחצי מהאפקט הראשי — וזה כבר נדיב — היחס אפקט/שגיאה קטן פי 4, וצריך בערך <strong>פי 16 מהמדגם</strong> כדי להגיע לאותו כוח (Gelman).</li>
-<li class="fragment">ברציפים המצב חמור יותר: מדידה עם שגיאה (reliability &lt; 1) פוגעת ב-<span class="math inline">\(X\)</span> וב-<span class="math inline">\(W\)</span>, והמכפלה <span class="math inline">\(X \cdot W\)</span> יורשת את שניהם — ה-reliability של המכפלה נמוכה מזו של כל אחד מהם.</li>
-</ul>
-</div>
-<div class="callout callout-danger callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>ההשלכה לספרות</strong></p>
-</div>
-<div class="callout-content">
-<p>מחקר במדגם של 100-200 אנשים, שמחפש אינטראקציה ברציפים, הוא כמעט תמיד מחקר <strong>בלי כוח</strong> — ומחקר בלי כוח שמצא אינטראקציה מובהקת מדווח בדרך כלל אפקט מנופח, ולעיתים חיובי-שגוי. זו אחת הסיבות לכך שאינטראקציות מהספרות לא משוחזרות (ראו W8.V3, משבר הרפליקציה).</p>
-</div>
-</div>
-</div>
-</section>
-<section id="עוד-סיבה-לחשד-אינטראקציה-מדומה" class="slide level2">
-<h2>עוד סיבה לחשד: אינטראקציה מדומה</h2>
-<div>
-<ul>
-<li class="fragment">אם <span class="math inline">\(X\)</span> ו-<span class="math inline">\(W\)</span> מתואמים, והאפקט האמיתי של <span class="math inline">\(X\)</span> הוא <strong>לא ליניארי</strong> (למשל <span class="math inline">\(X^2\)</span>), רגרסיה עם איבר <span class="math inline">\(X \cdot W\)</span> בלבד עלולה “לתפוס” את העקמומיות ולהציג אותה כאינטראקציה (Lubinski &amp; Humphreys, 1990).</li>
-<li class="fragment">אותו דבר בכיוון ההפוך: אינטראקציה אמיתית עלולה להיראות כאפקט ריבועי.</li>
-<li class="fragment"><strong>הבדיקה:</strong> להוסיף למודל גם את <span class="math inline">\(X^2\)</span> ו-<span class="math inline">\(W^2\)</span> ולשאול אם <span class="math inline">\(\beta_3\)</span> שורד.</li>
-</ul>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>כלל אצבע</strong></p>
-</div>
-<div class="callout-content">
-<p>אינטראקציה שנמצאה בסריקה חלקית של הנתונים, בלי השערה תאורטית לגבי <strong>כיוון וצורה</strong> מראש — מייצרת מרחב חיפוש (forking paths) גדול מאוד. ההשערה צריכה להגיד לא רק “יש אינטראקציה” אלא “השיפוע של <span class="math inline">\(X\)</span> <strong>עולה</strong> עם <span class="math inline">\(W\)</span>”.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="סיכום-w11.v3" class="slide level2">
-<h2>סיכום W11.V3</h2>
-<ul>
-<li>באינטראקציה בין רציפים אין שני קווים אלא <strong>משטח</strong>: השיפוע של <span class="math inline">\(X\)</span> הוא <span class="math inline">\(\beta_1 + \beta_3 W\)</span>, פונקציה ליניארית של המווסת.</li>
-<li><span class="math inline">\(\beta_1\)</span> הוא השיפוע בנקודה <span class="math inline">\(W = 0\)</span> — ולכן מירכוז (W13.V2) קובע מה המקדם בכלל אומר. הוא לא משנה את <span class="math inline">\(\beta_3\)</span> ואת הניבוי.</li>
-<li><strong>Simple slopes</strong> הם דרך לתאר את האינטראקציה בערכים נבחרים של <span class="math inline">\(W\)</span>; הקיום עצמו נבדק ב-<span class="math inline">\(\beta_3\)</span>, לא בהשוואת מובהקויות.</li>
-<li>אינטראקציה דורשת מדגם גדול בהרבה מאפקט ראשי, ובמיוחד כשהמדידה רועשת. חוסר כוח הוא סיבה נפוצה לממצאים לא יציבים.</li>
-<li>לפני שמאמינים לאינטראקציה, בודקים שהיא לא מסתירה אי-ליניאריות.</li>
-</ul>
 <div class="footer footer-default">
 
 </div>

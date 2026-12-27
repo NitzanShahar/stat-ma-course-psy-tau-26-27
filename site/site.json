@@ -72,7 +72,9 @@
     "W10.K1",
     "W10.V2",
     "W10.T1",
-    "W10.B1"
+    "W10.B1",
+    "W11.V1",
+    "W11.V2"
   ],
   "more_staff": [],
   "general_labels": {
@@ -113,7 +115,8 @@
     "Kruschke 2015",
     "Donders 1868",
     "Sternberg 1969",
-    "Baumann 2020"
+    "Baumann 2020",
+    "Ivie et al. 2020"
   ],
   "weeks": {
     "1": {

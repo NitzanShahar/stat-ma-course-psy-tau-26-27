@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W11.V2 — מנבאים מרובים</title>
+  <title>הערכת אפקט מעבר למחקרים</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -323,308 +323,437 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="c">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W11.V2 — מנבאים מרובים</h1>
-  <p class="subtitle">בהחזקת משתנה קבוע, מישור במקום קו, וכשהמנבאים מתואמים זה עם זה</p>
+  <p class="week-label">שבוע 11</p>
+  <h1 class="title">הערכת אפקט מעבר למחקרים</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">סקירת ספרות ומטא-אנליזה</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להרחיב את המודל הליניארי ליותר ממנבא אחד.</li>
-<li>לפרש מקדם כ<strong>אפקט של <span class="math inline">\(X_1\)</span> בהחזקת <span class="math inline">\(X_2\)</span> קבוע</strong> (holding constant) — ולהבין מה זה אומר גאומטרית.</li>
-<li>להבין למה <strong>collinearity</strong> מנפחת שגיאות תקן ומייצרת מקדמים לא יציבים, אף שהניבוי עצמו נשאר תקין.</li>
-<li>להשוות מודלים לפי מידת הצטמצמות ה-residual, ולשאול אם היא מצדיקה את המורכבות הנוספת.</li>
-</ul>
+<section id="שני-מחקרים-אותה-שאלה" class="slide level2">
+<h2>שני מחקרים, אותה שאלה</h2>
+<div class="centered-content">
+<div style="text-align:center; margin-bottom:.8em;">
+<p>מהו <span class="term">המתאם האמיתי</span> בין שימוש במדיה חברתית לתסמיני דיכאון, אצל בני נוער?</p>
+</div>
+<div class="pair-cards" style="text-align:center;">
+  <div class="soft-card fragment"><h3>איסלנד, 2019</h3><p class="ltr" style="text-align:center; font-size:.75em; color:var(--ink-soft); margin:0;">Thorisdottir et al. (2019)</p><p>10,563 בני נוער</p><p class="ltr" style="font-size:1.5em; font-weight:700; color:var(--seen); text-align:center;">r = 0.20</p></div>
+  <div class="soft-card fragment"><h3>אוסטרליה, 2014</h3><p class="ltr" style="text-align:center; font-size:.75em; color:var(--ink-soft); margin:0;">Blomfield Neira &amp; Barber (2014)</p><p>1,819 בני נוער</p><p class="ltr" style="font-size:1.5em; font-weight:700; color:var(--seen); text-align:center;">r = −0.09</p></div>
+</div>
+<div class="discuss fragment" style="font-size:1em; margin-top:1em;">
+<p>מי צודק?</p>
+</div>
+<div class="ltr" style="text-align:left; font-size:.45em; line-height:1.4; color:var(--ink-soft); margin-top:2em;">
+Blomfield Neira, C. J., &amp; Barber, B. L. (2014). Social networking site use: Linked to adolescents' social self-concept, self-esteem, and depressed mood. <i>Australian Journal of Psychology, 66</i>(1), 56–64.<br>
+Thorisdottir, I. E., Sigurvinsdottir, R., Asgeirsdottir, B. B., Allegrante, J. P., &amp; Sigfusdottir, I. D. (2019). Active and passive social media use and symptoms of anxiety and depressed mood among Icelandic adolescents. <i>Cyberpsychology, Behavior, and Social Networking, 22</i>(8), 535–542.
+</div>
+</div>
 </section>
-<section id="מ-x-אחד-לכמה" class="slide level2">
-<h2>מ-<span class="math inline">\(X\)</span> אחד לכמה</h2>
-<p>המודל שאתם מכירים, עם מנבא נוסף:</p>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \varepsilon_i\]</span></p>
-<p>ובכלליות, עם <span class="math inline">\(p\)</span> מנבאים: <span class="math inline">\(y_i = \beta_0 + \sum_{j=1}^{p} \beta_j X_{ji} + \varepsilon_i\)</span>.</p>
+<section id="סקירת-ספרות" class="slide level2">
+<h2>סקירת ספרות</h2>
+<div class="centered-content">
+<p>סקירת ספרות נותנת “מבט-על” על שאלה אמפירית מסוימת.</p>
+<div class="pair-cards" style="margin-top:.6em;">
+  <div class="soft-card fragment"><h3>יתרונות</h3><ul>
+    <li>למחקר בודד לרוב אין מספיק משאבים כדי להפחית משמעותית את אי-הוודאות.</li>
+    <li>כל מחקר דוגם את האוכלוסייה בצורה מוטה. סקירה מאפשרת לראות מעבר להטיות האלה.</li></ul></div>
+  <div class="soft-card fragment"><h3>אתגרים</h3><ul>
+    <li>המחקרים שונים זה מזה, ולא תמיד אפשר לאגד אותם תחת שאלה אחת.</li>
+    <li>הטיית פרסום מסתירה חלק מהתוצאות שקיימות בקהילה המדעית.</li></ul></div>
+</div>
+</div>
+</section>
+<section id="סוגי-סקירות" class="slide level2">
+<h2>סוגי סקירות</h2>
+<div class="centered-content">
+<div class="soft-card" style="margin-bottom:.6em;"><h3>סקירה נרטיבית <span class="ltr" style="font-weight:400; font-size:.8em;">Narrative review</span></h3><p style="margin:0;">החוקרים בוחרים אילו מאמרים לסקור ומה להסיק מהם, לפי שיקול דעתם.</p></div>
+<div class="soft-card fragment" style="margin-bottom:.6em;"><h3>סקירה שיטתית <span class="ltr" style="font-weight:400; font-size:.8em;">Systematic review</span></h3><p style="margin:0;">השאלה ושיטת החיפוש מוגדרות מראש, וחוקר אחר יכול לשחזר את הסקירה.</p></div>
+<div class="soft-card fragment"><h3>מטא-אנליזה <span class="ltr" style="font-weight:400; font-size:.8em;">Meta-analysis</span></h3><p style="margin:0;">ניתוח כמותני של גודל האפקט מעבר למחקרים. לרוב מגיע כחלק מסקירה שיטתית.</p></div>
+</div>
+</section>
+<section id="צעדים-בסקירה-שיטתית" class="slide level2">
+<h2>צעדים בסקירה שיטתית</h2>
+<div class="centered-content">
+
+<ol style="line-height:1.55;">
+  <li>צוות שופטים</li>
+  <li>שאלה ברורה ומתועדת</li>
+  <li>קריטריונים להכללה ולהוצאה של מחקרים</li>
+  <li>חיפוש מתועד, ואיתור המחקרים</li>
+  <li>הערכת האיכות של כל מחקר</li>
+  <li>הוצאת הנתונים (במטא-אנליזה)</li>
+  <li>הצגת התוצאות: <span class="ltr">flow chart, summary table, forest plot, funnel plot</span></li>
+  <li>פירוש</li>
+</ol>
+</div>
+</section>
+<section id="מה-מחפשים-במאמר" class="slide level2 part-gate">
+<h2>מה מחפשים במאמר</h2>
+<div class="gate">
+  <div class="gate-title">שבעה דברים שמחפשים במאמר</div>
+  <div class="gate-why">קודם מה כל אחד אומר, ואחר כך תבדקו במאמר אמיתי</div>
+</div>
+</section>
+<section id="א.-prisma" class="slide level2">
+<h2>א. PRISMA</h2>
+<div class="centered-content">
+<p>קווים מנחים לדיווח, כדי שכל הסקירות ידווחו באותה צורה:</p>
 <div>
 <ul>
-<li class="fragment"><strong>האמידה לא השתנתה:</strong> מחפשים את המקדמים שמצמצמים את <span class="math inline">\(\sum \varepsilon_i^2\)</span> — אותו עיקרון של least squares.</li>
-<li class="fragment"><strong>מה שהשתנה הוא הפירוש</strong> של כל מקדם.</li>
-<li class="fragment">המודל הזה <strong>אדיטיבי</strong>: האפקט של <span class="math inline">\(X_1\)</span> זהה בכל רמה של <span class="math inline">\(X_2\)</span>. אם רוצים שהאפקט ישתנה — זה איבר המכפלה של W7.V2 (ובמצגת הבאה, עם משתנים רציפים).</li>
+<li class="fragment"><strong>רשימת תיוג:</strong> מה חייב להופיע בכל חלק של המאמר.</li>
+<li class="fragment"><strong>תרשים זרימה:</strong> כמה מחקרים נמצאו, כמה נפסלו ולמה.</li>
 </ul>
 </div>
+<div class="ltr" style="text-align:center; margin-top:.8em;">
+<p><a href="https://www.prisma-statement.org/" target="_blank">prisma-statement.org</a></p>
+</div>
+</div>
 </section>
-<section id="פירוש-המקדם-בהחזקת-קבוע" class="slide level2">
-<h2>פירוש המקדם: “בהחזקת קבוע”</h2>
-<p>נניח: <span class="math inline">\(Y\)</span> = רמת סימפטומים דיכאוניים, <span class="math inline">\(X_1\)</span> = לחץ נתפס, <span class="math inline">\(X_2\)</span> = תמיכה חברתית.</p>
+<section id="ב.-שאלה-חיפוש-וקריטריונים-מוגדרים-מראש" class="slide level2">
+<h2>ב. שאלה, חיפוש וקריטריונים מוגדרים מראש</h2>
+<div class="centered-content">
+<p>מגדירים ומתעדים <strong>לפני</strong> שאוספים את המחקרים:</p>
 <div>
 <ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא ההבדל הצפוי ב-<span class="math inline">\(Y\)</span> בין שני אנשים שנבדלים ביחידה אחת של לחץ <strong>ושווים בתמיכה חברתית</strong>.</li>
-<li class="fragment">זה לא אותו דבר כמו המקדם של לחץ במודל שבו תמיכה חברתית אינה נמצאת. שני המקדמים שווים רק אם <span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> בלתי מתואמים.</li>
-<li class="fragment">ככל ש-<span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> מתואמים יותר, כך המקדם הפשוט והמקדם “בהחזקת קבוע” יכולים להיות שונים יותר — ואפילו בסימן הפוך.</li>
+<li class="fragment"><strong>שאלה:</strong> איזה אפקט, ובאיזו אוכלוסייה.</li>
+<li class="fragment"><strong>חיפוש:</strong> באילו מאגרים, ובאילו מילים.</li>
+<li class="fragment"><strong>קריטריונים:</strong> אילו מחקרים נכנסים, ואילו לא.</li>
 </ul>
 </div>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>“בהחזקת קבוע” הוא סטטיסטי, לא ניסויי</strong></p>
-</div>
-<div class="callout-content">
-<p>לא החזקנו שום דבר קבוע. השוונו בין אנשים שבמקרה דומים ב-<span class="math inline">\(X_2\)</span>. השאלה <strong>אילו</strong> משתנים ראוי להחזיק קבועים אינה שאלה של המודל — זו שאלה של הגרף מהשבוע העשירי. נחזור לזה ב-W11.V5.</p>
-</div>
+<div class="fragment" style="margin-top:.8em;">
+<p><strong>למה מראש?</strong> כדי שלא נבחר מחקרים לפי התוצאה שלהם. רצוי גם לרשום את התוכנית במאגר ציבורי, כמו <a href="https://www.crd.york.ac.uk/PROSPERO/" target="_blank">PROSPERO</a>.</p>
 </div>
 </div>
 </section>
-<section id="גאומטריה-מישור-במקום-קו" class="slide level2">
-<h2>גאומטריה: מישור במקום קו</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="מנבא-אחד">מנבא אחד</h3>
-<ul>
-<li>הנתונים חיים במרחב דו-ממדי: <span class="math inline">\((X, Y)\)</span>.</li>
-<li>המודל הוא <strong>קו</strong>.</li>
-<li>ה-residual הוא המרחק האנכי של כל נקודה מהקו.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="שני-מנבאים">שני מנבאים</h3>
-<ul>
-<li>הנתונים חיים במרחב תלת-ממדי: <span class="math inline">\((X_1, X_2, Y)\)</span>.</li>
-<li>המודל הוא <strong>מישור</strong>.</li>
-<li>ה-residual הוא המרחק האנכי של כל נקודה מהמישור.</li>
-</ul>
+<section id="איפה-מחפשים" class="slide level2">
+<h2>איפה מחפשים</h2>
+<div class="centered-content">
+
+<div class="centered-table">
+<table style="font-size:.85em; width:100%;">
+  <tbody>
+    <tr><td><b>חיפוש בסיסי</b></td><td>בדיוק מה שכתבתם</td><td><span class="ltr">PubMed, Scopus</span></td></tr>
+    <tr class="fragment"><td><b>לפי רלוונטיות</b></td><td>המנוע מדרג עבורכם</td><td><span class="ltr">Google Scholar, Semantic Scholar</span></td></tr>
+    <tr class="fragment"><td><b>עם AI</b></td><td>שואלים שאלה ומקבלים סיכום</td><td><span class="ltr">Elicit, Scite</span></td></tr>
+    <tr class="fragment"><td><b>הורים וצאצאים</b></td><td>את מי המאמר ציטט, ומי ציטט אותו</td><td><span class="ltr">Google Scholar, Connected Papers</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="discuss fragment" style="font-size:.9em; margin-top:1em;">
+<p>איזה מהם מתאים לסקירה שיטתית, שחוקר אחר צריך לשחזר?</p>
 </div>
 </div>
+</section>
+<section id="ג.-בקרת-איכות" class="slide level2">
+<h2>ג. בקרת איכות</h2>
+<div class="centered-content">
+<p>לכל מחקר נותנים ציון איכות, לפי רשימת שאלות קבועה. למשל:</p>
 <div>
 <ul>
-<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא השיפוע של המישור <strong>בכיוון ציר <span class="math inline">\(X_1\)</span></strong>; <span class="math inline">\(\beta_2\)</span> הוא השיפוע בכיוון ציר <span class="math inline">\(X_2\)</span>.</li>
-<li class="fragment">כל חתך של המישור לאורך <span class="math inline">\(X_1\)</span> הוא קו באותו שיפוע — וזו בדיוק משמעות ה<strong>אדיטיביות</strong>.</li>
-<li class="fragment">עם שלושה מנבאים ויותר זה hyperplane שאי אפשר לצייר, אבל הרעיון זהה.</li>
+<li class="fragment">האם האוכלוסייה הוגדרה בבירור?</li>
+<li class="fragment">האם המשתתפים מייצגים את האוכלוסייה?</li>
+<li class="fragment">האם המדדים תקפים ומהימנים?</li>
 </ul>
 </div>
-</section>
-<section id="collinearity-כשהמנבאים-מתואמים" class="slide level2">
-<h2>Collinearity: כשהמנבאים מתואמים</h2>
-<div>
-<ul>
-<li class="fragment">כש-<span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> מתואמים חזק, ענן הנקודות במישור <span class="math inline">\((X_1, X_2)\)</span> הוא אליפסה צרה.</li>
-<li class="fragment">המישור מוצב היטב <strong>בתוך</strong> האליפסה — לכן הניבוי תקין.</li>
-<li class="fragment">אבל הנטייה שלו <strong>לרוחב</strong> האליפסה (כיוון שבו <span class="math inline">\(X_1\)</span> עולה ו-<span class="math inline">\(X_2\)</span> יורד) כמעט לא נקבעת על ידי הנתונים: שולחן שכל רגליו בשורה אחת.</li>
-</ul>
-</div>
-<p>עבור מנבא <span class="math inline">\(j\)</span>, שגיאת התקן של המקדם היא:</p>
-<p><span class="math display">\[SE(\hat\beta_j) = \frac{\sigma}{s_{X_j}\sqrt{n-1}} \cdot \sqrt{\text{VIF}_j}, \qquad \text{VIF}_j = \frac{1}{1 - R_j^2}\]</span></p>
-<p>כאשר <span class="math inline">\(R_j^2\)</span> הוא ה-<span class="math inline">\(R^2\)</span> מהחיזוי של <span class="math inline">\(X_j\)</span> מכל שאר המנבאים. בשני מנבאים: <span class="math inline">\(R_j^2 = r^2\)</span>.</p>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>VIF בפועל</strong></p>
-</div>
-<div class="callout-content">
-<p><span class="math inline">\(r = 0.9\)</span> נותן <span class="math inline">\(\text{VIF} \approx 5.3\)</span>, כלומר שגיאת התקן גדולה פי <span class="math inline">\(\sqrt{5.3} \approx 2.3\)</span>. <span class="math inline">\(r = 0.99\)</span> נותן <span class="math inline">\(\text{VIF} \approx 50\)</span>, כלומר פי 7 בערך.</p>
-</div>
+<div class="fragment" style="margin-top:.8em;">
+<p>רצוי ששני שופטים ייתנו ציונים, בלי תלות זה בזה.</p>
 </div>
 </div>
 </section>
-<section id="הדגמה-אינטראקטיבית-קולינאריות-ואי-יציבות-המקדמים" class="slide level2">
-<h2>הדגמה אינטראקטיבית: קולינאריות ואי-יציבות המקדמים</h2>
-<p>האמת קבועה: <span class="math inline">\(\beta_1 = \beta_2 = 1\)</span>, <span class="math inline">\(\sigma = 2\)</span>. בכל שינוי בסליידר מוגרלות 300 דגימות חדשות ובכל אחת נאמד המודל.</p>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>המתאם בין X1 ל-X2 (r): <b id="rval_mc">0.30</b>
-      <input type="range" id="r_mc" min="0" max="0.99" step="0.01" value="0.3"></label>
-    <label>גודל המדגם (n): <b id="nval_mc">60</b>
-      <input type="range" id="n_mc" min="30" max="200" step="10" value="60"></label>
-    <button id="btn_mc" style="font-size:0.9em; padding:3px 12px;">דגימות חדשות</button>
-  </div>
-  <div style="display:flex; flex-wrap:wrap; gap:8px;">
-    <div id="demo-mc-hist" style="flex:1 1 320px; height:300px;"></div>
-    <div id="demo-mc-sc" style="flex:1 1 320px; height:300px;"></div>
-  </div>
-  <div id="out_mc" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
+<section id="ד.-flow-chart" class="slide level2 example-slide">
+<h2>ד. Flow chart</h2>
+<div class="demo-note" style="margin:0 0 .3em;">
+<p>דוגמה מומצאת: האם אימון גופני מפחית חרדה?</p>
 </div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<svg viewbox="0 0 1120 540" style="display:block; width:100%; max-height:510px; direction:ltr;" font-family="Arial, sans-serif" aria-label="תרשים זרימה מומצא: 500 רשומות, 420 אחרי הסרת כפילויות, 60 נקראו במלואם, 6 נכללו">
+  <defs><marker id="v2-a" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#001a24"></path></marker></defs>
+  <g text-anchor="middle" font-size="21" fill="var(--ink)">
+    <rect x="190" y="8" width="380" height="82" rx="10" fill="#fff" stroke="var(--unit-line)" stroke-width="2"></rect>
+    <text x="380" y="42">Records identified</text><text x="380" y="74" font-size="25" font-weight="700">500</text>
+    <g class="fragment"><line x1="380" y1="90" x2="380" y2="146" stroke="#001a24" stroke-width="2" marker-end="url(#v2-a)"></line>
+    <rect x="190" y="148" width="380" height="82" rx="10" fill="#fff" stroke="var(--unit-line)" stroke-width="2"></rect>
+    <text x="380" y="182">Titles and abstracts screened</text><text x="380" y="214" font-size="25" font-weight="700">420</text></g>
+    <g class="fragment"><line x1="570" y1="189" x2="678" y2="189" stroke="#001a24" stroke-width="2" marker-end="url(#v2-a)"></line>
+    <rect x="680" y="153" width="420" height="72" rx="10" fill="var(--panel)"></rect><text x="890" y="197">Excluded: <tspan font-weight="700">360</tspan></text>
+    <line x1="380" y1="230" x2="380" y2="286" stroke="#001a24" stroke-width="2" marker-end="url(#v2-a)"></line>
+    <rect x="190" y="288" width="380" height="82" rx="10" fill="#fff" stroke="var(--unit-line)" stroke-width="2"></rect>
+    <text x="380" y="322">Full texts assessed</text><text x="380" y="354" font-size="25" font-weight="700">60</text></g>
+    <g class="fragment"><line x1="570" y1="329" x2="678" y2="329" stroke="#001a24" stroke-width="2" marker-end="url(#v2-a)"></line>
+    <rect x="680" y="262" width="420" height="140" rx="10" fill="var(--panel)"></rect><text x="890" y="294">Excluded: <tspan font-weight="700">54</tspan></text>
+    <text x="890" y="326" font-size="18">No control group (30)</text><text x="890" y="354" font-size="18">No anxiety measure (15)</text><text x="890" y="382" font-size="18">Not in English (9)</text>
+    <line x1="380" y1="370" x2="380" y2="426" stroke="#001a24" stroke-width="2" marker-end="url(#v2-a)"></line>
+    <rect x="190" y="428" width="380" height="90" rx="10" fill="var(--unit-bg)" stroke="var(--unit)" stroke-width="3"></rect>
+    <text x="380" y="464">Included in meta-analysis</text><text x="380" y="500" font-size="30" font-weight="700">6</text></g>
+  </g>
+</svg>
+</section>
+<section id="ה.-summary-table" class="slide level2">
+<h2>ה. Summary table</h2>
+<div class="centered-content">
+<p>שורה לכל מחקר: מי השתתף, מה נמדד, ומה נמצא.</p>
+
+<table class="ltr" style="font-size:.78em; width:100%; margin-top:.5em;">
+  <thead><tr><th>Study</th><th>Sample</th><th>N</th><th>Anxiety measure</th><th>d</th></tr></thead>
+  <tbody>
+    <tr><td>Study A</td><td>Students</td><td>40</td><td>STAI</td><td>0.86</td></tr>
+    <tr><td>Study B</td><td>Older adults</td><td>60</td><td>GAD-7</td><td>0.10</td></tr>
+    <tr><td>Study C</td><td>Students</td><td>80</td><td>STAI</td><td>0.65</td></tr>
+    <tr><td>Study D</td><td>Patients</td><td>120</td><td>BAI</td><td>0.02</td></tr>
+    <tr><td>Study E</td><td>Adults</td><td>200</td><td>GAD-7</td><td>0.50</td></tr>
+    <tr><td>Study F</td><td>Adults</td><td>400</td><td>GAD-7</td><td>0.30</td></tr>
+  </tbody>
+</table>
+<div class="discuss fragment" style="font-size:.9em; margin-top:.8em;">
+<p>במה המחקרים שונים זה מזה?</p>
+</div>
+</div>
+</section>
+<section id="ו.-forest-plot" class="slide level2 example-slide">
+<h2>ו. Forest plot</h2>
+
+<div class="demo-panel" style="padding:6px 14px;">
+  <svg id="fp-svg" viewbox="0 0 1120 450" style="width:100%; height:auto; display:block; direction:ltr;" aria-label="Forest plot של שישה מחקרים מומצאים, והאפקט המשותף"></svg>
+</div>
+<div class="rp-note" id="fp-note" style="min-height:2.8em; font-size:.62em;"></div>
 <script>
-(function() {
-  const B0 = 1, B1 = 1, B2 = 1, SIGMA = 2, REPS = 300;
-  function randn() {
-    let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  function sd(a) {
-    const m = a.reduce((s, x) => s + x, 0) / a.length;
-    return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1));
-  }
-  function mean(a) { return a.reduce((s, x) => s + x, 0) / a.length; }
-
-  let res = null;
-
-  function simulate() {
-    const r = parseFloat(document.getElementById('r_mc').value);
-    const n = parseInt(document.getElementById('n_mc').value);
-    const out = { r: r, n: n, b1: [], b2: [], se1: [], rmse: [] };
-    for (let rep = 0; rep < REPS; rep++) {
-      const x1 = new Array(n), x2 = new Array(n), y = new Array(n), mu = new Array(n);
-      for (let i = 0; i < n; i++) {
-        x1[i] = randn();
-        x2[i] = r * x1[i] + Math.sqrt(1 - r * r) * randn();
-        mu[i] = B0 + B1 * x1[i] + B2 * x2[i];
-        y[i] = mu[i] + SIGMA * randn();
-      }
-      const m1 = mean(x1), m2 = mean(x2), my = mean(y);
-      let S11 = 0, S22 = 0, S12 = 0, S1y = 0, S2y = 0, Syy = 0;
-      for (let i = 0; i < n; i++) {
-        const a = x1[i] - m1, b = x2[i] - m2, c = y[i] - my;
-        S11 += a * a; S22 += b * b; S12 += a * b;
-        S1y += a * c; S2y += b * c; Syy += c * c;
-      }
-      const det = S11 * S22 - S12 * S12;
-      const b1 = (S22 * S1y - S12 * S2y) / det;
-      const b2 = (S11 * S2y - S12 * S1y) / det;
-      const b0 = my - b1 * m1 - b2 * m2;
-      const sse = Syy - b1 * S1y - b2 * S2y;
-      const s2 = sse / (n - 3);
-      out.b1.push(b1); out.b2.push(b2);
-      out.se1.push(Math.sqrt(s2 * S22 / det));
-      let e2 = 0;
-      for (let i = 0; i < n; i++) {
-        const d = b0 + b1 * x1[i] + b2 * x2[i] - mu[i];
-        e2 += d * d;
-      }
-      out.rmse.push(Math.sqrt(e2 / n));
+  window.W11 = (function () {
+    // שישה מחקרים מומצאים, אותם מחקרים כמו ב-Summary table. SE = 2 / √N, והאפקט המשותף הוא ממוצע משוקלל ב-1/SE²
+    const S = [['Study A', 40, .86], ['Study B', 60, .10], ['Study C', 80, .65], ['Study D', 120, .02], ['Study E', 200, .50], ['Study F', 400, .30]].map(q => ({ name: q[0], d: q[2], se: 2 / Math.sqrt(q[1]) }));
+    const w = S.map(q => 1 / q.se ** 2), W = w.reduce((a, b) => a + b, 0), m = S.reduce((a, q, i) => a + w[i] * q.d, 0) / W, half = 1.96 / Math.sqrt(W);
+    const Q = S.reduce((a, q, i) => a + w[i] * (q.d - m) ** 2, 0);
+    const f = v => v.toFixed(2).replace('-', '−'), X = v => 330 + (v + .5) / 2 * 520, Y = i => 58 + i * 46;
+    function forest(svg, o) {
+      const yP = Y(S.length) + 18, ax = yP + 38, T = (x, y, t, a, e) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="21" fill="var(--ink)" ${e || ''}>${t}</text>`;
+      let s = `<g font-family="Arial, Helvetica, sans-serif">` + T(20, 22, 'Study', 'start', 'font-weight="700"') + T(1100, 22, 'd [95% CI]', 'end', 'font-weight="700"');
+      if (o.zero) s += `<line x1="${X(0)}" y1="32" x2="${X(0)}" y2="${ax}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+      S.forEach((q, i) => {
+        if (o.only != null && i !== o.only) return;
+        const z = 8 + Math.sqrt(w[i] / W) * 30, c = o.only === i ? 'var(--seen)' : 'var(--ink)', lo = q.d - 1.96 * q.se, hi = q.d + 1.96 * q.se;
+        s += T(20, Y(i) + 7, q.name, 'start') + `<line x1="${X(lo)}" y1="${Y(i)}" x2="${X(hi)}" y2="${Y(i)}" stroke="${c}" stroke-width="2"/><rect x="${X(q.d) - z / 2}" y="${Y(i) - z / 2}" width="${z}" height="${z}" fill="${c}"/>` + T(1100, Y(i) + 7, `${f(q.d)} [${f(lo)}, ${f(hi)}]`, 'end');
+      });
+      if (o.pooled) s += `<line x1="20" y1="${yP - 26}" x2="1100" y2="${yP - 26}" stroke="var(--rule)"/>` + T(20, yP + 7, 'All studies', 'start', 'font-weight="700"') + `<polygon points="${X(m - half)},${yP} ${X(m)},${yP - 14} ${X(m + half)},${yP} ${X(m)},${yP + 14}" fill="var(--hidden)"/>` + T(1100, yP + 7, `${f(m)} [${f(m - half)}, ${f(m + half)}]`, 'end', 'font-weight="700"');
+      s += `<line x1="${X(-.5)}" y1="${ax}" x2="${X(1.5)}" y2="${ax}" stroke="var(--ink)" stroke-width="1.4"/>`;
+      [-.5, 0, .5, 1, 1.5].forEach(t => { s += `<line x1="${X(t)}" y1="${ax}" x2="${X(t)}" y2="${ax + 6}" stroke="var(--ink)"/>` + T(X(t), ax + 28, String(t).replace('-', '−'), 'middle'); });
+      svg.innerHTML = s + T(X(.5), ax + 54, 'Effect size (d)', 'middle', 'font-style="italic"') + '</g>';
     }
-    res = out;
-  }
-
-  function draw() {
-    if (!res) return;
-    document.getElementById('rval_mc').textContent = res.r.toFixed(2);
-    document.getElementById('nval_mc').textContent = res.n;
-
-    const hist = { x: res.b1, type: 'histogram', nbinsx: 40,
-                   marker: { color: '#2980b9' }, name: 'β1 נאמד' };
-    Plotly.newPlot('demo-mc-hist', [hist], {
-      title: { text: 'התפלגות β1 הנאמד ב-300 דגימות', font: { size: 13 } },
-      xaxis: { title: 'β1 נאמד', range: [-6, 8] },
-      yaxis: { title: 'מספר דגימות' },
-      shapes: [{ type: 'line', x0: B1, x1: B1, y0: 0, y1: 1, yref: 'paper',
-                 line: { color: '#27ae60', width: 3, dash: 'dash' } }],
-      margin: { t: 40, b: 45, l: 50, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const sc = { x: res.b1, y: res.b2, mode: 'markers', type: 'scatter',
-                 marker: { color: '#2980b9', size: 5, opacity: 0.45 }, name: 'דגימות' };
-    const truth = { x: [B1], y: [B2], mode: 'markers', type: 'scatter',
-                    marker: { color: '#c0392b', size: 13, symbol: 'star' }, name: 'האמת' };
-    Plotly.newPlot('demo-mc-sc', [sc, truth], {
-      title: { text: 'כל נקודה: (β1, β2) מדגימה אחת', font: { size: 13 } },
-      xaxis: { title: 'β1 נאמד', range: [-6, 8] },
-      yaxis: { title: 'β2 נאמד', range: [-6, 8] },
-      showlegend: false,
-      margin: { t: 40, b: 45, l: 50, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const sumB = res.b1.map((v, i) => v + res.b2[i]);
-    const vif = 1 / (1 - res.r * res.r);
-    const el = document.getElementById('out_mc');
-    el.textContent = 'VIF = ' + vif.toFixed(1) +
-      '  ·  SD של β1 בין דגימות = ' + sd(res.b1).toFixed(2) +
-      '  ·  SE ממוצע = ' + mean(res.se1).toFixed(2) +
-      '  ·  SD של β1+β2 = ' + sd(sumB).toFixed(2) +
-      '  ·  שגיאת הניבוי (RMSE) = ' + mean(res.rmse).toFixed(2);
-    if (vif > 5) { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-    else { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-  }
-
-  function redo() { simulate(); draw(); }
-  ['r_mc', 'n_mc'].forEach(id => document.getElementById(id).addEventListener('input', redo));
-  document.getElementById('btn_mc').addEventListener('click', redo);
-  if (window.Reveal && Reveal.on) {
-    Reveal.on('slidechanged', function() {
-      setTimeout(function() {
-        try { Plotly.Plots.resize('demo-mc-hist'); Plotly.Plots.resize('demo-mc-sc'); } catch (e) {}
-      }, 150);
-    });
-  }
-  setTimeout(redo, 400);
-})();
+    const hook = fn => { const h = () => { ['fragmentshown', 'fragmenthidden', 'slidechanged', 'ready'].forEach(e => Reveal.on(e, fn)); fn(); }; if (window.Reveal && Reveal.on) h(); else window.addEventListener('load', () => { if (window.Reveal) h(); fn(); }); };
+    const step = el => { const c = el.closest('section'); return c ? c.querySelectorAll('.fragment.visible').length : 9; };
+    return { S, m, Q, forest, hook, step };
+  })();
+  (function () {
+    const W = window.W11, svg = document.getElementById('fp-svg');
+    const notes = ['כל שורה היא מחקר. הריבוע הוא האומדן של המחקר (נקודת ה-ML), ואורך הקו הוא רווח הסמך.',
+      'גודל הריבוע הוא המשקל של המחקר. מחקר גדול: קו קצר וריבוע גדול יותר.',
+      'הקו האנכי הוא "אין אפקט". מחקר שהקו שלו חוצה את 0 דיווח על אפקט לא מובהק.',
+      'המעוין הוא האפקט המשותף לכל המחקרים, ורוחבו מראה כמה אנחנו בטוחים בו.'];
+    W.hook(() => { const k = /print-pdf/.test(location.search) ? 3 : Math.min(3, W.step(svg)); W.forest(svg, { only: k === 0 ? 4 : null, zero: k >= 2, pooled: k >= 3 }); document.getElementById('fp-note').textContent = notes[k]; });
+  })();
 </script>
+<div style="position:absolute; height:0; overflow:hidden;"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 </section>
-<section id="מה-ההדגמה-מראה" class="slide level2">
-<h2>מה ההדגמה מראה</h2>
+<section id="איך-מחשבים-גודל-האפקט" class="slide level2">
+<h2>איך מחשבים: גודל האפקט</h2>
+<div class="centered-content">
+<p>קודם כל מחקר צריך לדווח על אפקט באותן יחידות. לכן משתמשים במדד מתוקנן.</p>
+<div class="pair-cards" style="margin-top:.8em; text-align:center;">
+  <div class="soft-card fragment"><h3>קשר בין שני רציפים</h3><p>מתאם Pearson</p><p>\(r\)</p></div>
+  <div class="soft-card fragment"><h3>הבדל בין שתי קבוצות</h3><p>Cohen's d, או SMD</p><p>\(d = \dfrac{M_1 - M_2}{SD_{pooled}}\)</p><p style="color:var(--ink-soft); font-size:.85em;">Standardized Mean Difference</p></div>
+</div>
+</div>
+</section>
+<section id="איך-מחשבים-משקל-וממוצע" class="slide level2">
+<h2>איך מחשבים: משקל וממוצע</h2>
+<div class="centered-content">
+<p>מחקר מדויק יותר (שגיאת תקן קטנה) מקבל משקל גדול יותר:</p>
+<p><span class="math display">\[w_i = \frac{1}{SE_i^2}\]</span></p>
+<div class="fragment">
+<p>האפקט המשותף הוא ממוצע משוקלל של המחקרים:</p>
+<p><span class="math display">\[\bar{d} = \frac{\sum w_i \cdot d_i}{\sum w_i}\]</span></p>
+</div>
+<div class="fragment" style="margin-top:.4em;">
+<p>ככל שהמדגם גדול יותר, שגיאת התקן קטנה, והמשקל גדל.</p>
+</div>
+</div>
+</section>
+<section id="הטרוגניות-בין-מחקרים" class="slide level2">
+<h2>הטרוגניות בין מחקרים</h2>
+<div style="display:flex; gap:30px; margin-top:.2em;">
+  <svg id="het-a" viewbox="0 0 540 330" style="flex:1; min-width:0; height:285px;" aria-label="מחקרים שמסכימים זה עם זה"></svg>
+  <svg id="het-b" class="fragment" viewbox="0 0 540 330" style="flex:1; min-width:0; height:285px;" aria-label="מחקרים שלא מסכימים זה עם זה"></svg>
+</div>
+<script>
+  (function () {
+    const se = [.05, .09, .04, .07, .1, .06], z = [.7, -.9, -.4, 1.1, .5, -1], d = [-.2, .22, -.04, .27, -.14, .05];
+    [['het-a', se.map((s, i) => .12 + s * z[i]), 'Low heterogeneity'], ['het-b', se.map((s, i) => .12 + d[i]), 'High heterogeneity']].forEach(([id, y, t]) => {
+      const X = v => 270 + (v - .12) * 480; let h = `<text x="270" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)" font-family="Arial">${t}</text><line x1="${X(0)}" y1="42" x2="${X(0)}" y2="290" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+      y.forEach((v, i) => { const c = 62 + i * 34; h += `<line x1="${X(v - 1.96 * se[i])}" y1="${c}" x2="${X(v + 1.96 * se[i])}" y2="${c}" stroke="var(--ink)" stroke-width="2"/><rect x="${X(v) - 6}" y="${c - 6}" width="12" height="12" fill="var(--ink)"/>`; });
+      const w = se.map(s => 1 / (s * s + (id === 'het-b' ? .034 : 0))), W = w.reduce((a, b) => a + b), m = y.reduce((a, v, i) => a + v * w[i], 0) / W, q = 1.96 / Math.sqrt(W);
+      h += `<polygon points="${X(m - q)},270 ${X(m)},258 ${X(m + q)},270 ${X(m)},282" fill="var(--hidden)"/><line x1="40" y1="292" x2="500" y2="292" stroke="var(--ink)" stroke-width="1.4"/><text x="${X(0)}" y="318" text-anchor="middle" font-size="19" fill="var(--ink)" font-family="Arial">0</text>`;
+      document.getElementById(id).innerHTML = h;
+    });
+  })();
+</script>
+<div class="fragment">
+<p><strong>למה מחקרים לא מסכימים?</strong></p>
+</div>
+<div style="font-size:.9em;">
+<ul>
+<li class="fragment">הבדלים באוכלוסייה</li>
+<li class="fragment">הבדלים בשיטת המדידה</li>
+<li class="fragment">מקריות של דגימה</li>
+</ul>
+</div>
+</section>
+<section id="כמה-הטרוגניות-i²" class="slide level2">
+<h2>כמה הטרוגניות? I²</h2>
+<div class="centered-content">
+<div style="text-align:center; font-size:1.05em; line-height:1.5;">
+<p>ראינו הבדלים בין המחקרים.<br><strong><span class="math inline">\(I^2\)</span> הוא החלק מההבדלים האלה שמקריות של דגימה לא מסבירה.</strong></p>
+</div>
+
+<div class="fragment" style="margin-top:1em;">
+<table class="ltr" style="margin:0 auto; font-size:.8em; text-align:left;">
+  <tbody><tr><td style="text-align:left;"><b>0% to 40%</b></td><td style="text-align:left;">might not be important</td></tr>
+  <tr><td style="text-align:left;"><b>30% to 60%</b></td><td style="text-align:left;">moderate heterogeneity</td></tr>
+  <tr><td style="text-align:left;"><b>50% to 90%</b></td><td style="text-align:left;">substantial heterogeneity</td></tr>
+  <tr><td style="text-align:left;"><b>75% to 100%</b></td><td style="text-align:left;">considerable heterogeneity</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+<section id="איך-מחשבים-i²" class="slide level2">
+<h2>איך מחשבים I²</h2>
+<div class="centered-content">
+<p><span class="math display">\[Q = \sum w_i\,(d_i - \bar{d})^2 \qquad\qquad I^2 = \frac{Q - df}{Q} \times 100\%\]</span></p>
+<div style="font-size:.9em;">
+<ul>
+<li class="fragment"><span class="math inline">\(Q\)</span>: כמה המחקרים רחוקים מהאפקט המשותף, בפועל.</li>
+<li class="fragment"><span class="math inline">\(df = k - 1\)</span>: כמה <span class="math inline">\(Q\)</span> היה יוצא בערך, אילו רק המקריות הבדילה בין <span class="math inline">\(k\)</span> המחקרים.</li>
+</ul>
+</div>
+<div class="fragment" style="margin-top:.6em;">
+  <div style="font-size:.8em; margin-bottom:.4em;"><b>בדוגמה שלנו, 6 מחקרים:</b> יצא 10, והיינו מצפים ל-5.</div>
+  <div style="display:flex; height:52px; font-size:.8em; font-weight:700; color:#fff; text-align:center; line-height:52px;">
+    <div style="flex:1; background:var(--ink-soft);">5 צפוי ממקריות</div>
+    <div style="flex:1; background:var(--hidden);">5 מעבר למקריות</div>
+  </div>
+  <div class="ltr" style="text-align:center; font-weight:700; margin-top:.35em;">5 / 10 = 50%</div>
+</div>
+</div>
+</section>
+<section id="ז.-funnel-plot" class="slide level2 example-slide">
+<h2>ז. Funnel plot</h2>
+<div class="demo-panel" style="padding:6px 14px;">
+  <svg id="fu-svg" viewbox="0 0 1000 440" style="width:100%; max-height:430px; height:auto; display:block; direction:ltr;" aria-label="Funnel plot: גודל האפקט מול שגיאת התקן"></svg>
+</div>
+<div class="rp-note" id="fu-note" style="min-height:2.8em; font-size:.62em;"></div>
+<script>
+  // ציור משותף: נקודות (אפקט, SE), קו האפקט המשותף ומשפך של 95%
+  W11.funnel = function (svg, pts, o) {
+    const X = v => 110 + (v - o.x0) / (o.x1 - o.x0) * 850, Y = v => 20 + v / o.s1 * 340, T = (x, y, t, a, e) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="19" fill="var(--ink)" ${e || ''}>${t}</text>`;
+    let h = `<g font-family="Arial, Helvetica, sans-serif">`;
+    if (o.cone) h += `<polygon points="${X(o.m)},${Y(0)} ${X(o.m - 1.96 * o.s1)},${Y(o.s1)} ${X(o.m + 1.96 * o.s1)},${Y(o.s1)}" fill="var(--model-bg)" stroke="var(--model)" stroke-width="1.6" stroke-dasharray="6 5"/><line x1="${X(o.m)}" y1="${Y(0)}" x2="${X(o.m)}" y2="${Y(o.s1)}" stroke="var(--hidden)" stroke-width="2.5"/>`;
+    pts.forEach(p => { if (p.off && !o.ghost) return; h += `<circle cx="${X(p.x)}" cy="${Y(p.s)}" r="7.5" fill="${p.off ? 'none' : 'var(--seen)'}" stroke="${p.off ? 'var(--ink-faint)' : 'var(--seen)'}" stroke-width="1.8" ${p.off ? 'stroke-dasharray="3 3"' : ''}/>`; });
+    h += `<line x1="110" y1="20" x2="110" y2="360" stroke="var(--ink)" stroke-width="1.5"/><line x1="110" y1="360" x2="960" y2="360" stroke="var(--ink)" stroke-width="1.5"/>`;
+    o.xt.forEach(v => { h += `<line x1="${X(v)}" y1="360" x2="${X(v)}" y2="366" stroke="var(--ink)"/>` + T(X(v), 388, String(v).replace('-', '−'), 'middle'); });
+    o.st.forEach(v => { h += T(100, Y(v) + 6, v, 'end'); });
+    svg.innerHTML = h + T(535, 424, o.xl, 'middle', 'font-style="italic"') + T(36, 190, 'Standard error', 'middle', 'font-style="italic" transform="rotate(-90 36 190)"') + '</g>';
+  };
+  (function () {
+    const svg = document.getElementById('fu-svg'); let s = 77; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R());
+    // מחקרים מדומים, אפקט אמיתי d = 0.3. הטיית פרסום: מחקר קטן ולא מובהק לא מתפרסם. זוגות משלימים, כדי שהתמונה המלאה תהיה סימטרית
+    const P = []; for (let i = 0; i < 22; i++) { const se = .05 + .33 * Math.sqrt((i + .5) / 22), e = Math.max(-1.9, Math.min(1.9, g())); P.push({ x: .3 + se * e, s: se }, { x: .3 - se * e * .92, s: Math.min(.39, se + .012) }); }
+    P.forEach(p => p.hide = p.s > .13 && p.x / p.s < 1.64);
+    const mean = a => { let w = 0, t = 0; a.forEach(p => { w += 1 / p.s ** 2; t += p.x / p.s ** 2; }); return t / w; };
+    const mA = mean(P), mP = mean(P.filter(p => !p.hide));
+    const notes = ['כל נקודה היא מחקר. ציר ה-X הוא גודל האפקט, וציר ה-Y הוא שגיאת התקן: ככל שהמחקר גבוה יותר בגרף, הוא מדויק יותר.',
+      'בהיעדר הטיה מתקבל משפך הפוך וסימטרי. מחקרים קטנים מתפזרים יותר, לשני הצדדים.',
+      'הטיית פרסום: מחקרים קטנים שלא מצאו אפקט לא התפרסמו.',
+      `מה שנשאר לא סימטרי, והאפקט המשותף נראה גדול מדי: ${mP.toFixed(2)} במקום ${mA.toFixed(2)}.`];
+    W11.hook(() => { const k = Math.min(3, W11.step(svg)); W11.funnel(svg, P.map(p => ({ ...p, off: k >= 2 && p.hide })), { x0: -.8, x1: 1.4, s1: .42, m: k >= 3 ? mP : mA, cone: k >= 1, ghost: k === 2, xt: [-.5, 0, .5, 1], st: [0, .1, .2, .3, .4], xl: 'Effect size (d)' }); document.getElementById('fu-note').textContent = notes[k]; });
+  })();
+</script>
+<div style="position:absolute; height:0; overflow:hidden;"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section id="כשנתקלים-במטא-אנליזה" class="slide level2 summary-slide">
+<h2>כשנתקלים במטא-אנליזה</h2>
+
+<ol style="list-style:none; padding:0; font-size:.86em; line-height:1.5;">
+  <li><b>א.</b> האם דווח לפי PRISMA?</li>
+  <li><b>ב.</b> האם השאלה, החיפוש והקריטריונים הוגדרו ונרשמו מראש?</li>
+  <li><b>ג.</b> האם נעשתה בקרת איכות?</li>
+  <li><b>ד.</b> מה לומדים מה-flow chart?</li>
+  <li><b>ה.</b> האם יש summary table, ומה רואים בה?</li>
+  <li><b>ו.</b> מה רואים ב-forest plot: מה האפקט המשותף, וכמה הטרוגניות יש?</li>
+  <li><b>ז.</b> האם ה-funnel plot סימטרי?</li>
+</ol>
+<div class="fragment" style="display:flex; align-items:center; gap:28px; border-top:1px solid var(--rule); padding-top:.6em; margin-top:.4em;">
+  <div style="font-size:.8em; flex:none;"><b>בקבוצות:</b> נקודה אחת<br>לכל קבוצה, במאמר.</div>
+  <div class="ltr" style="flex:1; text-align:left; font-size:.55em; line-height:1.4;"><b>A meta-analysis of the association between adolescent social media use and depressive symptoms</b><br><span style="color:var(--ink-soft);">Ivie, Pettitt, Moses &amp; Allen (2020). <i>Journal of Affective Disorders, 275</i>, 165–174.</span></div>
+  <a class="demo-btn" style="flex:none; font-size:.65em; text-decoration:none; color:#fff;" href="W11_V2 Ivie et al 2020.pdf" target="_blank">למאמר (PDF)</a>
+</div>
+</section>
+<section id="מה-מצאנו-איך-נעשתה-הסקירה" class="slide level2">
+<h2>מה מצאנו: איך נעשתה הסקירה</h2>
+<div class="centered-content">
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>א. PRISMA</h3><p style="margin:0;">יש תרשים זרימה של PRISMA. רשימת התיוג לא מוזכרת.</p></div>
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>ב. הוגדר מראש?</h3><p style="margin:0;">המאגרים, מילות החיפוש והקריטריונים מפורטים. רישום מראש לא מוזכר.</p></div>
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>ג. בקרת איכות</h3><p style="margin:0;">תשע שאלות, שני שופטים בלתי תלויים, וציון של 0 עד 18 לכל מחקר.</p></div>
+</div>
+</section>
+<section id="מה-מצאנו-אילו-מחקרים-נכנסו" class="slide level2">
+<h2>מה מצאנו: אילו מחקרים נכנסו</h2>
+<div class="centered-content">
+
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>ד. <span class="ltr">Flow chart</span></h3><p style="margin:0;">מ-1,829 רשומות נשארו 12 מחקרים. הסיבה הנפוצה לפסילה של מאמר שנקרא במלואו: אין מדד רציף של שימוש במדיה חברתית.</p></div>
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>ה. <span class="ltr">Summary table</span></h3><p style="margin:0;">בין 94 ל-75,371 נבדקים במחקר. השימוש במדיה נמדד בדרכים שונות, ותמיד בדיווח עצמי.</p></div>
+</div>
+</section>
+<section id="מה-מצאנו-התוצאות" class="slide level2">
+<h2>מה מצאנו: התוצאות</h2>
+<div class="centered-content">
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>ו. <span class="ltr">Forest plot</span></h3><p style="margin:0;"><b class="ltr">r = 0.12, 95% CI [0.04, 0.20]</b><br>ההטרוגניות גבוהה מאוד: <span class="ltr">I² = 97%</span>.</p></div>
+<div class="soft-card fragment" style="margin-bottom:.7em;"><h3>ז. <span class="ltr">Funnel plot</span></h3><p style="margin:0;">לפי החוקרים הנקודות מפוזרות באקראי, ואין סימן להטיית פרסום. עם 12 מחקרים בלבד קשה לדעת.</p></div>
+</div>
+</section>
+<section id="איך-זה-יכול-להיות" class="slide level2">
+<h2>97%? איך זה יכול להיות?</h2>
+<div class="centered-content">
+<p>המדגמים ענקיים, ולכן המקריות קטנה מאוד. נחזור לשני המחקרים מההתחלה:</p>
+<div style="font-size:.85em; margin-top:.6em;">
+  <div class="fragment" style="display:flex; align-items:center; gap:18px; margin-bottom:.6em;">
+    <div style="width:430px;">הפער שמקריות יכולה ליצור</div>
+    <div style="width:100px; height:44px; background:var(--ink-faint);"></div><b class="ltr">0.05</b>
+  </div>
+  <div class="fragment" style="display:flex; align-items:center; gap:18px;">
+    <div style="width:430px;">הפער בפועל, איסלנד מול אוסטרליה</div>
+    <div style="width:580px; height:44px; background:var(--hidden);"></div><b class="ltr">0.29</b>
+  </div>
+</div>
+<div style="margin-top:1.1em; font-size:.9em;">
+<ul>
+<li class="fragment">כנראה אין מתאם אמיתי <strong>אחד</strong>: הוא משתנה לפי האוכלוסייה ושיטת המדידה.</li>
+<li class="fragment">97% <strong>לא</strong> אומר שהקשר חזק, ולא שההבדלים גדולים. הוא רק אומר שהם לא מקריים.</li>
+<li class="fragment">אותם מתאמים בדיוק, במדגמים קטנים פי 30, היו נותנים <span class="math inline">\(I^2\)</span> של 14% בלבד.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="אז-מהו-המתאם" class="slide level2">
+<h2>אז מהו המתאם?</h2>
+<div class="centered-content">
 <div>
 <ul>
-<li class="fragment"><strong>המרכז לא זז.</strong> גם ב-<span class="math inline">\(r = 0.99\)</span> האומדנים מתרכזים סביב האמת: collinearity אינה יוצרת הטיה, היא מנפחת <strong>שונות</strong>.</li>
-<li class="fragment"><strong>הפיזור מתרחב</strong>, וה-SE הממוצע עוקב אחרי ה-SD האמיתי בין דגימות — כלומר המודל “יודע” שהוא לא בטוח.</li>
-<li class="fragment"><strong>הענן בתרשים הימני מתארך לאורך האלכסון השלילי:</strong> דגימה שבה <span class="math inline">\(\hat\beta_1\)</span> גבוה מדי היא דגימה שבה <span class="math inline">\(\hat\beta_2\)</span> נמוך מדי. ה<strong>סכום</strong> <span class="math inline">\(\hat\beta_1 + \hat\beta_2\)</span> נשאר מדויק.</li>
-<li class="fragment"><strong>שגיאת הניבוי כמעט לא משתנה.</strong> מבחינת ניבוי אין בעיה.</li>
+<li class="fragment">קשר חיובי וחלש: יותר מדיה חברתית, מעט יותר תסמיני דיכאון.</li>
+<li class="fragment">המחקרים שונים מאוד זה מזה, ולכן 0.12 הוא ממוצע, ולא המתאם בכל אוכלוסייה.</li>
+<li class="fragment">גם מטא-אנליזה של מתאמים היא מתאם. היא לא אומרת מה גורם למה.</li>
 </ul>
 </div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>מה לא לעשות</strong></p>
-</div>
-<div class="callout-content">
-<p>לא מוחקים מנבא רק כי ה-VIF שלו גבוה. collinearity אינה הפרת הנחה — היא <strong>מחסור במידע</strong>: הנתונים אינם יכולים להבחין בין האפקטים. אילו משתנים שייכים למודל נקבע לפי השאלה (ולפי הגרף), לא לפי ה-VIF.</p>
+<div class="discuss fragment" style="font-size:.85em; margin-top:1em;">
+<p>בתרגול: תשחזרו בעצמכם את המטא-אנליזה של Ivie et al.‎, ב-JASP.</p>
 </div>
 </div>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>מה כן עושים</strong></p>
-</div>
-<div class="callout-content">
-<p>דוגמים מדגם גדול יותר או מגוון יותר; מדווחים על האפקט המשותף כאשר השאלה מאפשרת זאת; מאחדים למשתנה אחד (composite) כשהמנבאים מודדים באופן תאורטי אותו מבנה; או מקבלים ש<strong>השאלה על אפקט של <span class="math inline">\(X_1\)</span> בנפרד מ-<span class="math inline">\(X_2\)</span> אינה ניתנת למענה עם הנתונים האלה</strong>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="השוואת-מודלים-האם-ה-residual-הצטמצם-מספיק" class="slide level2">
-<h2>השוואת מודלים: האם ה-residual הצטמצם מספיק?</h2>
-<p>מודל <strong>מצומצם</strong> (compact, <span class="math inline">\(C\)</span>) מול מודל <strong>מורחב</strong> (augmented, <span class="math inline">\(A\)</span>) שמוסיף <span class="math inline">\(q\)</span> מנבאים. ההשוואה היא בעד כמה ה-residual קטן:</p>
-<p><span class="math display">\[\text{PRE} = \frac{SSE_C - SSE_A}{SSE_C}, \qquad F = \frac{(SSE_C - SSE_A)/q}{SSE_A/(n - p_A - 1)}\]</span></p>
-<div>
-<ul>
-<li class="fragment"><strong>הוספת מנבא לעולם לא מגדילה את ה-SSE.</strong> גם מנבא של רעש טהור מצמצם אותו מעט, בגלל שהוא מתאים את עצמו למקריות במדגם.</li>
-<li class="fragment">לכן השאלה איננה “האם ה-SSE ירד”, אלא <strong>“האם הוא ירד יותר ממה שהיינו מצפים ממנבא חסר תוכן”</strong>. זה מה שמבחן <span class="math inline">\(F\)</span> בודק.</li>
-<li class="fragment">בהינתן collinearity, שני מנבאים יכולים להיות מובהקים <strong>במשותף</strong> (<span class="math inline">\(F\)</span> גדול) ובלי שאף אחד מהם מובהק <strong>בנפרד</strong> — כי יחד הם מסבירים הרבה, אך הנתונים לא יודעים למי להעניק את הקרדיט.</li>
-</ul>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>לקראת W11.V4</strong></p>
-</div>
-<div class="callout-content">
-<p>מבחן <span class="math inline">\(F\)</span> עונה על שאלה אחת: האם ההצטמצמות מובהקת. הוא אינו עונה על שאלה אחרת וחשובה לא פחות: <strong>האם המודל המורחב ינבא טוב יותר נתונים חדשים</strong>. את זה נבדוק כשנדבר על overfitting.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="סיכום-w11.v2" class="slide level2">
-<h2>סיכום W11.V2</h2>
-<ul>
-<li>מודל עם כמה מנבאים אמוד באותה דרך, אך כל מקדם מפורש <strong>בהחזקת שאר המנבאים קבועים</strong> — השוואה סטטיסטית, לא התערבות.</li>
-<li>גאומטרית, המודל הוא מישור (hyperplane); אדיטיביות פירושה שהשיפוע לאורך כל ציר זהה בכל נקודה על הציר האחר.</li>
-<li><strong>Collinearity</strong> מנפחת את שגיאות התקן פי <span class="math inline">\(\sqrt{\text{VIF}}\)</span> ומייצרת מקדמים לא יציבים בין דגימות, בלי להטות אותם ובלי לפגוע בניבוי.</li>
-<li>אין “לתקן” collinearity בהוצאת משתנים אוטומטית: זו בעיה של מידע, והפתרון תלוי בשאלה המחקרית.</li>
-<li>הצטמצמות ה-residual היא תמיד חיובית; השאלה היא אם היא גדולה מהצפוי ממנבא חסר תוכן — ואם היא תשרוד נתונים חדשים.</li>
-</ul>
 <div class="footer footer-default">
 
 </div>

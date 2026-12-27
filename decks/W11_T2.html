@@ -9,8 +9,8 @@
 <link href="_libs/69e53d53d5/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.2.269">
 
-  <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W11.V4 — בדיקת הנחות, overfitting והשוואת מודלים</title>
+  <meta name="author" content="עידו בן ארצי · גל עטון · רם אשל">
+  <title>מטא-אנליזה ב-JASP</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -323,353 +323,166 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center" dir="rtl">
+<section id="title-slide" class="quarto-title-block center" dir="rtl" data-unit="c" data-practice="1">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W11.V4 — בדיקת הנחות, overfitting והשוואת מודלים</h1>
-  <p class="subtitle">אבחון ולא טקס, למה R² לא יכול לבחור מודל, והבחנה בין prediction ל-inference</p>
-  <p class="author">פרופ’ ניצן שחר</p>
+  <p class="practice-label">תרגול</p>
+  <h1 class="title">מטא-אנליזה ב-JASP</h1>
+  <div class="title-rule"></div>
+  <p class="subtitle">משחזרים את Ivie et al.&nbsp;(2020)</p>
+  <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
-<section id="מטרות-המצגת" class="slide level2">
-<h2>מטרות המצגת</h2>
-<ul>
-<li>להכיר את ארבע הנחות המודל הליניארי, ולדעת מה כל אחת מבטיחה.</li>
-<li>לבדוק הנחות בתרשימי <strong>residuals</strong> ולא במבחנים — ולהבין את הטיעון לכך.</li>
-<li>להבין <strong>overfitting</strong>, ולמה <span class="math inline">\(R^2\)</span> לא יכול לשמש לבחירת מודל.</li>
-<li>להכיר את הרעיון של <strong>cross-validation</strong>.</li>
-<li>להבחין במפורש בין <strong>prediction</strong> ל-<strong>inference</strong>.</li>
-</ul>
-</section>
-<section id="ארבע-ההנחות" class="slide level2">
-<h2>ארבע ההנחות</h2>
-<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_{1i} + \dots + \varepsilon_i, \qquad \varepsilon_i \sim N(0, \sigma^2) \text{ ובלתי תלויים}\]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="linearity">1. Linearity</h3>
-<p>התוחלת של <span class="math inline">\(Y\)</span> היא פונקציה ליניארית של המנבאים.</p>
-<h3 id="homoscedasticity">2. Homoscedasticity</h3>
-<p>שונות ה-residuals זהה בכל רמה של המנבאים.</p>
-</div><div class="column" style="width:50%;">
-<h3 id="independence">3. Independence</h3>
-<p>ה-residuals של תצפיות שונות אינם קשורים זה בזה.</p>
-<h3 id="normality-של-ה-residuals">4. Normality של ה-residuals</h3>
-<p>ההתפלגות של ה-<strong>שגיאות</strong> נורמלית. לא של <span class="math inline">\(Y\)</span>, ולא של <span class="math inline">\(X\)</span>.</p>
-</div>
-</div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>סדר חשיבות</strong></p>
-</div>
-<div class="callout-content">
-<p>לרוב, הפרה של <strong>linearity</strong> פוגעת הכי קשה בפירוש המקדמים, והפרה של <strong>independence</strong> פוגעת הכי קשה בשגיאות התקן ובמובהקות. שונות לא שווה פוגעת בעיקר בשגיאות התקן. נורמליות היא ההנחה הפחות קריטית במדגמים לא קטנים, אך חשובה לטווחי ניבוי.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="איך-בודקים-תרשימים-לא-מבחנים" class="slide level2">
-<h2>איך בודקים: תרשימים, לא מבחנים</h2>
-<div>
-<ul>
-<li class="fragment"><strong>Residuals מול fitted values:</strong> ענן אקראי סביב האפס = בסדר. עקמומיות → linearity נפגעת. מניפה → שונות לא שווה.</li>
-<li class="fragment"><strong>Q-Q plot של ה-residuals:</strong> נקודות על האלכסון = בסדר. זנבות שמתרחקים → נורמליות.</li>
-<li class="fragment"><strong>Residuals לפי סדר האיסוף / לפי קבוצה, מוסד או משתתף:</strong> רצפים או אשכולות → תלות.</li>
-</ul>
-</div>
-<p><strong>למה לא מבחנים</strong> (Shapiro-Wilk, Levene, Breusch-Pagan)?</p>
-<div>
-<ul>
-<li class="fragment">במדגם גדול הם דוחים סטיות זעירות שאין להן שום השפעה מעשית; במדגם קטן אין להם כוח לזהות סטיות חמורות.</li>
-<li class="fragment">הם עונים “האם ההנחה מדויקת” — שאלה שהתשובה עליה תמיד “לא”. השאלה הרלוונטית היא <strong>“האם ההפרה משנה את המסקנה”</strong>.</li>
-<li class="fragment">תרשים מראה את <strong>הצורה</strong> של ההפרה, ולכן גם מה לעשות בעקבותיה. מבחן נותן רק p.</li>
-</ul>
-</div>
-</section>
-<section id="הטיעון-אבחון-לא-טקס" class="slide level2">
-<h2>הטיעון: אבחון, לא טקס</h2>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>שני שימושים שונים לחלוטין</strong></p>
-</div>
-<div class="callout-content">
-<p><strong>טקס:</strong> מריצים Shapiro-Wilk, ואם <span class="math inline">\(p &gt; .05\)</span> ממשיכים ל-t-test, ואם <span class="math inline">\(p &lt; .05\)</span> עוברים למבחן אחר. (זה הטקס של Gigerenzer מ-W8.V2.)</p>
-<p><strong>אבחון:</strong> מסתכלים על ה-residuals <em>אחרי</em> התאמת המודל, כדי להבין אם הוא מתאר את הנתונים — וכדי לשפר אותו.</p>
-</div>
-</div>
-</div>
-<div>
-<ul>
-<li class="fragment">בדיקת הנחות אינה שער שצריך לעבור לפני הריצה. היא חלק מהמודל: <strong>המודל הוא ההשערה, וה-residuals הם הראיה נגדה</strong>.</li>
-<li class="fragment">ההחלטה “לעבור למבחן אחר לפי תוצאת מבחן ההנחות” היא בעצמה צעד סטטיסטי עם שגיאות — ופתיחה של forking paths.</li>
-<li class="fragment">מה עושים כשההנחה נשברת? תלוי בצורה: להוסיף איבר לא ליניארי או אינטראקציה; להשתמש בשגיאות תקן robust; למדל את התלות (מודל היררכי, שבוע 13); או להבין שהמודל פשוט לא מתאר את התהליך.</li>
-</ul>
-</div>
-</section>
-<section id="overfitting-מודל-שמתאים-את-עצמו-לרעש" class="slide level2">
-<h2>Overfitting: מודל שמתאים את עצמו לרעש</h2>
-<div>
-<ul>
-<li class="fragment">בכל מדגם יש <strong>אות</strong> (מה שיחזור במדגם הבא) ו<strong>רעש</strong> (מה שלא).</li>
-<li class="fragment">מודל גמיש מספיק מתאים את עצמו לשניהם. הוא “מסביר” את המדגם הנוכחי — כולל המקריות בו — ומאבד את היכולת להכליל.</li>
-<li class="fragment"><span class="math inline">\(R^2 = 1 - \dfrac{SSE}{SST}\)</span>. הוספת מנבא <strong>לעולם לא מגדילה</strong> את ה-SSE, ולכן <span class="math inline">\(R^2\)</span> רק עולה. גם עם מנבא של רעש טהור. עם <span class="math inline">\(n-1\)</span> מנבאים: <span class="math inline">\(R^2 = 1\)</span>.</li>
-</ul>
-</div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>המסקנה</strong></p>
-</div>
-<div class="callout-content">
-<p><span class="math inline">\(R^2\)</span> מודד התאמה למדגם <strong>שממנו נאמד המודל</strong>. הוא לא יכול להבדיל בין מודל שלמד אות למודל שלמד רעש, ולכן אינו קריטריון לבחירה בין מודלים בעלי מורכבות שונה.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="הדגמה-אינטראקטיבית-דרגת-הפולינום-ושגיאת-הבדיקה" class="slide level2">
-<h2>הדגמה אינטראקטיבית: דרגת הפולינום ושגיאת הבדיקה</h2>
-<p>האמת: פונקציית סינוס חלקה. המדגם קטן ורועש. בוחרים דרגת פולינום.</p>
-<div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
-    <label>דרגת הפולינום: <b id="dval_of">3</b>
-      <input type="range" id="d_of" min="1" max="12" step="1" value="3"></label>
-    <label>גודל המדגם (n): <b id="nval_of">15</b>
-      <input type="range" id="n_of" min="14" max="60" step="2" value="15"></label>
-    <button id="btn_of" style="font-size:0.9em; padding:3px 12px;">מדגם חדש</button>
+<section id="הנתונים" class="slide level2">
+<h2>הנתונים</h2>
+
+<div class="two-col" style="align-items:center; gap:50px;">
+  <div>
+    <p>12 המחקרים מתוך Table 2 במאמר. הקובץ נמצא באתר הקורס.</p>
+    <ul>
+      <li><span class="ui">r</span> המתאם בין שימוש במדיה חברתית לתסמיני דיכאון</li>
+      <li><span class="ui">SE</span> שגיאת התקן של המתאם</li>
+      <li><span class="ui">media_measure</span> שאלה אחת על השימוש, או כמה שאלות</li>
+      <li>ועוד: מדינה, גיל ממוצע, אחוז בנות, שאלון הדיכאון, ציון איכות</li>
+    </ul>
+    <p class="fragment"><b>לאיזה מחקר יש SE הכי קטנה? למה?</b></p>
   </div>
-  <div style="display:flex; flex-wrap:wrap; gap:8px;">
-    <div id="demo-of-fit" style="flex:1 1 320px; height:310px;"></div>
-    <div id="demo-of-err" style="flex:1 1 320px; height:310px;"></div>
-  </div>
-  <div id="out_of" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
+  <table class="ltr" style="font-size:.6em; width:100%;">
+    <thead><tr><th>study</th><th>N</th><th>r</th><th>SE</th><th>media_measure</th></tr></thead>
+    <tbody>
+<tr><td>Banjanin, 2015</td><td>336</td><td>0.05</td><td>0.0545</td><td>one item</td></tr>
+<tr><td>Barry, 2017</td><td>226</td><td>0.24</td><td>0.0628</td><td>one item</td></tr>
+<tr><td>Blomfield, 2014</td><td>1819</td><td>−0.09</td><td>0.0233</td><td>several items</td></tr>
+<tr><td>Brunborg, 2017</td><td>851</td><td>0.32</td><td>0.0308</td><td>several items</td></tr>
+<tr><td>Frison, 2016</td><td>1621</td><td>0.11</td><td>0.0245</td><td>several items</td></tr>
+<tr><td>Morin-Major, 2016</td><td>94</td><td>−0.097</td><td>0.1027</td><td>one item</td></tr>
+<tr><td>Niu, 2018</td><td>764</td><td>0.206</td><td>0.0347</td><td>several items</td></tr>
+<tr><td>Oberst, 2017</td><td>1468</td><td>0.158</td><td>0.0255</td><td>several items</td></tr>
+<tr><td>Pantic, 2012</td><td>160</td><td>0.15</td><td>0.0775</td><td>one item</td></tr>
+<tr><td>Thorisdottir, 2019</td><td>10563</td><td>0.202</td><td>0.0093</td><td>one item</td></tr>
+<tr><td>Twenge, 2018</td><td>75371</td><td>0.05</td><td>0.0036</td><td>one item</td></tr>
+<tr><td>Woods, 2016</td><td>467</td><td>0.11</td><td>0.0458</td><td>several items</td></tr>
+    </tbody>
+  </table>
 </div>
-<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
-<script>
-(function() {
-  const SD = 0.3, MAXD = 12;
-  const f = x => 0.8 * Math.sin(2.5 * x);
-  function randn() {
-    let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  // בסיס לז'אנדר, לשיפור יציבות נומרית
-  function phi(x, d) {
-    const P = [1, x];
-    for (let k = 2; k <= d; k++) P[k] = ((2 * k - 1) * x * P[k - 1] - (k - 1) * P[k - 2]) / k;
-    return P.slice(0, d + 1);
-  }
-  function solve(A, b) {
-    const p = b.length;
-    for (let i = 0; i < p; i++) {
-      let piv = i;
-      for (let r = i + 1; r < p; r++) if (Math.abs(A[r][i]) > Math.abs(A[piv][i])) piv = r;
-      [A[i], A[piv]] = [A[piv], A[i]]; [b[i], b[piv]] = [b[piv], b[i]];
-      for (let r = i + 1; r < p; r++) {
-        const m = A[r][i] / A[i][i];
-        for (let c = i; c < p; c++) A[r][c] -= m * A[i][c];
-        b[r] -= m * b[i];
-      }
-    }
-    const w = new Array(p).fill(0);
-    for (let i = p - 1; i >= 0; i--) {
-      let s = b[i];
-      for (let c = i + 1; c < p; c++) s -= A[i][c] * w[c];
-      w[i] = s / A[i][i];
-    }
-    return w;
-  }
-  function fit(xs, ys, d) {
-    const p = d + 1;
-    const A = Array.from({ length: p }, () => new Array(p).fill(0));
-    const b = new Array(p).fill(0);
-    for (let i = 0; i < xs.length; i++) {
-      const ph = phi(xs[i], d);
-      for (let a = 0; a < p; a++) {
-        b[a] += ph[a] * ys[i];
-        for (let c = 0; c < p; c++) A[a][c] += ph[a] * ph[c];
-      }
-    }
-    for (let a = 0; a < p; a++) A[a][a] += 1e-9;
-    return solve(A, b);
-  }
-  function predict(w, x) {
-    const ph = phi(x, w.length - 1);
-    let s = 0;
-    for (let i = 0; i < w.length; i++) s += w[i] * ph[i];
-    return s;
-  }
-
-  const grid = [];
-  for (let i = 0; i <= 200; i++) grid.push(-1 + i / 100);
-  let data = null;
-
-  function newSample() {
-    const n = parseInt(document.getElementById('n_of').value);
-    const xs = [], ys = [];
-    for (let i = 0; i < n; i++) {
-      const x = -1 + 2 * Math.random();
-      xs.push(x); ys.push(f(x) + SD * randn());
-    }
-    const my = ys.reduce((s, v) => s + v, 0) / n;
-    const sst = ys.reduce((s, v) => s + (v - my) * (v - my), 0);
-    const models = [];
-    for (let d = 1; d <= MAXD; d++) {
-      const w = fit(xs, ys, d);
-      let sse = 0;
-      for (let i = 0; i < n; i++) { const e = ys[i] - predict(w, xs[i]); sse += e * e; }
-      let g = 0;
-      for (const x of grid) { const e = predict(w, x) - f(x); g += e * e; }
-      models.push({ d: d, w: w, train: sse / n, r2: 1 - sse / sst, test: g / grid.length + SD * SD });
-    }
-    let best = 0;
-    models.forEach((m, i) => { if (m.test < models[best].test) best = i; });
-    data = { xs: xs, ys: ys, n: n, models: models, best: best };
-  }
-
-  function draw() {
-    if (!data) return;
-    const d = parseInt(document.getElementById('d_of').value);
-    document.getElementById('dval_of').textContent = d;
-    document.getElementById('nval_of').textContent = data.n;
-    const m = data.models[d - 1];
-
-    const pts = { x: data.xs, y: data.ys, mode: 'markers', name: 'נתוני אימון',
-                  marker: { color: '#2c3e50', size: 8 } };
-    const truth = { x: grid, y: grid.map(f), mode: 'lines', name: 'האמת',
-                    line: { color: '#27ae60', width: 3, dash: 'dash' } };
-    const fitLine = { x: grid, y: grid.map(x => predict(m.w, x)), mode: 'lines', name: 'המודל שנאמד',
-                      line: { color: '#c0392b', width: 3 } };
-    Plotly.newPlot('demo-of-fit', [truth, pts, fitLine], {
-      title: { text: 'ההתאמה לנתוני האימון', font: { size: 13 } },
-      xaxis: { title: 'X', range: [-1, 1] },
-      yaxis: { title: 'Y', range: [-2.5, 2.5] },
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
-      margin: { t: 40, b: 80, l: 45, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const degs = data.models.map(q => q.d);
-    const tr = { x: degs, y: data.models.map(q => q.train), mode: 'lines+markers', name: 'שגיאת אימון',
-                 line: { color: '#2980b9', width: 3 } };
-    const te = { x: degs, y: data.models.map(q => q.test), mode: 'lines+markers', name: 'שגיאה על נתונים חדשים',
-                 line: { color: '#c0392b', width: 3 } };
-    const cur = { x: [d, d], y: [m.train, m.test], mode: 'markers', showlegend: false,
-                  marker: { color: '#f39c12', size: 14, symbol: 'circle-open', line: { width: 3 } } };
-    Plotly.newPlot('demo-of-err', [tr, te, cur], {
-      title: { text: 'MSE כפונקציה של הדרגה (ציר לוגריתמי)', font: { size: 13 } },
-      xaxis: { title: 'דרגת הפולינום', dtick: 1 },
-      yaxis: { title: 'MSE', type: 'log' },
-      legend: { orientation: 'h', y: -0.28, font: { size: 10 } },
-      margin: { t: 40, b: 80, l: 55, r: 15 }
-    }, { displayModeBar: false, responsive: true });
-
-    const el = document.getElementById('out_of');
-    el.textContent = 'דרגה ' + d + '  ·  R² על נתוני האימון = ' + m.r2.toFixed(3) +
-      '  ·  MSE אימון = ' + m.train.toFixed(3) +
-      '  ·  MSE על נתונים חדשים = ' + m.test.toFixed(3) +
-      '  ·  הדרגה הטובה ביותר במדגם הזה: ' + data.models[data.best].d;
-    if (d > data.models[data.best].d + 1) { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
-    else { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
-  }
-
-  document.getElementById('d_of').addEventListener('input', draw);
-  document.getElementById('n_of').addEventListener('input', function() { newSample(); draw(); });
-  document.getElementById('btn_of').addEventListener('click', function() { newSample(); draw(); });
-  if (window.Reveal && Reveal.on) {
-    Reveal.on('slidechanged', function() {
-      setTimeout(function() {
-        try { Plotly.Plots.resize('demo-of-fit'); Plotly.Plots.resize('demo-of-err'); } catch (e) {}
-      }, 150);
-    });
-  }
-  setTimeout(function() { newSample(); draw(); }, 400);
-})();
-</script>
 </section>
-<section id="מה-ההדגמה-מראה" class="slide level2">
-<h2>מה ההדגמה מראה</h2>
+<section id="מאיפה-הגיעה-ה-se" class="slide level2">
+<h2>מאיפה הגיעה ה-SE?</h2>
+<div class="centered-content">
+<p>במאמר מדווחים רק <span class="math inline">\(r\)</span> ו-<span class="math inline">\(N\)</span>. מהם חישבנו את שגיאת התקן של כל מחקר:</p>
+<p><span class="math display">\[SE = \frac{1 - r^2}{\sqrt{N - 1}}\]</span></p>
 <div>
 <ul>
-<li class="fragment"><strong>שגיאת האימון יורדת מונוטונית</strong> עם הדרגה, ו-<span class="math inline">\(R^2\)</span> עולה מונוטונית. תמיד. בדרגה <span class="math inline">\(n-1\)</span> הפולינום עובר בכל הנקודות.</li>
-<li class="fragment"><strong>השגיאה על נתונים חדשים יורדת ואז עולה</strong> — צורת U. בדרגות נמוכות המודל פשוט מדי (הוא מפספס אות), בדרגות גבוהות הוא מלמד את עצמו את הרעש.</li>
-<li class="fragment">הדרגה האופטימלית משתנה בין דגימות, ותלויה ב-<span class="math inline">\(n\)</span>: <strong>מדגם גדול מרשה מודל מורכב יותר</strong>.</li>
-<li class="fragment">הסתכלו על הקו האדום בתרשים השמאלי בדרגות גבוהות: הוא עובר בנקודות האימון בדיוק — ומתנהג פרוע בין הנקודות ובקצוות.</li>
+<li class="fragment">JASP צריך מכל מחקר <strong>שני מספרים</strong>: גודל אפקט, ושגיאת תקן.</li>
+<li class="fragment"><strong>בלי SE הוא לא מחשב כלום,</strong> והטבלאות והגרפים נשארים ריקים.</li>
 </ul>
 </div>
+</div>
 </section>
-<section id="cross-validation-לבדוק-על-מה-שלא-ראינו" class="slide level2">
-<h2>Cross-validation: לבדוק על מה שלא ראינו</h2>
-<p>הרעיון: <strong>להעריך את המודל על נתונים שלא השתתפו באמידה שלו</strong>.</p>
+<section id="פותחים-את-הניתוח" class="slide level2">
+<h2>פותחים את הניתוח</h2>
+<div class="centered-content">
+<ol style="line-height:1.75;">
+  <li><span class="ui">Meta-Analysis</span> ← תחת הכותרת <span class="ui">Classical</span> ← <span class="ui">Meta-Analysis</span>.<br><span style="font-size:.8em; color:var(--ink-soft);">לא זה שתחת <span class="ui">Bayesian</span>. לא רואים את התפריט? לוחצים על ה-<span class="ui">+</span> בקצה, ומסמנים <span class="ui">Meta-Analysis</span>.</span></li>
+  <li><span class="ui">r</span> אל <span class="ui">Effect Size</span>.</li>
+  <li><span class="ui">SE</span> אל <span class="ui">Effect Size Standard Error</span>.</li>
+  <li><span class="ui">study</span> אל <span class="ui">Study Labels</span>.</li>
+  <li>ב-<span class="ui">Method</span> משאירים <span class="ui">Restricted ML</span>.</li>
+</ol>
+</div>
+</section>
+<section id="האפקט-המשותף-ו-i²" class="slide level2">
+<h2>האפקט המשותף ו-I²</h2>
+<div class="centered-content">
+<p>תחת <span class="ui">Statistics</span>, באזור <span class="ui">Heterogeneity</span>, מסמנים <span class="ui">I²</span>. השוו למאמר:</p>
+
+<div class="centered-table">
+<table style="font-size:.9em; margin:.8em auto; min-width:70%;">
+  <thead><tr><th></th><th>Ivie et al.‎</th><th>אצלכם</th></tr></thead>
+  <tbody>
+    <tr><td><b>האפקט המשותף</b></td><td>0.12</td><td><span class="fragment" data-fragment-index="1">0.12</span></td></tr>
+    <tr><td><b>רווח סמך 95%</b></td><td><span class="ltr">[0.04, 0.20]</span></td><td><span class="ltr fragment" data-fragment-index="1">[0.05, 0.20]</span></td></tr>
+    <tr><td><b>I²</b></td><td>97.4%</td><td><span class="fragment" data-fragment-index="1">97.5%</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><strong>במילים שלכם:</strong> מה אומר ה-0.12, ומה אומר ה-<span class="math inline">\(I^2\)</span>?</p>
+</div>
+</div>
+</section>
+<section id="forest-plot" class="slide level2">
+<h2>Forest plot</h2>
+<div class="centered-content">
+<p>פותחים את <span class="ui">Forest Plot</span>, ומסמנים <span class="ui">Study information</span> ו-<span class="ui">Model information</span>.</p>
 <div>
 <ul>
-<li class="fragment">מחלקים את המדגם ל-<span class="math inline">\(k\)</span> חלקים (folds).</li>
-<li class="fragment">מתאימים את המודל על <span class="math inline">\(k-1\)</span> חלקים, ומודדים את השגיאה על החלק שנשאר.</li>
-<li class="fragment">חוזרים על התהליך <span class="math inline">\(k\)</span> פעמים, כך שכל חלק משמש פעם אחת לבדיקה, וממצעים את השגיאה.</li>
-<li class="fragment">בוחרים את המודל עם שגיאת ה-CV הנמוכה ביותר. במקרה הקיצוני <span class="math inline">\(k = n\)</span>: leave-one-out.</li>
+<li class="fragment">איזה מחקר הכי מדויק? איך רואים את זה בגרף?</li>
+<li class="fragment">אילו מחקרים כוללים את 0 ברווח הסמך?</li>
+<li class="fragment">מצאו שני מחקרים שרווחי הסמך שלהם לא נפגשים. במה הם שונים? חפשו בעמודות של הקובץ.</li>
 </ul>
 </div>
-<div class="callout callout-note callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>לא רק CV</strong></p>
-</div>
-<div class="callout-content">
-<p>יש משפחה שלמה של דרכים להעריך את השגיאה על נתונים חדשים בלי לאסוף אותם: adjusted <span class="math inline">\(R^2\)</span> ו-AIC (שמענישים על מורכבות), ו-LOO בגישה הבייסיאנית. כולם עונים על אותה שאלה: <strong>כמה המודל יטעה במדגם הבא</strong>, ולא כמה הוא מתאים לנוכחי.</p>
-</div>
-</div>
 </div>
 </section>
-<section id="prediction-מול-inference" class="slide level2">
-<h2>Prediction מול inference</h2>
-<p>שתי מטרות שונות לחלוטין ללמוד מנתונים (Shmueli, 2010):</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="prediction">Prediction</h3>
-<p><strong>שאלה:</strong> מה יהיה <span class="math inline">\(Y\)</span> עבור תצפית חדשה?</p>
-<p><strong>קריטריון:</strong> שגיאה על נתונים חדשים.</p>
-<p><strong>המקדמים:</strong> אינם חשובים כשלעצמם. מודל בעל 200 מנבאים יכול להיות מצוין.</p>
-</div><div class="column" style="width:50%;">
-<h3 id="inference">Inference</h3>
-<p><strong>שאלה:</strong> מה קורה ל-<span class="math inline">\(Y\)</span> אם משנים את <span class="math inline">\(X\)</span>? מה גודלו של אפקט מסוים?</p>
-<p><strong>קריטריון:</strong> הגרף — האם קבוצת הפיקוח נכונה (W8).</p>
-<p><strong>המקדמים:</strong> הם התוצר. כל מקדם צריך פירוש.</p>
+<section id="האם-שיטת-המדידה-מסבירה-את-ההבדלים" class="slide level2">
+<h2>האם שיטת המדידה מסבירה את ההבדלים?</h2>
+<div class="centered-content">
+<p>מעבירים את <span class="ui">media_measure</span> אל <span class="ui">Subgroup</span>. JASP מנתח כל קבוצה בנפרד.</p>
+
+<div class="centered-table">
+<table style="font-size:.9em; margin:.8em auto; min-width:76%;">
+  <thead><tr><th>איך מדדו שימוש במדיה</th><th>מחקרים</th><th>אפקט משותף</th><th>I²</th></tr></thead>
+  <tbody>
+    <tr><td><b>שאלה אחת</b></td><td>6</td><td><b class="fragment" data-fragment-index="1">0.11</b></td><td><b class="fragment" data-fragment-index="1">97%</b></td></tr>
+    <tr><td><b>כמה שאלות</b></td><td>6</td><td><b class="fragment" data-fragment-index="1">0.14</b></td><td><b class="fragment" data-fragment-index="1">96%</b></td></tr>
+  </tbody>
+</table>
 </div>
-</div>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הן לא נגזרות זו מזו</strong></p>
-</div>
-<div class="callout-content">
-<p>מודל מצוין לניבוי אינו בהכרח מודל שמקדמיו ניתנים לפירוש סיבתי: הוספת <strong>collider</strong> משפרת לעיתים קרובות את הניבוי ומקלקלת את האומדן הסיבתי. ולהפך, מודל שמפוקח נכון לצורך אפקט סיבתי (רק ה-confounders) עשוי לנבא פחות טוב ממודל שמכיל כל מה שקשור ל-<span class="math inline">\(Y\)</span>. אל תשתמשו בקריטריון של אחת המטרות כדי לבחור מודל לצורך השנייה. נמשיך את זה ב-W11.V5.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="סיכום-w11.v4" class="slide level2">
-<h2>סיכום W11.V4</h2>
+<div>
 <ul>
-<li>ההנחות: linearity, homoscedasticity, independence, normality של ה-residuals. הראשונה קובעת את פירוש המקדמים, והשלישית את שגיאות התקן.</li>
-<li>בודקים אותן ב<strong>תרשימי residuals</strong>, כאבחון שמשפר את המודל — לא כמבחן שמכריע איזה מבחן להריץ.</li>
-<li><strong>Overfitting:</strong> מודל שמתאים את עצמו לרעש. <span class="math inline">\(R^2\)</span> רק עולה עם מנבאים נוספים, ולכן אינו יכול לבחור מודל.</li>
-<li>שגיאה על נתונים חדשים יורדת ואז עולה. <strong>Cross-validation</strong> היא הדרך להעריך אותה מבלי לאסוף נתונים חדשים.</li>
-<li><strong>Prediction ו-inference הן מטרות שונות</strong> עם קריטריונים שונים. מודל טוב לאחת אינו בהכרח טוב לשנייה.</li>
+<li class="fragment">אם שיטת המדידה הייתה ההסבר, מה היינו רואים? <span class="fragment">I² נמוך בתוך כל קבוצה.</span></li>
+<li class="fragment">גם במאמר ניסו: גיל ממוצע וגודל המדגם הסבירו 0% מההבדלים.</li>
 </ul>
+</div>
+</div>
+</section>
+<section id="funnel-plot" class="slide level2">
+<h2>Funnel plot</h2>
+<div class="centered-content">
+<p>זה ניתוח נפרד: <span class="ui">Meta-Analysis</span> ← <span class="ui">Funnel Plot</span>.</p>
+<p>גם כאן: <span class="ui">r</span> אל <span class="ui">Effect Size</span>, <span class="ui">SE</span> אל <span class="ui">Effect Size Standard Error</span>, ו-<span class="ui">study</span> אל <span class="ui">Study Label</span>.</p>
+<div style="margin-top:.6em;">
+<ul>
+<li class="fragment">איפה המחקרים הגדולים, ואיפה הקטנים?</li>
+<li class="fragment">האם הגרף סימטרי?</li>
+<li class="fragment">האם יש כאן סימן להטיית פרסום? כמה אתם בטוחים, עם 12 מחקרים?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="מה-הייתם-אומרים" class="slide level2">
+<h2>מה הייתם אומרים?</h2>
+<div class="centered-content">
+<div style="font-size:1.1em; line-height:1.6; text-align:center;">
+<p>הורה שואל אתכם:<br><strong>“אז מדיה חברתית גורמת לדיכאון אצל בני נוער?”</strong></p>
+</div>
+<div style="margin-top:1em;">
+<ul>
+<li class="fragment">מה גודל הקשר, ועל איזו אוכלוסייה?</li>
+<li class="fragment">כמה המחקרים מסכימים ביניהם?</li>
+<li class="fragment">מה אי אפשר לדעת ממתאמים?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="מה-לזכור" class="slide level2 summary-slide">
+<h2>מה לזכור</h2>
+<div>
+<ul>
+<li class="fragment"><strong>מכל מחקר צריך שני מספרים:</strong> גודל אפקט ושגיאת תקן.</li>
+<li class="fragment"><strong>הניתוח:</strong> <span class="ui">Meta-Analysis</span> תחת <span class="ui">Classical</span>. שם גם I², forest plot ו-Subgroup.</li>
+<li class="fragment"><strong>Funnel plot</strong> הוא ניתוח נפרד באותו תפריט.</li>
+<li class="fragment"><strong>I² גבוה?</strong> מחפשים במה המחקרים שונים, ולא מסתפקים באפקט המשותף.</li>
+</ul>
+</div>
 <div class="footer footer-default">
 
 </div>

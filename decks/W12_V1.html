@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ’ ניצן שחר">
-  <title>W12.V1 — סקירה שיטתית ו-PRISMA</title>
+  <title>W12.V1 — מנבאים מרובים</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -325,53 +325,41 @@
 
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="עיצוב/tau-logo.png" alt="אוניברסיטת תל אביב">
-  <h1 class="title">W12.V1 — סקירה שיטתית ו-PRISMA</h1>
-  <p class="subtitle">מה הופך סקירה ל’שיטתית’, ואיך מתעדים את הדרך מאלפי רשומות למעט מחקרים</p>
+  <h1 class="title">W12.V1 — מנבאים מרובים</h1>
+  <p class="subtitle">בהחזקת משתנה קבוע, מישור במקום קו, וכשהמנבאים מתואמים זה עם זה</p>
   <p class="author">פרופ’ ניצן שחר</p>
 </section>
 <section id="מטרות-המצגת" class="slide level2">
 <h2>מטרות המצגת</h2>
 <ul>
-<li>להבחין בין <strong>סקירה נרטיבית</strong> לבין <strong>סקירה שיטתית</strong>, ולהסביר מה בדיוק הופך סקירה לשיטתית.</li>
-<li>לנסח שאלת מחקר בפורמט <strong>PICO</strong> ולגזור ממנה קריטריוני הכללה והדרה.</li>
-<li>להכיר את מרכיבי אסטרטגיית החיפוש: מאגרים, <strong>ספרות אפורה</strong> ו<strong>מרשמי ניסויים</strong>.</li>
-<li>לקרוא ולהפיק <strong>תרשים זרימה של PRISMA 2020</strong>, ולהבין למה חובה לדווח כמה מחקרים נפלו בכל שלב ומדוע.</li>
-<li>להכיר את ההערכה של <strong>risk of bias</strong> במחקרים הנכללים.</li>
+<li>להרחיב את המודל הליניארי ליותר ממנבא אחד.</li>
+<li>לפרש מקדם כ<strong>אפקט של <span class="math inline">\(X_1\)</span> בהחזקת <span class="math inline">\(X_2\)</span> קבוע</strong> (holding constant) — ולהבין מה זה אומר גאומטרית.</li>
+<li>להבין למה <strong>collinearity</strong> מנפחת שגיאות תקן ומייצרת מקדמים לא יציבים, אף שהניבוי עצמו נשאר תקין.</li>
+<li>להשוות מודלים לפי מידת הצטמצמות ה-residual, ולשאול אם היא מצדיקה את המורכבות הנוספת.</li>
 </ul>
 </section>
-<section id="מהמחקר-הבודד-אל-הספרות-כולה" class="slide level2">
-<h2>מהמחקר הבודד אל הספרות כולה</h2>
-<p>בשבוע 8 ראינו שמחקר בודד יכול להטעות: מדגם קטן, דרגות חופש של החוקר, הטיית פרסום. התגובה הטבעית היא להפסיק להסתמך על מחקר אחד ולהסתכל על <strong>כל</strong> מה שנעשה בשאלה.</p>
+<section id="מ-x-אחד-לכמה" class="slide level2">
+<h2>מ-<span class="math inline">\(X\)</span> אחד לכמה</h2>
+<p>המודל שאתם מכירים, עם מנבא נוסף:</p>
+<p><span class="math display">\[y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \varepsilon_i\]</span></p>
+<p>ובכלליות, עם <span class="math inline">\(p\)</span> מנבאים: <span class="math inline">\(y_i = \beta_0 + \sum_{j=1}^{p} \beta_j X_{ji} + \varepsilon_i\)</span>.</p>
 <div>
 <ul>
-<li class="fragment">אבל “להסתכל על הספרות” הוא עצמו תהליך של בחירה: אילו מחקרים מצאתי, אילו קראתי, אילו החלטתי לכלול.</li>
-<li class="fragment">כל אחת מהבחירות האלה היא <strong>דרגת חופש</strong> ברמת הספרות, בדיוק כמו הבחירה באיזה מבחן להריץ ברמת המחקר הבודד.</li>
-<li class="fragment">סקירה שיטתית היא הניסיון להפוך את הבחירות האלה לגלויות, מתועדות וניתנות לשחזור.</li>
+<li class="fragment"><strong>האמידה לא השתנתה:</strong> מחפשים את המקדמים שמצמצמים את <span class="math inline">\(\sum \varepsilon_i^2\)</span> — אותו עיקרון של least squares.</li>
+<li class="fragment"><strong>מה שהשתנה הוא הפירוש</strong> של כל מקדם.</li>
+<li class="fragment">המודל הזה <strong>אדיטיבי</strong>: האפקט של <span class="math inline">\(X_1\)</span> זהה בכל רמה של <span class="math inline">\(X_2\)</span>. אם רוצים שהאפקט ישתנה — זה איבר המכפלה של W7.V2 (ובמצגת הבאה, עם משתנים רציפים).</li>
 </ul>
 </div>
 </section>
-<section id="סקירה-נרטיבית-מול-סקירה-שיטתית" class="slide level2">
-<h2>סקירה נרטיבית מול סקירה שיטתית</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="סקירה-נרטיבית">סקירה נרטיבית</h3>
+<section id="פירוש-המקדם-בהחזקת-קבוע" class="slide level2">
+<h2>פירוש המקדם: “בהחזקת קבוע”</h2>
+<p>נניח: <span class="math inline">\(Y\)</span> = רמת סימפטומים דיכאוניים, <span class="math inline">\(X_1\)</span> = לחץ נתפס, <span class="math inline">\(X_2\)</span> = תמיכה חברתית.</p>
+<div>
 <ul>
-<li>החוקר בוחר את המחקרים שהוא מכיר או שנראים לו רלוונטיים.</li>
-<li>השאלה מתחדדת תוך כדי הקריאה.</li>
-<li>החיפוש אינו מתועד, ולכן לא ניתן לשחזור.</li>
-<li>הסיכום מילולי ותלוי בשיקול הדעת של הכותב.</li>
-<li>רגישה במיוחד ל-<strong>confirmation bias</strong>: קל למצוא את מה שמחפשים.</li>
+<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא ההבדל הצפוי ב-<span class="math inline">\(Y\)</span> בין שני אנשים שנבדלים ביחידה אחת של לחץ <strong>ושווים בתמיכה חברתית</strong>.</li>
+<li class="fragment">זה לא אותו דבר כמו המקדם של לחץ במודל שבו תמיכה חברתית אינה נמצאת. שני המקדמים שווים רק אם <span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> בלתי מתואמים.</li>
+<li class="fragment">ככל ש-<span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> מתואמים יותר, כך המקדם הפשוט והמקדם “בהחזקת קבוע” יכולים להיות שונים יותר — ואפילו בסימן הפוך.</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<h3 id="סקירה-שיטתית">סקירה שיטתית</h3>
-<ul>
-<li>שאלה, קריטריונים ושיטת חיפוש נקבעים <strong>מראש</strong>, בפרוטוקול.</li>
-<li>החיפוש ממצה ומתועד עד למחרוזת החיפוש המדויקת.</li>
-<li>הסינון נעשה בשני שלבים, בידי לפחות שני קוראים בלתי תלויים.</li>
-<li>הנתונים מחולצים לטופס מובנה.</li>
-<li>אפשר לשחזר את כל התהליך ולבדוק אותו.</li>
-</ul>
-</div>
 </div>
 <div class="callout callout-important callout-captioned callout-style-default">
 <div class="callout-body">
@@ -379,274 +367,190 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>הנקודה</strong></p>
+<p><strong>“בהחזקת קבוע” הוא סטטיסטי, לא ניסויי</strong></p>
 </div>
 <div class="callout-content">
-<p>בסקירה שיטתית <strong>המחקר הבודד הוא יחידת הניתוח</strong>. הסקירה עצמה היא מחקר, עם שיטה, פרוטוקול ותוצאות, והמחקרים שנכללו בה הם ה”נבדקים”.</p>
+<p>לא החזקנו שום דבר קבוע. השוונו בין אנשים שבמקרה דומים ב-<span class="math inline">\(X_2\)</span>. השאלה <strong>אילו</strong> משתנים ראוי להחזיק קבועים אינה שאלה של המודל — זו שאלה של הגרף מהשבוע העשירי. נחזור לזה ב-W12.V4.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="חמשת-המרכיבים-של-סקירה-שיטתית" class="slide level2">
-<h2>חמשת המרכיבים של סקירה “שיטתית”</h2>
-<div>
-<ol type="1">
-<li class="fragment"><strong>שאלת מחקר מוגדרת מראש</strong>, בדרך כלל בפורמט PICO.</li>
-<li class="fragment"><strong>קריטריוני הכללה והדרה (inclusion / exclusion criteria)</strong> שנקבעו לפני שראינו את התוצאות.</li>
-<li class="fragment"><strong>חיפוש ממצה ומתועד</strong>: כמה מאגרים, מחרוזת חיפוש מלאה, תאריך החיפוש.</li>
-<li class="fragment"><strong>סינון בשני שלבים בידי שני קוראים</strong>: קודם כותרות ותקצירים, ואחר כך טקסט מלא. אי-הסכמות נפתרות בדיון או בקורא שלישי, ואת רמת ההסכמה בין הקוראים מודדים (למשל Cohen’s kappa).</li>
-<li class="fragment"><strong>חילוץ נתונים מובנה</strong>: טופס אחיד, ובאופן אידיאלי שני מחלצים.</li>
-</ol>
-</div>
-<div class="callout callout-tip callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>הקשר לשבוע 8</strong></p>
-</div>
-<div class="callout-content">
-<p>הפרוטוקול נכתב ומפורסם <strong>לפני</strong> החיפוש. זה אותו עיקרון של pre-registration, והוא יחזור בהרחבה ב-W12.V3.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="שאלת-מחקר-ב-pico" class="slide level2">
-<h2>שאלת מחקר ב-PICO</h2>
-<table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">רכיב</th>
-<th style="text-align: left;">מה מגדירים</th>
-<th style="text-align: left;">דוגמה</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>P</strong>opulation</td>
-<td style="text-align: left;">על מי השאלה</td>
-<td style="text-align: left;">מבוגרים עם הפרעת חרדה</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>I</strong>ntervention</td>
-<td style="text-align: left;">מה המניפולציה או החשיפה</td>
-<td style="text-align: left;">התערבות מבוססת mindfulness</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>C</strong>omparison</td>
-<td style="text-align: left;">מול מה משווים</td>
-<td style="text-align: left;">רשימת המתנה, או טיפול פעיל</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>O</strong>utcome</td>
-<td style="text-align: left;">מה נמדד</td>
-<td style="text-align: left;">חומרת סימפטומי חרדה בסוף הטיפול</td>
-</tr>
-</tbody>
-</table>
-<div>
+<section id="גאומטריה-מישור-במקום-קו" class="slide level2">
+<h2>גאומטריה: מישור במקום קו</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="מנבא-אחד">מנבא אחד</h3>
 <ul>
-<li class="fragment">כל אות ב-PICO הופכת לקריטריון סינון: מי נכלל, איזו התערבות, איזו השוואה, איזה outcome.</li>
-<li class="fragment">לשאלות שאינן קליניות יש וריאציות (למשל PECO לחשיפות), אבל העיקרון זהה.</li>
+<li>הנתונים חיים במרחב דו-ממדי: <span class="math inline">\((X, Y)\)</span>.</li>
+<li>המודל הוא <strong>קו</strong>.</li>
+<li>ה-residual הוא המרחק האנכי של כל נקודה מהקו.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="שני-מנבאים">שני מנבאים</h3>
+<ul>
+<li>הנתונים חיים במרחב תלת-ממדי: <span class="math inline">\((X_1, X_2, Y)\)</span>.</li>
+<li>המודל הוא <strong>מישור</strong>.</li>
+<li>ה-residual הוא המרחק האנכי של כל נקודה מהמישור.</li>
 </ul>
 </div>
+</div>
+<div>
+<ul>
+<li class="fragment"><span class="math inline">\(\beta_1\)</span> הוא השיפוע של המישור <strong>בכיוון ציר <span class="math inline">\(X_1\)</span></strong>; <span class="math inline">\(\beta_2\)</span> הוא השיפוע בכיוון ציר <span class="math inline">\(X_2\)</span>.</li>
+<li class="fragment">כל חתך של המישור לאורך <span class="math inline">\(X_1\)</span> הוא קו באותו שיפוע — וזו בדיוק משמעות ה<strong>אדיטיביות</strong>.</li>
+<li class="fragment">עם שלושה מנבאים ויותר זה hyperplane שאי אפשר לצייר, אבל הרעיון זהה.</li>
+</ul>
+</div>
+</section>
+<section id="collinearity-כשהמנבאים-מתואמים" class="slide level2">
+<h2>Collinearity: כשהמנבאים מתואמים</h2>
+<div>
+<ul>
+<li class="fragment">כש-<span class="math inline">\(X_1\)</span> ו-<span class="math inline">\(X_2\)</span> מתואמים חזק, ענן הנקודות במישור <span class="math inline">\((X_1, X_2)\)</span> הוא אליפסה צרה.</li>
+<li class="fragment">המישור מוצב היטב <strong>בתוך</strong> האליפסה — לכן הניבוי תקין.</li>
+<li class="fragment">אבל הנטייה שלו <strong>לרוחב</strong> האליפסה (כיוון שבו <span class="math inline">\(X_1\)</span> עולה ו-<span class="math inline">\(X_2\)</span> יורד) כמעט לא נקבעת על ידי הנתונים: שולחן שכל רגליו בשורה אחת.</li>
+</ul>
+</div>
+<p>עבור מנבא <span class="math inline">\(j\)</span>, שגיאת התקן של המקדם היא:</p>
+<p><span class="math display">\[SE(\hat\beta_j) = \frac{\sigma}{s_{X_j}\sqrt{n-1}} \cdot \sqrt{\text{VIF}_j}, \qquad \text{VIF}_j = \frac{1}{1 - R_j^2}\]</span></p>
+<p>כאשר <span class="math inline">\(R_j^2\)</span> הוא ה-<span class="math inline">\(R^2\)</span> מהחיזוי של <span class="math inline">\(X_j\)</span> מכל שאר המנבאים. בשני מנבאים: <span class="math inline">\(R_j^2 = r^2\)</span>.</p>
 <div class="callout callout-note callout-captioned callout-style-default">
 <div class="callout-body">
 <div class="callout-caption">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>חיבור ל-W8.V1</strong></p>
+<p><strong>VIF בפועל</strong></p>
 </div>
 <div class="callout-content">
-<p>ה-P ב-PICO קובע <strong>לאיזו אוכלוסייה תאורטית</strong> האומדן המשותף יתייחס. סקירה ש”מערבבת” ילדים ומבוגרים תפיק ממוצע שאינו מתאר אף אחד מהם.</p>
+<p><span class="math inline">\(r = 0.9\)</span> נותן <span class="math inline">\(\text{VIF} \approx 5.3\)</span>, כלומר שגיאת התקן גדולה פי <span class="math inline">\(\sqrt{5.3} \approx 2.3\)</span>. <span class="math inline">\(r = 0.99\)</span> נותן <span class="math inline">\(\text{VIF} \approx 50\)</span>, כלומר פי 7 בערך.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="אסטרטגיית-חיפוש" class="slide level2">
-<h2>אסטרטגיית חיפוש</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="מאגרים-ומחרוזת-חיפוש">מאגרים ומחרוזת חיפוש</h3>
-<ul>
-<li><strong>מאגרים</strong>: PsycINFO, PubMed/MEDLINE, Web of Science, Scopus. Google Scholar כתוספת בלבד.</li>
-<li><strong>מחרוזת חיפוש</strong>: מילות מפתח, מילים נרדפות ומונחים מבוקרים (למשל MeSH), מחוברים ב-AND / OR.</li>
-<li>מתעדים את המחרוזת המלאה <strong>לכל מאגר</strong> ואת תאריך החיפוש.</li>
-<li><strong>Citation chasing</strong>: מעבר על ביבליוגרפיות של מחקרים שנכללו (אחורה) ועל מי שציטט אותם (קדימה).</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="מעבר-למאמרים-שפורסמו">מעבר למאמרים שפורסמו</h3>
-<ul>
-<li><strong>ספרות אפורה (grey literature)</strong>: עבודות דוקטורט ותזות, דוחות, תקצירי כנסים, preprints (למשל PsyArXiv).</li>
-<li><strong>מרשמי ניסויים</strong>: ClinicalTrials.gov, OSF Registries. מגלים מחקרים שנרשמו ולא פורסמו.</li>
-<li>פנייה ישירה לחוקרים בתחום.</li>
-</ul>
-</div>
-</div>
-<div class="callout callout-warning callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>למה זה חשוב</strong></p>
-</div>
-<div class="callout-content">
-<p>מחקרים שלא הניבו תוצאה מובהקת מתפרסמים פחות. חיפוש שמסתפק במאמרים שפורסמו יורש את ההטיה הזו. ספרות אפורה ומרשמים הם הדרך לתפוס לפחות חלק מהמחקרים ש”נעלמו”. נחזור לזה ב-W12.V3.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="תרשים-הזרימה-של-prisma-2020" class="slide level2">
-<h2>תרשים הזרימה של PRISMA 2020</h2>
-<p>PRISMA (Page et al., 2021) הוא הסטנדרט לדיווח על סקירות שיטתיות. הלב שלו הוא תרשים זרימה שמתעד את מספר הרשומות בכל שלב.</p>
-<table>
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">שלב</th>
-<th style="text-align: left;">מה קורה</th>
-<th style="text-align: left;">מה מדווחים</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Identification</strong></td>
-<td style="text-align: left;">חיפוש במאגרים ובמקורות נוספים, הסרת כפילויות</td>
-<td style="text-align: left;">כמה רשומות לפי מקור, כמה כפילויות הוסרו</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Screening</strong></td>
-<td style="text-align: left;">קריאת כותרות ותקצירים</td>
-<td style="text-align: left;">כמה רשומות נפסלו</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Eligibility</strong></td>
-<td style="text-align: left;">קריאת הטקסט המלא מול קריטריוני ההכללה</td>
-<td style="text-align: left;">כמה נפסלו, <strong>ומהי הסיבה לכל אחד</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Included</strong></td>
-<td style="text-align: left;">המחקרים שנכנסו לסקירה</td>
-<td style="text-align: left;">כמה מחקרים וכמה דוחות</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-important callout-captioned callout-style-default">
-<div class="callout-body">
-<div class="callout-caption">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>למה מדווחים כמה נפלו בכל שלב</strong></p>
-</div>
-<div class="callout-content">
-<ul>
-<li><strong>שקיפות ושחזור</strong>: קורא אחר יכול לבדוק אם ההחלטות סבירות.</li>
-<li><strong>אבחון</strong>: אם נפלו 99% בשלב הכותרות, ייתכן שמחרוזת החיפוש רחבה מדי. אם רוב הנפסלים בטקסט המלא נפלו מאותה סיבה, הקריטריונים אולי לא הובהרו מספיק.</li>
-<li><strong>הערכת הטיית הבחירה</strong>: המספר הסופי תלוי בכל החלטת סינון בדרך, וקורא צריך לראות אותן.</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section id="הדגמה-תרשים-זרימה-אינטראקטיבי" class="slide level2">
-<h2>הדגמה: תרשים זרימה אינטראקטיבי</h2>
+<section id="הדגמה-אינטראקטיבית-קולינאריות-ואי-יציבות-המקדמים" class="slide level2">
+<h2>הדגמה אינטראקטיבית: קולינאריות ואי-יציבות המקדמים</h2>
+<p>האמת קבועה: <span class="math inline">\(\beta_1 = \beta_2 = 1\)</span>, <span class="math inline">\(\sigma = 2\)</span>. בכל שינוי בסליידר מוגרלות 300 דגימות חדשות ובכל אחת נאמד המודל.</p>
 <div style="background:#fff; padding:16px; border-radius:8px; border:1px solid #ddd; margin-top:10px;">
-  <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:8px; font-size:0.8em;">
-    <label>רשומות שאותרו: <b id="prN_v">4,000</b>
-      <input type="range" id="prN" min="500" max="20000" step="500" value="4000"></label>
-    <label>שיעור כפילויות: <b id="prD_v">25%</b>
-      <input type="range" id="prD" min="0" max="60" step="1" value="25"></label>
-    <label>פסילה בכותרות ותקצירים: <b id="prE1_v">92%</b>
-      <input type="range" id="prE1" min="50" max="99" step="1" value="92"></label>
-    <label>פסילה בטקסט מלא: <b id="prE2_v">70%</b>
-      <input type="range" id="prE2" min="0" max="95" step="1" value="70"></label>
-    <label><input type="checkbox" id="prLog"> סקאלה לוגריתמית</label>
+  <div style="display:flex; flex-wrap:wrap; gap:22px; align-items:center; margin-bottom:8px; font-size:0.85em;">
+    <label>המתאם בין X1 ל-X2 (r): <b id="rval_mc">0.30</b>
+      <input type="range" id="r_mc" min="0" max="0.99" step="0.01" value="0.3"></label>
+    <label>גודל המדגם (n): <b id="nval_mc">60</b>
+      <input type="range" id="n_mc" min="30" max="200" step="10" value="60"></label>
+    <button id="btn_mc" style="font-size:0.9em; padding:3px 12px;">דגימות חדשות</button>
   </div>
-  <div id="demo-prisma" style="width:100%; height:320px;"></div>
-  <div id="prisma_out" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px;"></div>
-  <div id="prisma_sens" style="text-align:center; font-size:0.8em; padding:4px; color:#555;"></div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    <div id="demo-mc-hist" style="flex:1 1 320px; height:300px;"></div>
+    <div id="demo-mc-sc" style="flex:1 1 320px; height:300px;"></div>
+  </div>
+  <div id="out_mc" style="text-align:center; font-weight:bold; padding:8px; border-radius:6px; margin-top:6px; font-size:0.9em;"></div>
 </div>
 <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
 <script>
 (function() {
-  function g(id) { return document.getElementById(id); }
-  function fmt(x) { return Math.round(x).toLocaleString('en-US'); }
-  function chain(N, dup, e1, e2) {
-    const a = N;
-    const b = Math.round(a * (1 - dup));
-    const c = Math.round(b * (1 - e1));
-    const d = Math.round(c * (1 - e2));
-    return [a, b, c, d];
+  const B0 = 1, B1 = 1, B2 = 1, SIGMA = 2, REPS = 300;
+  function randn() {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-  function draw() {
-    const N   = parseInt(g('prN').value);
-    const dup = parseFloat(g('prD').value) / 100;
-    const e1  = parseFloat(g('prE1').value) / 100;
-    const e2  = parseFloat(g('prE2').value) / 100;
-    const useLog = g('prLog').checked;
-    g('prN_v').textContent  = fmt(N);
-    g('prD_v').textContent  = Math.round(dup * 100) + '%';
-    g('prE1_v').textContent = Math.round(e1 * 100) + '%';
-    g('prE2_v').textContent = Math.round(e2 * 100) + '%';
+  function sd(a) {
+    const m = a.reduce((s, x) => s + x, 0) / a.length;
+    return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1));
+  }
+  function mean(a) { return a.reduce((s, x) => s + x, 0) / a.length; }
 
-    const v = chain(N, dup, e1, e2);
-    const labels = [
-      'Identification<br>אותרו',
-      'אחרי הסרת כפילויות<br>(הוסרו ' + fmt(v[0] - v[1]) + ')',
-      'Screening<br>עברו כותרות ותקצירים<br>(נפסלו ' + fmt(v[1] - v[2]) + ')',
-      'Included<br>עברו טקסט מלא<br>(נפסלו ' + fmt(v[2] - v[3]) + ')'
-    ];
-    const finalColor = v[3] < 5 ? '#c0392b' : (v[3] < 15 ? '#e67e22' : '#27ae60');
-    const trace = {
-      x: labels, y: v, type: 'bar',
-      text: v.map(fmt), textposition: 'outside',
-      marker: { color: ['#7fb3d5', '#5499c7', '#2980b9', finalColor] }
-    };
-    const layout = {
-      yaxis: { title: 'מספר רשומות', type: useLog ? 'log' : 'linear', rangemode: 'tozero' },
-      xaxis: { tickfont: { size: 11 } },
-      margin: { t: 20, b: 80, l: 60, r: 20 },
-      showlegend: false
-    };
-    if (useLog) layout.yaxis.range = [0, Math.log10(Math.max(N, 10)) + 0.3];
-    Plotly.newPlot('demo-prisma', [trace], layout, { displayModeBar: false });
+  let res = null;
 
-    const el = g('prisma_out');
-    let msg = 'נותרו ' + fmt(v[3]) + ' מחקרים לסקירה מתוך ' + fmt(N) + ' רשומות (' +
-              (100 * v[3] / N).toFixed(1) + '%)';
-    if (v[3] < 5) {
-      msg += ' — מעט מאוד: כל אומדן משותף יהיה רופף';
-      el.style.background = '#fdecea'; el.style.color = '#a32d2d';
-    } else if (v[3] > 150) {
-      msg += ' — ספרות גדולה מאוד: כדאי לשאול אם השאלה רחבה מדי';
-      el.style.background = '#fdf3e3'; el.style.color = '#a1690a';
-    } else {
-      el.style.background = '#eef5fa'; el.style.color = '#185fa5';
+  function simulate() {
+    const r = parseFloat(document.getElementById('r_mc').value);
+    const n = parseInt(document.getElementById('n_mc').value);
+    const out = { r: r, n: n, b1: [], b2: [], se1: [], rmse: [] };
+    for (let rep = 0; rep < REPS; rep++) {
+      const x1 = new Array(n), x2 = new Array(n), y = new Array(n), mu = new Array(n);
+      for (let i = 0; i < n; i++) {
+        x1[i] = randn();
+        x2[i] = r * x1[i] + Math.sqrt(1 - r * r) * randn();
+        mu[i] = B0 + B1 * x1[i] + B2 * x2[i];
+        y[i] = mu[i] + SIGMA * randn();
+      }
+      const m1 = mean(x1), m2 = mean(x2), my = mean(y);
+      let S11 = 0, S22 = 0, S12 = 0, S1y = 0, S2y = 0, Syy = 0;
+      for (let i = 0; i < n; i++) {
+        const a = x1[i] - m1, b = x2[i] - m2, c = y[i] - my;
+        S11 += a * a; S22 += b * b; S12 += a * b;
+        S1y += a * c; S2y += b * c; Syy += c * c;
+      }
+      const det = S11 * S22 - S12 * S12;
+      const b1 = (S22 * S1y - S12 * S2y) / det;
+      const b2 = (S11 * S2y - S12 * S1y) / det;
+      const b0 = my - b1 * m1 - b2 * m2;
+      const sse = Syy - b1 * S1y - b2 * S2y;
+      const s2 = sse / (n - 3);
+      out.b1.push(b1); out.b2.push(b2);
+      out.se1.push(Math.sqrt(s2 * S22 / det));
+      let e2 = 0;
+      for (let i = 0; i < n; i++) {
+        const d = b0 + b1 * x1[i] + b2 * x2[i] - mu[i];
+        e2 += d * d;
+      }
+      out.rmse.push(Math.sqrt(e2 / n));
     }
-    el.textContent = msg;
-
-    // רגישות: מה אם הסינון הראשון היה מחמיר ב-3 נקודות אחוז
-    const e1b = Math.min(0.995, e1 + 0.03);
-    const alt = chain(N, dup, e1b, e2)[3];
-    const change = v[3] > 0 ? Math.round(100 * (alt - v[3]) / v[3]) : 0;
-    g('prisma_sens').textContent = 'רגישות: אילו הפסילה בכותרות הייתה מחמירה ב-3 נקודות אחוז (' +
-      Math.round(e1b * 100) + '%), היו נכללים ' + fmt(alt) + ' מחקרים (' + change + '% שינוי)';
+    res = out;
   }
-  ['prN', 'prD', 'prE1', 'prE2', 'prLog'].forEach(id => g(id).addEventListener('input', draw));
-  setTimeout(draw, 400);
+
+  function draw() {
+    if (!res) return;
+    document.getElementById('rval_mc').textContent = res.r.toFixed(2);
+    document.getElementById('nval_mc').textContent = res.n;
+
+    const hist = { x: res.b1, type: 'histogram', nbinsx: 40,
+                   marker: { color: '#2980b9' }, name: 'β1 נאמד' };
+    Plotly.newPlot('demo-mc-hist', [hist], {
+      title: { text: 'התפלגות β1 הנאמד ב-300 דגימות', font: { size: 13 } },
+      xaxis: { title: 'β1 נאמד', range: [-6, 8] },
+      yaxis: { title: 'מספר דגימות' },
+      shapes: [{ type: 'line', x0: B1, x1: B1, y0: 0, y1: 1, yref: 'paper',
+                 line: { color: '#27ae60', width: 3, dash: 'dash' } }],
+      margin: { t: 40, b: 45, l: 50, r: 15 }
+    }, { displayModeBar: false, responsive: true });
+
+    const sc = { x: res.b1, y: res.b2, mode: 'markers', type: 'scatter',
+                 marker: { color: '#2980b9', size: 5, opacity: 0.45 }, name: 'דגימות' };
+    const truth = { x: [B1], y: [B2], mode: 'markers', type: 'scatter',
+                    marker: { color: '#c0392b', size: 13, symbol: 'star' }, name: 'האמת' };
+    Plotly.newPlot('demo-mc-sc', [sc, truth], {
+      title: { text: 'כל נקודה: (β1, β2) מדגימה אחת', font: { size: 13 } },
+      xaxis: { title: 'β1 נאמד', range: [-6, 8] },
+      yaxis: { title: 'β2 נאמד', range: [-6, 8] },
+      showlegend: false,
+      margin: { t: 40, b: 45, l: 50, r: 15 }
+    }, { displayModeBar: false, responsive: true });
+
+    const sumB = res.b1.map((v, i) => v + res.b2[i]);
+    const vif = 1 / (1 - res.r * res.r);
+    const el = document.getElementById('out_mc');
+    el.textContent = 'VIF = ' + vif.toFixed(1) +
+      '  ·  SD של β1 בין דגימות = ' + sd(res.b1).toFixed(2) +
+      '  ·  SE ממוצע = ' + mean(res.se1).toFixed(2) +
+      '  ·  SD של β1+β2 = ' + sd(sumB).toFixed(2) +
+      '  ·  שגיאת הניבוי (RMSE) = ' + mean(res.rmse).toFixed(2);
+    if (vif > 5) { el.style.background = '#fdecea'; el.style.color = '#a32d2d'; }
+    else { el.style.background = '#eef5fa'; el.style.color = '#185fa5'; }
+  }
+
+  function redo() { simulate(); draw(); }
+  ['r_mc', 'n_mc'].forEach(id => document.getElementById(id).addEventListener('input', redo));
+  document.getElementById('btn_mc').addEventListener('click', redo);
+  if (window.Reveal && Reveal.on) {
+    Reveal.on('slidechanged', function() {
+      setTimeout(function() {
+        try { Plotly.Plots.resize('demo-mc-hist'); Plotly.Plots.resize('demo-mc-sc'); } catch (e) {}
+      }, 150);
+    });
+  }
+  setTimeout(redo, 400);
 })();
 </script>
 </section>
@@ -654,9 +558,48 @@
 <h2>מה ההדגמה מראה</h2>
 <div>
 <ul>
-<li class="fragment">המספר הסופי הוא <strong>מכפלה</strong> של שיעורי שרידה, ולכן רגיש מאוד לכל אחד מהם. שינוי קטן בשלב אחד מוכפל בכל השלבים שאחריו.</li>
-<li class="fragment">הזיזו את הפסילה בכותרות מ-92% ל-95%: מספר המחקרים הנכללים יורד בכ-38%. זו החלטה של קורא שמסתכל על תקציר, ובכל זאת היא קובעת אילו מחקרים ייכנסו לניתוח.</li>
-<li class="fragment">לכן PRISMA דורש לדווח את המספרים בכל שלב, ולכן הסינון נעשה בידי שני קוראים לפי קריטריונים שנכתבו מראש.</li>
+<li class="fragment"><strong>המרכז לא זז.</strong> גם ב-<span class="math inline">\(r = 0.99\)</span> האומדנים מתרכזים סביב האמת: collinearity אינה יוצרת הטיה, היא מנפחת <strong>שונות</strong>.</li>
+<li class="fragment"><strong>הפיזור מתרחב</strong>, וה-SE הממוצע עוקב אחרי ה-SD האמיתי בין דגימות — כלומר המודל “יודע” שהוא לא בטוח.</li>
+<li class="fragment"><strong>הענן בתרשים הימני מתארך לאורך האלכסון השלילי:</strong> דגימה שבה <span class="math inline">\(\hat\beta_1\)</span> גבוה מדי היא דגימה שבה <span class="math inline">\(\hat\beta_2\)</span> נמוך מדי. ה<strong>סכום</strong> <span class="math inline">\(\hat\beta_1 + \hat\beta_2\)</span> נשאר מדויק.</li>
+<li class="fragment"><strong>שגיאת הניבוי כמעט לא משתנה.</strong> מבחינת ניבוי אין בעיה.</li>
+</ul>
+</div>
+<div class="callout callout-warning callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>מה לא לעשות</strong></p>
+</div>
+<div class="callout-content">
+<p>לא מוחקים מנבא רק כי ה-VIF שלו גבוה. collinearity אינה הפרת הנחה — היא <strong>מחסור במידע</strong>: הנתונים אינם יכולים להבחין בין האפקטים. אילו משתנים שייכים למודל נקבע לפי השאלה (ולפי הגרף), לא לפי ה-VIF.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-tip callout-captioned callout-style-default">
+<div class="callout-body">
+<div class="callout-caption">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>מה כן עושים</strong></p>
+</div>
+<div class="callout-content">
+<p>דוגמים מדגם גדול יותר או מגוון יותר; מדווחים על האפקט המשותף כאשר השאלה מאפשרת זאת; מאחדים למשתנה אחד (composite) כשהמנבאים מודדים באופן תאורטי אותו מבנה; או מקבלים ש<strong>השאלה על אפקט של <span class="math inline">\(X_1\)</span> בנפרד מ-<span class="math inline">\(X_2\)</span> אינה ניתנת למענה עם הנתונים האלה</strong>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="השוואת-מודלים-האם-ה-residual-הצטמצם-מספיק" class="slide level2">
+<h2>השוואת מודלים: האם ה-residual הצטמצם מספיק?</h2>
+<p>מודל <strong>מצומצם</strong> (compact, <span class="math inline">\(C\)</span>) מול מודל <strong>מורחב</strong> (augmented, <span class="math inline">\(A\)</span>) שמוסיף <span class="math inline">\(q\)</span> מנבאים. ההשוואה היא בעד כמה ה-residual קטן:</p>
+<p><span class="math display">\[\text{PRE} = \frac{SSE_C - SSE_A}{SSE_C}, \qquad F = \frac{(SSE_C - SSE_A)/q}{SSE_A/(n - p_A - 1)}\]</span></p>
+<div>
+<ul>
+<li class="fragment"><strong>הוספת מנבא לעולם לא מגדילה את ה-SSE.</strong> גם מנבא של רעש טהור מצמצם אותו מעט, בגלל שהוא מתאים את עצמו למקריות במדגם.</li>
+<li class="fragment">לכן השאלה איננה “האם ה-SSE ירד”, אלא <strong>“האם הוא ירד יותר ממה שהיינו מצפים ממנבא חסר תוכן”</strong>. זה מה שמבחן <span class="math inline">\(F\)</span> בודק.</li>
+<li class="fragment">בהינתן collinearity, שני מנבאים יכולים להיות מובהקים <strong>במשותף</strong> (<span class="math inline">\(F\)</span> גדול) ובלי שאף אחד מהם מובהק <strong>בנפרד</strong> — כי יחד הם מסבירים הרבה, אך הנתונים לא יודעים למי להעניק את הקרדיט.</li>
 </ul>
 </div>
 <div class="callout callout-note callout-captioned callout-style-default">
@@ -665,51 +608,22 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>מה זה אומר על האומדן</strong></p>
+<p><strong>לקראת W12.V3</strong></p>
 </div>
 <div class="callout-content">
-<p>המחקרים שנשארו הם מדגם שסוננו לפי קריטריונים. אם הקריטריונים נבחרו אחרי שראינו את התוצאות, האומדן המשותף כבר אינו ניטרלי.</p>
+<p>מבחן <span class="math inline">\(F\)</span> עונה על שאלה אחת: האם ההצטמצמות מובהקת. הוא אינו עונה על שאלה אחרת וחשובה לא פחות: <strong>האם המודל המורחב ינבא טוב יותר נתונים חדשים</strong>. את זה נבדוק כשנדבר על overfitting.</p>
 </div>
 </div>
-</div>
-</section>
-<section id="הערכת-סיכון-להטיה-risk-of-bias" class="slide level2">
-<h2>הערכת סיכון להטיה (risk of bias)</h2>
-<p>לא כל המחקרים שנכללו מהימנים באותה מידה. בסקירה שיטתית מעריכים <strong>בנפרד לכל מחקר</strong> עד כמה התוצאה שלו עלולה להיות מוטה.</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="כלים-נפוצים">כלים נפוצים</h3>
-<ul>
-<li><strong>RoB 2</strong>: לניסויים מבוקרים עם הקצאה אקראית.</li>
-<li><strong>ROBINS-I</strong>: למחקרים לא-ניסוייים (הסקה סיבתית ממחקר תצפיתי).</li>
-<li><strong>Newcastle-Ottawa</strong>: לתצפיתיים, פשוט יותר.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="תחומי-ההטיה-ב-rob-2">תחומי ההטיה ב-RoB 2</h3>
-<ul>
-<li>תהליך ההקצאה האקראית.</li>
-<li>סטיות מההתערבות המתוכננת.</li>
-<li>נתוני outcome חסרים.</li>
-<li>מדידת ה-outcome.</li>
-<li><strong>בחירת התוצאה המדווחת</strong> מתוך כמה אפשרויות.</li>
-</ul>
-</div>
-</div>
-<div>
-<ul>
-<li class="fragment">התחום האחרון הוא בדיוק דרגות החופש של החוקר משבוע 8, מנקודת מבט של הקורא.</li>
-<li class="fragment">מה עושים עם ההערכה? מציגים אותה, ובודקים ב-sensitivity analysis אם האומדן המשותף משתנה כשמוציאים את המחקרים בסיכון גבוה.</li>
-</ul>
 </div>
 </section>
 <section id="סיכום-w12.v1" class="slide level2">
 <h2>סיכום W12.V1</h2>
 <ul>
-<li>סקירה <strong>שיטתית</strong> שונה מנרטיבית בכך שהשאלה, הקריטריונים ושיטת החיפוש נקבעים מראש ומתועדים, והסינון והחילוץ נעשים בידי שני קוראים.</li>
-<li><strong>PICO</strong> הופך שאלה מעורפלת לקריטריונים; ה-P קובע לאיזו אוכלוסייה תאורטית האומדן יתייחס.</li>
-<li>החיפוש חייב לכלול <strong>ספרות אפורה</strong> ו<strong>מרשמי ניסויים</strong>, כדי לצמצם את הטיית הפרסום.</li>
-<li><strong>PRISMA 2020</strong> מחייב לדווח כמה רשומות נפלו בכל שלב ולמה; המספר הסופי הוא מכפלה של שיעורי שרידה, ולכן רגיש לכל החלטת סינון.</li>
-<li>לכל מחקר שנכלל מעריכים <strong>risk of bias</strong>; ביחידה הבאה נראה איך מאחדים את המחקרים האלה לאומדן אחד.</li>
+<li>מודל עם כמה מנבאים אמוד באותה דרך, אך כל מקדם מפורש <strong>בהחזקת שאר המנבאים קבועים</strong> — השוואה סטטיסטית, לא התערבות.</li>
+<li>גאומטרית, המודל הוא מישור (hyperplane); אדיטיביות פירושה שהשיפוע לאורך כל ציר זהה בכל נקודה על הציר האחר.</li>
+<li><strong>Collinearity</strong> מנפחת את שגיאות התקן פי <span class="math inline">\(\sqrt{\text{VIF}}\)</span> ומייצרת מקדמים לא יציבים בין דגימות, בלי להטות אותם ובלי לפגוע בניבוי.</li>
+<li>אין “לתקן” collinearity בהוצאת משתנים אוטומטית: זו בעיה של מידע, והפתרון תלוי בשאלה המחקרית.</li>
+<li>הצטמצמות ה-residual היא תמיד חיובית; השאלה היא אם היא גדולה מהצפוי ממנבא חסר תוכן — ואם היא תשרוד נתונים חדשים.</li>
 </ul>
 <div class="footer footer-default">
 
