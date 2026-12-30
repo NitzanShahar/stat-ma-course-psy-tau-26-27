@@ -734,6 +734,9 @@ class Site:
             paras = ''.join(f'<p>{esc(t)}</p>' for t in ([intro] if isinstance(intro, str) else intro) if t)
             steps = ''.join(f'<li>{esc(t)}</li>' for t in s.get('steps', []))
             url = self.general_href(s['general']) if s.get('general') else s.get('url')
+            if s.get('doc'):  # a file of the site itself, kept in site/docs (not in the slides folder)
+                self.files.copy(SITE / 'docs' / s['doc'], f'files/admin/{s["doc"]}')
+                url = self.p + href(f'files/admin/{s["doc"]}')
             if s.get('general') and not url:
                 continue  # not published in this version
             btns = ([(url, s.get('button', 'לטופס'))] if url else []) + [(x['url'], x['button']) for x in s.get('links', [])]
