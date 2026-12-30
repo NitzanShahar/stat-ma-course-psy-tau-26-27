@@ -328,39 +328,88 @@
   <p class="practice-label">תרגול</p>
   <h1 class="title">חזרה: מאוכלוסייה למטא-אנליזה</h1>
   <div class="title-rule"></div>
-  <p class="subtitle">אוכלוסייה, דגימה וקריאה של מטא-אנליזה, עם תרגול</p>
+  <p class="subtitle">המושגים של השיעור, בקצרה</p>
   <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
-<section id="מי-האוכלוסייה" class="slide level2">
-<h2>מי האוכלוסייה?</h2>
-<div class="centered-content">
-<p>לכל מחקר: <span class="ltr"><strong>Who? Where? When?</strong></span></p>
-<div>
-<ul>
-<li class="fragment">סקר כיתתי על זמן טלפון ואנרגיה, בקורס סטטיסטיקה בתל אביב.</li>
-<li class="fragment">הקלטה של 200 יריות מנוירון אחד, אצל קוף אחד.</li>
-<li class="fragment">60 נבדקים עושים מטלת Stroop, עם 100 צעדים בכל תנאי.</li>
-</ul>
+<section id="האוכלוסייה" class="slide level2">
+<h2>האוכלוסייה</h2>
+<svg viewbox="0 0 1120 440" style="display:block; width:100%; height:auto; max-height:470px; margin-top:.1em;" direction="rtl" font-family="Assistant, Arial, sans-serif" aria-label="פרמטרים חבויים, דגימה, תצפיות והסקה סטטיסטית, כולם בתוך אוכלוסייה אחת">
+  <defs>
+    <marker id="t1-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="8" markerheight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#001a24"></path></marker>
+  </defs>
+  <ellipse cx="560" cy="220" rx="470" ry="214" fill="var(--unit-bg)" stroke="var(--unit)" stroke-width="3"></ellipse>
+  <text x="560" y="50" text-anchor="middle" font-size="28" font-weight="700" fill="var(--unit)">האוכלוסייה</text>
+  <rect x="420" y="76" width="280" height="72" rx="12" fill="#fff" stroke="var(--hidden)" stroke-width="2.5"></rect>
+  <text x="560" y="121" text-anchor="middle" font-size="28" font-weight="700" fill="var(--hidden)">פרמטרים חבויים</text>
+  <rect x="420" y="258" width="280" height="72" rx="12" fill="#fff" stroke="var(--seen)" stroke-width="2.5"></rect>
+  <text x="560" y="303" text-anchor="middle" font-size="28" font-weight="700" fill="var(--seen)">תצפיות</text>
+  <line x1="640" y1="152" x2="640" y2="250" stroke="#001a24" stroke-width="2.5" marker-end="url(#t1-a)"></line>
+  <text x="730" y="210" text-anchor="middle" font-size="25" fill="var(--ink)">דגימה</text>
+  <line x1="480" y1="254" x2="480" y2="156" stroke="#001a24" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#t1-a)"></line>
+  <text x="352" y="210" text-anchor="middle" font-size="25" fill="var(--ink)">הסקה סטטיסטית</text>
+  <text x="560" y="390" text-anchor="middle" font-size="31" font-weight="700" fill="var(--ink)" direction="ltr" space="preserve">Who?   Where?   When?</text>
+</svg>
+<p style="text-align:center; font-weight:700; margin:.5em 0 0;">החוקים שאנחנו אומדים תקפים אך ורק לאוכלוסייה התאורטית שאותה אנחנו חוקרים</p>
+</section>
+<section id="שלוש-דרכים-לדגום" class="slide level2">
+<h2>שלוש דרכים לדגום</h2>
+<style>
+  .t1-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:.9em; }
+  .t1-3 .soft-card { margin:0; padding:.7em .9em; font-size:.82em; line-height:1.45; }
+  .t1-3 h3 { margin:0; font-size:1.1em; }
+  .t1-3 .en { color:var(--ink-soft); font-size:.85em; margin:0 0 .5em; text-align:right; }
+  .t1-3 p { margin:.6em 0 0; }
+  .t1-3 svg { display:block; width:100%; height:auto; }
+</style>
+<div class="t1-3">
+  <div class="soft-card fragment"><h3>נוחות</h3><p class="en"><span class="ltr">Convenience sampling</span></p>
+    <svg id="t1-conv" viewbox="0 0 320 200" aria-label="המדגם הוא הנקודות הקרובות לפינה אחת"></svg>
+    <p>בוחרים את מי ש<b>זמין ונגיש</b>.</p></div>
+  <div class="soft-card fragment"><h3>אשכולות</h3><p class="en"><span class="ltr">Cluster sampling</span></p>
+    <svg id="t1-clus" viewbox="0 0 320 200" aria-label="שתי קבוצות מתוך שמונה נבחרו, וכל הנקודות בהן במדגם"></svg>
+    <p>מחלקים את האוכלוסייה לקבוצות לפי קרבה, בוחרים <b>כמה קבוצות באקראי</b>, ודוגמים את <b>כל</b> מי שבתוכן.</p></div>
+  <div class="soft-card fragment"><h3>שכבות</h3><p class="en"><span class="ltr">Stratified sampling</span></p>
+    <svg id="t1-strat" viewbox="0 0 320 200" aria-label="שלוש שכבות בגדלים שונים. מכל שכבה נדגם אחד מכל ארבעה"></svg>
+    <p>מחלקים את האוכלוסייה לשכבות לפי מאפיין משותף, ודוגמים באקראי <b>מכל שכבה, ביחס לגודלה</b>.</p></div>
 </div>
-<div class="discuss fragment" style="font-size:.9em; margin-top:1em;">
-<p>על מי תהיו מוכנים להכליל בכל אחד מהם?</p>
-</div>
-</div>
+<script>
+  (function () {
+    const dot = (x, y, on) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${on ? 'var(--seen)' : '#fff'}" stroke="${on ? 'var(--seen)' : 'var(--ink-faint)'}" stroke-width="1.6"/>`;
+    const box = (x, y, w, h, on) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${on ? 'var(--seen-bg)' : 'none'}" stroke="${on ? 'var(--seen)' : 'var(--unit-line)'}" stroke-width="${on ? 2.5 : 1.6}"/>`;
+    let h = '';
+    for (let i = 0; i < 96; i++) { const x = 17 + (i % 12) * 26, y = 14 + Math.floor(i / 12) * 24.5; h += dot(x, y, Math.hypot(x - 17, y - 186) < 120); }
+    document.getElementById('t1-conv').innerHTML = h; h = '';
+    for (let c = 0; c < 8; c++) { const x = 3 + (c % 4) * 80, y = 4 + Math.floor(c / 4) * 100, on = c === 1 || c === 6; h += box(x, y, 73, 92, on); for (let i = 0; i < 12; i++) h += dot(x + 15 + (i % 3) * 21.5, y + 14 + Math.floor(i / 3) * 21.5, on); }
+    document.getElementById('t1-clus').innerHTML = h; h = '';
+    [[4, 2, [3, 8, 13, 17, 20, 22]], [74, 1, [2, 6, 10]], [122, 3, [1, 7, 11, 14, 19, 23, 26, 30, 34]]].forEach(([y, rows, on]) => { h += box(3, y, 314, rows * 23 + 6, false); for (let i = 0; i < rows * 12; i++) h += dot(20 + (i % 12) * 25.4, y + 14.5 + Math.floor(i / 12) * 23, on.includes(i)); });
+    document.getElementById('t1-strat').innerHTML = h;
+  })();
+</script>
 </section>
 <section id="איזו-דגימה-זו" class="slide level2">
 <h2>איזו דגימה זו?</h2>
 <div class="centered-content">
 
 <div class="centered-table">
-<table style="font-size:.82em; width:100%;">
+<table style="font-size:.85em; width:100%;">
   <tbody>
-    <tr><td>בחרו באקראי 8 קיבוצים, וראיינו את כל החברים בהם.</td><td style="width:22%;"><b class="fragment" data-fragment-index="1">אשכולות</b></td></tr>
-    <tr><td>פרסמו קישור לשאלון בקבוצת וואטסאפ של הקורס.</td><td><b class="fragment" data-fragment-index="2">נוחות</b></td></tr>
-    <tr><td>30% מתושבי העיר מעל גיל 65, ולכן דאגו ש-30% מהמדגם יהיו מעל 65, ובחרו באקראי בתוך כל קבוצת גיל.</td><td><b class="fragment" data-fragment-index="3">שכבות</b></td></tr>
-    <tr><td>בחרו באקראי 10 בתי ספר, ובכל אחד בחרו באקראי 20 תלמידים.</td><td><b class="fragment" data-fragment-index="4">אשכולות, בשני שלבים</b></td></tr>
+    <tr><td>בחרו באקראי 8 קיבוצים, וראיינו את כל החברים בהם.</td><td style="width:20%;"><b class="fragment" data-fragment-index="1">אשכולות</b></td></tr>
+    <tr><td>פרסמו קישור לשאלון בקבוצת הוואטסאפ של הקורס.</td><td><b class="fragment" data-fragment-index="2">נוחות</b></td></tr>
+    <tr><td>חילקו את תושבי העיר לחמש קבוצות גיל (<bdi dir="ltr">18-29</bdi>, <bdi dir="ltr">30-44</bdi>, <bdi dir="ltr">45-59</bdi>, <bdi dir="ltr">60-74</bdi>, 75 ומעלה), ודגמו באקראי 10% מכל קבוצה.</td><td><b class="fragment" data-fragment-index="3">שכבות</b></td></tr>
   </tbody>
 </table>
 </div>
+<div class="discuss fragment" data-fragment-index="4" style="font-size:.95em; margin-top:1.2em;">
+<p>בכל אחד מהמחקרים: מי האוכלוסייה? <span class="ltr"><strong>Who? Where? When?</strong></span></p>
+</div>
+</div>
+</section>
+<section id="סוגי-סקירות" class="slide level2">
+<h2>סוגי סקירות</h2>
+<div class="centered-content">
+<div class="soft-card fragment" style="margin-bottom:.6em;"><h3>סקירה נרטיבית <span class="ltr" style="font-weight:400; font-size:.8em;">Narrative review</span></h3><p style="margin:0;">החוקרים בוחרים אילו מאמרים לסקור ומה להסיק מהם, לפי שיקול דעתם.</p></div>
+<div class="soft-card fragment" style="margin-bottom:.6em;"><h3>סקירה שיטתית <span class="ltr" style="font-weight:400; font-size:.8em;">Systematic review</span></h3><p style="margin:0;">השאלה ושיטת החיפוש מוגדרות מראש, וחוקר אחר יכול לשחזר את הסקירה.</p></div>
+<div class="soft-card fragment"><h3>מטא-אנליזה <span class="ltr" style="font-weight:400; font-size:.8em;">Meta-analysis</span></h3><p style="margin:0;">ניתוח כמותני של גודל האפקט מעבר למחקרים. לרוב מגיע כחלק מסקירה שיטתית.</p></div>
 </div>
 </section>
 <section id="איזו-סקירה-זו" class="slide level2">
@@ -368,9 +417,9 @@
 <div class="centered-content">
 
 <div class="centered-table">
-<table style="font-size:.82em; width:100%;">
+<table style="font-size:.85em; width:100%;">
   <tbody>
-    <tr><td>"נסקור כמה מהמחקרים החשובים בתחום, ונציע כיוונים להמשך."</td><td style="width:24%;"><b class="fragment" data-fragment-index="1">נרטיבית</b></td></tr>
+    <tr><td>"נסקור כמה מהמחקרים החשובים בתחום, ונציע כיוונים להמשך."</td><td style="width:22%;"><b class="fragment" data-fragment-index="1">נרטיבית</b></td></tr>
     <tr><td>"חיפשנו בשלושה מאגרים לפי פרוטוקול שנרשם מראש. 31 מחקרים עמדו בקריטריונים, והם מסוכמים בטבלה."</td><td><b class="fragment" data-fragment-index="2">שיטתית</b></td></tr>
     <tr><td>"ב-31 המחקרים שנמצאו, האפקט המשותף הוא <span class="ltr">d = 0.35</span>."</td><td><b class="fragment" data-fragment-index="3">מטא-אנליזה</b></td></tr>
   </tbody>
@@ -378,244 +427,26 @@
 </div>
 </div>
 </section>
-<section id="מה-לא-בסדר-כאן" class="slide level2">
-<h2>מה לא בסדר כאן?</h2>
-<div class="centered-content">
-<div class="soft-card" style="max-width:92%; margin-inline:auto;">
-  <p>"חיפשנו ב-Google Scholar מאמרים על מיינדפולנס ושינה, ובחרנו את 14 המאמרים שנראו לנו הכי רלוונטיים. מחקרים שלא מצאו אפקט לא נכללו, כי כנראה היו בהם בעיות. מהשאר חישבנו אפקט משותף."</p>
-</div>
-<div style="margin-top:.7em;">
-<ul>
-<li class="fragment"><strong>קריטריונים:</strong> לא הוגדרו מראש, וחוקר אחר לא יוכל לשחזר את הבחירה.</li>
-<li class="fragment"><strong>הוצאה לפי תוצאה:</strong> האפקט המשותף ייצא גדול מדי.</li>
-<li class="fragment"><strong>איכות:</strong> “כנראה היו בעיות” זו לא בקרת איכות. צריך ציון לכל מחקר, לפי אותן שאלות.</li>
-<li class="fragment"><strong>Flow chart:</strong> לא ידוע כמה מחקרים נמצאו, וכמה נפסלו.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="השלימו-את-ה-flow-chart" class="slide level2">
-<h2>השלימו את ה-flow chart</h2>
-<div class="centered-content">
+<section id="prisma-ומה-רואים-במאמר" class="slide level2">
+<h2>PRISMA, ומה רואים במאמר</h2>
 
-<div class="centered-table">
-<table style="font-size:.88em; min-width:78%;">
-  <tbody>
-    <tr><td>רשומות שנמצאו בכל המאגרים</td><td style="width:16%;"><b>800</b></td></tr>
-    <tr><td>כפילויות שהוסרו</td><td><b>150</b></td></tr>
-    <tr><td>רשומות שנסרקו לפי כותרת ותקציר</td><td><b class="fragment" data-fragment-index="1">650</b></td></tr>
-    <tr><td>נפסלו לפי כותרת ותקציר</td><td><b>590</b></td></tr>
-    <tr><td>מאמרים שנקראו במלואם</td><td><b class="fragment" data-fragment-index="2">60</b></td></tr>
-    <tr><td>נפסלו אחרי קריאה מלאה</td><td><b class="fragment" data-fragment-index="3">45</b></td></tr>
-    <tr><td>מחקרים שנכנסו למטא-אנליזה</td><td><b>15</b></td></tr>
-  </tbody>
-</table>
-</div>
-<div class="discuss fragment" data-fragment-index="4" style="font-size:.9em; margin-top:.8em;">
-<p>באיזה שלב חייבים לדווח גם <strong>למה</strong> מחקר נפסל?</p>
-</div>
-</div>
-</section>
-<section id="קוראים-forest-plot" class="slide level2">
-<h2>קוראים forest plot</h2>
-<div style="max-width:900px; margin:0 auto;">
-<svg viewbox="0 0 900 392" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
-<text x="0" y="24" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">Study</text>
-<text x="150" y="24" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">N</text>
-<text x="900" y="24" text-anchor="end" font-size="20" font-weight="700" fill="var(--ink)">d [95% CI]</text>
-<line x1="354.3" y1="38.0" x2="354.3" y2="360.0" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 5"></line>
-<line x1="369.3" y1="66.0" x2="622.7" y2="66.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="488.1" y="58.1" width="15.9" height="15.9" fill="var(--ink)"></rect>
-<text x="0" y="73" text-anchor="start" font-size="20" fill="var(--ink)">Study 1</text>
-<text x="150" y="73" text-anchor="start" font-size="20" fill="var(--ink)">50</text>
-<text x="900" y="73" text-anchor="end" font-size="20" fill="var(--ink)">0.62 [0.07, 1.17]</text>
-<line x1="357.4" y1="116.0" x2="460.9" y2="116.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="396.9" y="103.8" width="24.4" height="24.4" fill="var(--ink)"></rect>
-<text x="0" y="123" text-anchor="start" font-size="20" fill="var(--ink)">Study 2</text>
-<text x="150" y="123" text-anchor="start" font-size="20" fill="var(--ink)">300</text>
-<text x="900" y="123" text-anchor="end" font-size="20" fill="var(--ink)">0.24 [0.01, 0.47]</text>
-<line x1="271.3" y1="166.0" x2="460.2" y2="166.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="356.8" y="157.0" width="17.9" height="17.9" fill="var(--ink)"></rect>
-<text x="0" y="173" text-anchor="start" font-size="20" fill="var(--ink)">Study 3</text>
-<text x="150" y="173" text-anchor="start" font-size="20" fill="var(--ink)">90</text>
-<text x="900" y="173" text-anchor="end" font-size="20" fill="var(--ink)">0.05 [−0.36, 0.46]</text>
-<line x1="397.7" y1="216.0" x2="470.9" y2="216.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="419.1" y="200.8" width="30.4" height="30.4" fill="var(--ink)"></rect>
-<text x="0" y="223" text-anchor="start" font-size="20" fill="var(--ink)">Study 4</text>
-<text x="150" y="223" text-anchor="start" font-size="20" fill="var(--ink)">600</text>
-<text x="900" y="223" text-anchor="end" font-size="20" fill="var(--ink)">0.35 [0.19, 0.51]</text>
-<line x1="390.8" y1="266.0" x2="537.2" y2="266.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="453.9" y="255.9" width="20.2" height="20.2" fill="var(--ink)"></rect>
-<text x="0" y="273" text-anchor="start" font-size="20" fill="var(--ink)">Study 5</text>
-<text x="150" y="273" text-anchor="start" font-size="20" fill="var(--ink)">150</text>
-<text x="900" y="273" text-anchor="end" font-size="20" fill="var(--ink)">0.48 [0.16, 0.80]</text>
-<polygon points="403.1,328 429.1,315 455.1,328 429.1,341" fill="var(--hidden)"></polygon>
-<text x="0" y="335" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">All</text>
-<text x="900" y="335" text-anchor="end" font-size="20" font-weight="700" fill="var(--ink)">0.33 [0.21, 0.44]</text>
-<line x1="240.0" y1="360.0" x2="640.0" y2="360.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<line x1="240.0" y1="360.0" x2="240.0" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="240" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">−0.5</text>
-<line x1="354.3" y1="360.0" x2="354.3" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="354" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0</text>
-<line x1="468.6" y1="360.0" x2="468.6" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="469" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0.5</text>
-<line x1="582.9" y1="360.0" x2="582.9" y2="367.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="583" y="390" text-anchor="middle" font-size="18" fill="var(--ink-soft)">1</text>
-</svg>
-</div>
-<div style="font-size:.86em;">
-<ul>
-<li class="fragment">באיזה מחקר היו הכי הרבה נבדקים, ואיך רואים את זה? <span class="fragment"><strong>Study 4</strong>: הריבוע הגדול והקו הקצר.</span></li>
-<li class="fragment">באיזה מחקר רווח הסמך כולל את 0? <span class="fragment"><strong>Study 3</strong>.</span></li>
-<li class="fragment">מה האפקט המשותף? <span class="fragment"><strong><span class="math inline">\(d = 0.33\)</span></strong>, וסביר שהוא בין 0.21 ל-0.44.</span></li>
-</ul>
-</div>
-</section>
-<section id="איפה-ה-i²-גבוה-יותר" class="slide level2">
-<h2>איפה ה-I² גבוה יותר?</h2>
-<div class="two-col" style="gap:70px; margin-top:-8px;">
-  <div><svg viewbox="0 0 480 282" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
-<line x1="211.5" y1="4.0" x2="211.5" y2="236.0" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 5"></line>
-<line x1="213.4" y1="32.0" x2="355.0" y2="32.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="275.5" y="23.3" width="17.5" height="17.5" fill="var(--ink)"></rect>
-<text x="0" y="39" text-anchor="start" font-size="20" fill="var(--ink)">1</text>
-<line x1="199.0" y1="64.0" x2="314.6" y2="64.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="247.2" y="54.4" width="19.1" height="19.1" fill="var(--ink)"></rect>
-<text x="0" y="71" text-anchor="start" font-size="20" fill="var(--ink)">2</text>
-<line x1="224.9" y1="96.0" x2="314.5" y2="96.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="258.8" y="85.1" width="21.8" height="21.8" fill="var(--ink)"></rect>
-<text x="0" y="103" text-anchor="start" font-size="20" fill="var(--ink)">3</text>
-<line x1="232.2" y1="128.0" x2="358.9" y2="128.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="286.4" y="118.8" width="18.3" height="18.3" fill="var(--ink)"></rect>
-<text x="0" y="135" text-anchor="start" font-size="20" fill="var(--ink)">4</text>
-<line x1="222.9" y1="160.0" x2="323.0" y2="160.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="262.7" y="149.7" width="20.5" height="20.5" fill="var(--ink)"></rect>
-<text x="0" y="167" text-anchor="start" font-size="20" fill="var(--ink)">5</text>
-<polygon points="249.2,204 273.8,191 298.5,204 273.8,217" fill="var(--hidden)"></polygon>
-<text x="0" y="211" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">All</text>
-<line x1="50.0" y1="236.0" x2="470.0" y2="236.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<line x1="50.0" y1="236.0" x2="50.0" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="50" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">−1</text>
-<line x1="211.5" y1="236.0" x2="211.5" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="212" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0</text>
-<line x1="373.1" y1="236.0" x2="373.1" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="373" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">1</text>
-</svg><p style="text-align:center; margin:0;"><b class="fragment" data-fragment-index="1"><span class="ltr">I² = 0%</span></b></p></div>
-  <div><svg viewbox="0 0 480 282" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
-<line x1="211.5" y1="4.0" x2="211.5" y2="236.0" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="5 5"></line>
-<line x1="302.3" y1="32.0" x2="443.9" y2="32.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="364.4" y="23.3" width="17.5" height="17.5" fill="var(--ink)"></rect>
-<text x="0" y="39" text-anchor="start" font-size="20" fill="var(--ink)">1</text>
-<line x1="121.4" y1="64.0" x2="237.0" y2="64.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="169.7" y="54.4" width="19.1" height="19.1" fill="var(--ink)"></rect>
-<text x="0" y="71" text-anchor="start" font-size="20" fill="var(--ink)">2</text>
-<line x1="287.9" y1="96.0" x2="377.5" y2="96.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="321.8" y="85.1" width="21.8" height="21.8" fill="var(--ink)"></rect>
-<text x="0" y="103" text-anchor="start" font-size="20" fill="var(--ink)">3</text>
-<line x1="156.3" y1="128.0" x2="282.9" y2="128.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="210.4" y="118.8" width="18.3" height="18.3" fill="var(--ink)"></rect>
-<text x="0" y="135" text-anchor="start" font-size="20" fill="var(--ink)">4</text>
-<line x1="209.9" y1="160.0" x2="310.1" y2="160.0" stroke="var(--ink)" stroke-width="2"></line>
-<rect x="249.7" y="149.7" width="20.5" height="20.5" fill="var(--ink)"></rect>
-<text x="0" y="167" text-anchor="start" font-size="20" fill="var(--ink)">5</text>
-<polygon points="250.3,204 274.9,191 299.6,204 274.9,217" fill="var(--hidden)"></polygon>
-<text x="0" y="211" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">All</text>
-<line x1="50.0" y1="236.0" x2="470.0" y2="236.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<line x1="50.0" y1="236.0" x2="50.0" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="50" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">−1</text>
-<line x1="211.5" y1="236.0" x2="211.5" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="212" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">0</text>
-<line x1="373.1" y1="236.0" x2="373.1" y2="243.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="373" y="266" text-anchor="middle" font-size="18" fill="var(--ink-soft)">1</text>
-</svg><p style="text-align:center; margin:0;"><b class="fragment" data-fragment-index="1"><span class="ltr">I² = 85%</span></b></p></div>
-</div>
-<div style="font-size:.86em;">
-<ul>
-<li class="fragment">האפקט המשותף כמעט זהה, 0.39. באיזה מהשניים הוא מתאר טוב יותר את המחקרים?</li>
-<li class="fragment">“I² גבוה, אז האפקט חזק.” נכון? <span class="fragment"><strong>לא.</strong> I² אומר כמה מההבדלים בין המחקרים הם מעבר למקריות.</span></li>
-<li class="fragment">מה יכול להסביר את ההבדלים בצד שמאל? <span class="fragment">אוכלוסיות שונות, או שיטות מדידה שונות.</span></li>
-</ul>
-</div>
-</section>
-<section id="מה-חסר-ב-funnel-plot" class="slide level2">
-<h2>מה חסר ב-funnel plot?</h2>
-<div class="two-col" style="gap:70px;">
-  <div><svg viewbox="0 0 500 330" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
-<polygon points="275.0,16.0 106.2,260.0 443.8,260.0" fill="var(--unit-bg)" stroke="var(--unit-line)"></polygon>
-<line x1="275.0" y1="16.0" x2="275.0" y2="260.0" stroke="var(--unit)" stroke-width="2" stroke-dasharray="5 5"></line>
-<line x1="70.0" y1="16.0" x2="70.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<line x1="70.0" y1="260.0" x2="480.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="60" y="22" text-anchor="end" font-size="17" fill="var(--ink-soft)">0</text>
-<text x="60" y="138" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.2</text>
-<text x="60" y="254" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.4</text>
-<text x="111" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">−0.5</text>
-<text x="214" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0</text>
-<text x="316" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0.5</text>
-<text x="418" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">1</text>
-<text x="275" y="322" text-anchor="middle" font-size="18" fill="var(--ink)">Effect size (d)</text>
-<text x="18" y="138" text-anchor="middle" font-size="18" fill="var(--ink)" transform="rotate(-90 18 138)">SE</text>
-<circle cx="279.1" cy="45.0" r="7" fill="var(--ink)"></circle>
-<circle cx="264.8" cy="62.5" r="7" fill="var(--ink)"></circle>
-<circle cx="291.4" cy="74.1" r="7" fill="var(--ink)"></circle>
-<circle cx="250.4" cy="97.3" r="7" fill="var(--ink)"></circle>
-<circle cx="299.6" cy="103.1" r="7" fill="var(--ink)"></circle>
-<circle cx="275.0" cy="120.6" r="7" fill="var(--ink)"></circle>
-<circle cx="223.8" cy="138.0" r="7" fill="var(--ink)"></circle>
-<circle cx="326.2" cy="143.8" r="7" fill="var(--ink)"></circle>
-<circle cx="264.8" cy="161.2" r="7" fill="var(--ink)"></circle>
-<circle cx="188.9" cy="184.5" r="7" fill="var(--ink)"></circle>
-<circle cx="357.0" cy="178.7" r="7" fill="var(--ink)"></circle>
-<circle cx="299.6" cy="196.1" r="7" fill="var(--ink)"></circle>
-<circle cx="209.4" cy="213.5" r="7" fill="var(--ink)"></circle>
-<circle cx="340.6" cy="219.3" r="7" fill="var(--ink)"></circle>
-<circle cx="162.2" cy="236.8" r="7" fill="var(--ink)"></circle>
-<circle cx="393.9" cy="231.0" r="7" fill="var(--ink)"></circle>
-<circle cx="270.9" cy="242.6" r="7" fill="var(--ink)"></circle>
-</svg><p style="text-align:center; margin:.1em 0 0;"><b class="fragment" data-fragment-index="1">סימטרי</b></p></div>
-  <div><svg viewbox="0 0 500 330" style="width:100%; font-family:Assistant,Arial,sans-serif; direction:ltr;">
-<polygon points="275.0,16.0 106.2,260.0 443.8,260.0" fill="var(--unit-bg)" stroke="var(--unit-line)"></polygon>
-<line x1="275.0" y1="16.0" x2="275.0" y2="260.0" stroke="var(--unit)" stroke-width="2" stroke-dasharray="5 5"></line>
-<line x1="70.0" y1="16.0" x2="70.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<line x1="70.0" y1="260.0" x2="480.0" y2="260.0" stroke="var(--ink-soft)" stroke-width="2"></line>
-<text x="60" y="22" text-anchor="end" font-size="17" fill="var(--ink-soft)">0</text>
-<text x="60" y="138" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.2</text>
-<text x="60" y="254" text-anchor="end" font-size="17" fill="var(--ink-soft)">0.4</text>
-<text x="111" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">−0.5</text>
-<text x="214" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0</text>
-<text x="316" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">0.5</text>
-<text x="418" y="284" text-anchor="middle" font-size="17" fill="var(--ink-soft)">1</text>
-<text x="275" y="322" text-anchor="middle" font-size="18" fill="var(--ink)">Effect size (d)</text>
-<text x="18" y="138" text-anchor="middle" font-size="18" fill="var(--ink)" transform="rotate(-90 18 138)">SE</text>
-<circle cx="279.1" cy="45.0" r="7" fill="var(--ink)"></circle>
-<circle cx="264.8" cy="62.5" r="7" fill="var(--ink)"></circle>
-<circle cx="291.4" cy="74.1" r="7" fill="var(--ink)"></circle>
-<circle cx="250.4" cy="97.3" r="7" fill="var(--ink)"></circle>
-<circle cx="299.6" cy="103.1" r="7" fill="var(--ink)"></circle>
-<circle cx="275.0" cy="120.6" r="7" fill="var(--ink)"></circle>
-<circle cx="326.2" cy="143.8" r="7" fill="var(--ink)"></circle>
-<circle cx="357.0" cy="178.7" r="7" fill="var(--ink)"></circle>
-<circle cx="299.6" cy="196.1" r="7" fill="var(--ink)"></circle>
-<circle cx="340.6" cy="219.3" r="7" fill="var(--ink)"></circle>
-<circle cx="393.9" cy="231.0" r="7" fill="var(--ink)"></circle>
-</svg><p style="text-align:center; margin:.1em 0 0;"><b class="fragment" data-fragment-index="1">חסרים מחקרים קטנים עם אפקט קטן</b></p></div>
-</div>
-<div style="font-size:.86em;">
-<ul>
-<li class="fragment">לאן נעלמו המחקרים החסרים? <span class="fragment">ייתכן שלא פורסמו: <strong>הטיית פרסום</strong>.</span></li>
-<li class="fragment">מה זה עושה לאפקט המשותף? <span class="fragment">מגדיל אותו.</span></li>
-</ul>
-</div>
-</section>
-<section id="מה-לזכור" class="slide level2 summary-slide">
-<h2>מה לזכור</h2>
-<div>
-<ul>
-<li class="fragment"><strong>אוכלוסייה:</strong> Who, Where, When. סוג הדגימה קובע כמה המדגם מייצג אותה.</li>
-<li class="fragment"><strong>סקירה שיטתית</strong> מגדירה הכול מראש, וחוקר אחר יכול לשחזר אותה. <strong>מטא-אנליזה</strong> מוסיפה לה אפקט משותף.</li>
-<li class="fragment"><strong>Forest plot:</strong> שורה לכל מחקר, ומעוין לאפקט המשותף.</li>
-<li class="fragment"><strong>I²:</strong> איזה חלק מההבדלים בין המחקרים הוא מעבר למקריות.</li>
-<li class="fragment"><strong>Funnel plot</strong> לא סימטרי מעלה חשד להטיית פרסום.</li>
-</ul>
+<style>
+  .t1-4 { display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; margin-top:.7em; }
+  .t1-4 .soft-card { margin:0; padding:.55em .9em; display:grid; grid-template-columns:1fr 210px; gap:16px; align-items:center; font-size:.8em; line-height:1.4; min-height:178px; }
+  .t1-4 h3 { margin:0 0 .25em; font-size:1.1em; text-align:right; }
+  .t1-4 p { margin:0; }
+  .t1-4 svg { display:block; width:210px; height:150px; direction:ltr; }
+</style>
+<p style="margin:0;"><b>PRISMA</b>: קווים מנחים לדיווח, כדי שכל הסקירות השיטתיות ידווחו באותה צורה.</p>
+<div class="t1-4">
+  <div class="soft-card fragment"><div><h3><span class="ltr">Flow chart</span></h3><p>כמה מחקרים נמצאו, כמה נפסלו ולמה.</p></div>
+    <svg viewbox="0 0 210 150" aria-hidden="true"><g fill="#fff" stroke="var(--ink)" stroke-width="1.8"><rect x="15" y="6" width="90" height="32" rx="5"></rect><rect x="15" y="59" width="90" height="32" rx="5"></rect><rect x="15" y="112" width="90" height="32" rx="5"></rect><rect x="135" y="59" width="68" height="32" rx="5" stroke-dasharray="4 3"></rect><path d="M60 38V57M60 91V110M105 75H133" fill="none"></path></g><g font-family="Arial" font-size="15" text-anchor="middle" fill="var(--ink)"><text x="60" y="27">500</text><text x="60" y="80">60</text><text x="60" y="133">6</text><text x="169" y="80">−54</text></g></svg></div>
+  <div class="soft-card fragment"><div><h3><span class="ltr">Summary table</span></h3><p>שורה לכל מחקר: מי השתתף, מה נמדד ומה נמצא.</p></div>
+    <svg viewbox="0 0 210 150" aria-hidden="true"><g stroke="var(--ink-faint)" stroke-width="1.2"><path d="M8 34H202M8 62H202M8 90H202M8 118H202"></path></g><path d="M8 34H202" stroke="var(--ink)" stroke-width="2"></path><g font-family="Arial" font-size="15" fill="var(--ink)"><g font-weight="700"><text x="10" y="25">Study</text><text x="98" y="25">N</text><text x="160" y="25">d</text></g><text x="10" y="54">A</text><text x="98" y="54">40</text><text x="160" y="54">0.86</text><text x="10" y="82">B</text><text x="98" y="82">60</text><text x="160" y="82">0.10</text><text x="10" y="110">C</text><text x="98" y="110">80</text><text x="160" y="110">0.65</text><text x="10" y="138">D</text><text x="98" y="138">120</text><text x="160" y="138">0.02</text></g></svg></div>
+  <div class="soft-card fragment"><div><h3><span class="ltr">Forest plot</span></h3><p>האפקט ורווח הסמך של כל מחקר, ובמעוין: האפקט המשותף.</p></div>
+    <svg viewbox="0 0 210 150" aria-hidden="true"><path d="M70 4V138" stroke="var(--ink-faint)" stroke-width="1.6" stroke-dasharray="4 4"></path><path d="M8 138H202" stroke="var(--ink)" stroke-width="1.6"></path><g stroke="var(--ink)" stroke-width="2"><path d="M88 18H196M52 42H128M94 66H150M62 90H98"></path></g><g fill="var(--ink)"><rect x="137" y="13" width="10" height="10"></rect><rect x="84" y="36" width="12" height="12"></rect><rect x="114" y="58" width="16" height="16"></rect><rect x="71" y="81" width="18" height="18"></rect></g><path d="M80 118L103 108L126 118L103 128Z" fill="var(--hidden)"></path></svg></div>
+  <div class="soft-card fragment"><div><h3><span class="ltr">Funnel plot</span></h3><p>האפקט מול הדיוק של כל מחקר. חוסר סימטריה מעלה חשד להטיית פרסום.</p></div>
+    <svg viewbox="0 0 210 150" aria-hidden="true"><path d="M110 8L30 136H190Z" fill="var(--unit-bg)" stroke="var(--unit-line)" stroke-width="1.6"></path><path d="M110 8V136" stroke="var(--hidden)" stroke-width="1.8" stroke-dasharray="4 4"></path><path d="M14 6V136H202" fill="none" stroke="var(--ink)" stroke-width="1.6"></path><g fill="var(--seen)"><circle cx="113" cy="30" r="5"></circle><circle cx="104" cy="46" r="5"></circle><circle cx="124" cy="62" r="5"></circle><circle cx="92" cy="74" r="5"></circle><circle cx="138" cy="90" r="5"></circle><circle cx="80" cy="100" r="5"></circle><circle cx="113" cy="108" r="5"></circle><circle cx="154" cy="122" r="5"></circle><circle cx="64" cy="124" r="5"></circle></g></svg></div>
 </div>
 <div class="footer footer-default">
 

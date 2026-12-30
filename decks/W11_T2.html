@@ -328,160 +328,167 @@
   <p class="practice-label">תרגול</p>
   <h1 class="title">מטא-אנליזה ב-JASP</h1>
   <div class="title-rule"></div>
-  <p class="subtitle">משחזרים את Ivie et al.&nbsp;(2020)</p>
+  <p class="subtitle">Forest plot ו-funnel plot, על המחקרים של Ivie et al.&nbsp;(2020)</p>
   <p class="author">עידו בן ארצי · גל עטון · רם אשל</p>
 </section>
 <section id="הנתונים" class="slide level2">
 <h2>הנתונים</h2>
-
-<div class="two-col" style="align-items:center; gap:50px;">
-  <div>
-    <p>12 המחקרים מתוך Table 2 במאמר. הקובץ נמצא באתר הקורס.</p>
-    <ul>
-      <li><span class="ui">r</span> המתאם בין שימוש במדיה חברתית לתסמיני דיכאון</li>
-      <li><span class="ui">SE</span> שגיאת התקן של המתאם</li>
-      <li><span class="ui">media_measure</span> שאלה אחת על השימוש, או כמה שאלות</li>
-      <li>ועוד: מדינה, גיל ממוצע, אחוז בנות, שאלון הדיכאון, ציון איכות</li>
-    </ul>
-    <p class="fragment"><b>לאיזה מחקר יש SE הכי קטנה? למה?</b></p>
-  </div>
-  <table class="ltr" style="font-size:.6em; width:100%;">
-    <thead><tr><th>study</th><th>N</th><th>r</th><th>SE</th><th>media_measure</th></tr></thead>
-    <tbody>
-<tr><td>Banjanin, 2015</td><td>336</td><td>0.05</td><td>0.0545</td><td>one item</td></tr>
-<tr><td>Barry, 2017</td><td>226</td><td>0.24</td><td>0.0628</td><td>one item</td></tr>
-<tr><td>Blomfield, 2014</td><td>1819</td><td>−0.09</td><td>0.0233</td><td>several items</td></tr>
-<tr><td>Brunborg, 2017</td><td>851</td><td>0.32</td><td>0.0308</td><td>several items</td></tr>
-<tr><td>Frison, 2016</td><td>1621</td><td>0.11</td><td>0.0245</td><td>several items</td></tr>
-<tr><td>Morin-Major, 2016</td><td>94</td><td>−0.097</td><td>0.1027</td><td>one item</td></tr>
-<tr><td>Niu, 2018</td><td>764</td><td>0.206</td><td>0.0347</td><td>several items</td></tr>
-<tr><td>Oberst, 2017</td><td>1468</td><td>0.158</td><td>0.0255</td><td>several items</td></tr>
-<tr><td>Pantic, 2012</td><td>160</td><td>0.15</td><td>0.0775</td><td>one item</td></tr>
-<tr><td>Thorisdottir, 2019</td><td>10563</td><td>0.202</td><td>0.0093</td><td>one item</td></tr>
-<tr><td>Twenge, 2018</td><td>75371</td><td>0.05</td><td>0.0036</td><td>one item</td></tr>
-<tr><td>Woods, 2016</td><td>467</td><td>0.11</td><td>0.0458</td><td>several items</td></tr>
-    </tbody>
-  </table>
-</div>
-</section>
-<section id="מאיפה-הגיעה-ה-se" class="slide level2">
-<h2>מאיפה הגיעה ה-SE?</h2>
+<style>
+  /* צילום מסך של JASP עם בלוני הסבר: המיכל ברוחב 1240, והמיקומים בפיקסלים */
+  .shot { position:relative; width:1240px; margin:14px auto 0; direction:ltr; }
+  .reveal .shot img { position:absolute; margin:0; max-width:none; max-height:none; border:1px solid var(--rule); border-radius:8px; box-shadow:0 2px 10px rgba(20,24,31,.08); }
+  .shot .lead { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+  .shot .lead line { stroke:var(--unit); stroke-width:2.5; }
+  .shot .lead circle { fill:var(--unit); stroke:#fff; stroke-width:1.5; }
+  .shot .ring { position:absolute; box-sizing:border-box; border:3px solid var(--unit); border-radius:8px; }
+  .shot .balloon { position:absolute; box-sizing:border-box; display:flex; gap:12px; align-items:flex-start; direction:rtl; text-align:right; padding:12px 16px; font-size:23px; line-height:1.4; background:#fff; border:2.5px solid var(--unit); border-radius:16px; box-shadow:0 3px 12px rgba(20,24,31,.12); }
+  /* מספר השלב בעבודה בתפריט, משמאל לצילום המסך */
+  .shot .step { position:absolute; width:64px; height:64px; border-radius:50%; background:var(--unit); color:#fff; text-align:center; line-height:64px; font-size:36px; font-weight:700; }
+</style>
 <div class="centered-content">
-<p>במאמר מדווחים רק <span class="math inline">\(r\)</span> ו-<span class="math inline">\(N\)</span>. מהם חישבנו את שגיאת התקן של כל מחקר:</p>
-<p><span class="math display">\[SE = \frac{1 - r^2}{\sqrt{N - 1}}\]</span></p>
-<div>
+<p>12 המחקרים מההרצאה. הקובץ נמצא באתר הקורס.</p>
 <ul>
-<li class="fragment">JASP צריך מכל מחקר <strong>שני מספרים</strong>: גודל אפקט, ושגיאת תקן.</li>
-<li class="fragment"><strong>בלי SE הוא לא מחשב כלום,</strong> והטבלאות והגרפים נשארים ריקים.</li>
+<li><span class="ui">study</span> שם המחקר</li>
+<li><span class="ui">r</span> מתאם Pearson</li>
+<li><span class="ui">fisher_z</span> המתאם אחרי תיקון פישר</li>
+<li><span class="ui">fisher_z_SE</span> שגיאת התקן שלו</li>
 </ul>
-</div>
-</div>
-</section>
-<section id="פותחים-את-הניתוח" class="slide level2">
-<h2>פותחים את הניתוח</h2>
-<div class="centered-content">
-<ol style="line-height:1.75;">
-  <li><span class="ui">Meta-Analysis</span> ← תחת הכותרת <span class="ui">Classical</span> ← <span class="ui">Meta-Analysis</span>.<br><span style="font-size:.8em; color:var(--ink-soft);">לא זה שתחת <span class="ui">Bayesian</span>. לא רואים את התפריט? לוחצים על ה-<span class="ui">+</span> בקצה, ומסמנים <span class="ui">Meta-Analysis</span>.</span></li>
-  <li><span class="ui">r</span> אל <span class="ui">Effect Size</span>.</li>
-  <li><span class="ui">SE</span> אל <span class="ui">Effect Size Standard Error</span>.</li>
-  <li><span class="ui">study</span> אל <span class="ui">Study Labels</span>.</li>
-  <li>ב-<span class="ui">Method</span> משאירים <span class="ui">Restricted ML</span>.</li>
-</ol>
-</div>
-</section>
-<section id="האפקט-המשותף-ו-i²" class="slide level2">
-<h2>האפקט המשותף ו-I²</h2>
-<div class="centered-content">
-<p>תחת <span class="ui">Statistics</span>, באזור <span class="ui">Heterogeneity</span>, מסמנים <span class="ui">I²</span>. השוו למאמר:</p>
-
-<div class="centered-table">
-<table style="font-size:.9em; margin:.8em auto; min-width:70%;">
-  <thead><tr><th></th><th>Ivie et al.‎</th><th>אצלכם</th></tr></thead>
-  <tbody>
-    <tr><td><b>האפקט המשותף</b></td><td>0.12</td><td><span class="fragment" data-fragment-index="1">0.12</span></td></tr>
-    <tr><td><b>רווח סמך 95%</b></td><td><span class="ltr">[0.04, 0.20]</span></td><td><span class="ltr fragment" data-fragment-index="1">[0.05, 0.20]</span></td></tr>
-    <tr><td><b>I²</b></td><td>97.4%</td><td><span class="fragment" data-fragment-index="1">97.5%</span></td></tr>
-  </tbody>
-</table>
-</div>
-<div class="fragment" data-fragment-index="2">
-<p><strong>במילים שלכם:</strong> מה אומר ה-0.12, ומה אומר ה-<span class="math inline">\(I^2\)</span>?</p>
+<div style="margin-top:.8em; font-size:.85em; color:var(--ink-soft);">
+<p>(תיקון פישר לא נלמד בקורס. הוא נדרש כדי להתמודד עם משתנה שתחום בין <span class="ltr">−1</span> ל-1.)</p>
 </div>
 </div>
 </section>
 <section id="forest-plot" class="slide level2">
 <h2>Forest plot</h2>
-<div class="centered-content">
-<p>פותחים את <span class="ui">Forest Plot</span>, ומסמנים <span class="ui">Study information</span> ו-<span class="ui">Model information</span>.</p>
-<div>
-<ul>
-<li class="fragment">איזה מחקר הכי מדויק? איך רואים את זה בגרף?</li>
-<li class="fragment">אילו מחקרים כוללים את 0 ברווח הסמך?</li>
-<li class="fragment">מצאו שני מחקרים שרווחי הסמך שלהם לא נפגשים. במה הם שונים? חפשו בעמודות של הקובץ.</li>
-</ul>
-</div>
+<div class="shot" style="height:545px;">
+  <img src="W11_T2 תפריט classical.webp" alt="התפריט Meta-Analysis, ובו Meta-Analysis תחת Classical" style="left:250px; top:0px; width:470px;">
+  <div class="fragment" data-fragment-index="1">
+    <span class="ring" style="left:335px; top:390px; width:302px; height:30px;"></span><svg class="lead" width="1240" height="545"><line x1="800" y1="380" x2="640" y2="403"></line><circle cx="640" cy="403" r="5"></circle></svg>
+    <div class="balloon" style="left:800px; top:330px; width:440px;"><div>בתפריט <span class="ui">Meta-Analysis</span>, תחת <span class="ui">Classical</span>, בוחרים <span class="ui">Meta-Analysis</span>.</div></div>
+  </div>
 </div>
 </section>
-<section id="האם-שיטת-המדידה-מסבירה-את-ההבדלים" class="slide level2">
-<h2>האם שיטת המדידה מסבירה את ההבדלים?</h2>
-<div class="centered-content">
-<p>מעבירים את <span class="ui">media_measure</span> אל <span class="ui">Subgroup</span>. JASP מנתח כל קבוצה בנפרד.</p>
-
-<div class="centered-table">
-<table style="font-size:.9em; margin:.8em auto; min-width:76%;">
-  <thead><tr><th>איך מדדו שימוש במדיה</th><th>מחקרים</th><th>אפקט משותף</th><th>I²</th></tr></thead>
-  <tbody>
-    <tr><td><b>שאלה אחת</b></td><td>6</td><td><b class="fragment" data-fragment-index="1">0.11</b></td><td><b class="fragment" data-fragment-index="1">97%</b></td></tr>
-    <tr><td><b>כמה שאלות</b></td><td>6</td><td><b class="fragment" data-fragment-index="1">0.14</b></td><td><b class="fragment" data-fragment-index="1">96%</b></td></tr>
-  </tbody>
-</table>
+<section id="forest-plot-1" class="slide level2">
+<h2>Forest plot</h2>
+<div class="shot" style="height:500px;">
+  <span class="step" style="left:0px; top:40px;">1</span>
+  <img src="W11_T2 משתנים.webp" alt="החלון Classical Meta-Analysis: fisher_z ב-Effect Size, ‏fisher_z_SE ב-Effect Size Standard Error, ‏Method: Restricted ML, ‏Fixed effects test: z" style="left:90px; top:40px; width:710px;">
+  <div class="fragment" data-fragment-index="1">
+    <svg class="lead" width="1240" height="500"><line x1="830" y1="115" x2="784" y2="143"></line><circle cx="784" cy="143" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:85px; width:410px;"><div><span class="ui">fisher_z</span> גודל האפקט</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <svg class="lead" width="1240" height="500"><line x1="830" y1="203" x2="784" y2="201"></line><circle cx="784" cy="201" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:175px; width:410px;"><div><span class="ui">fisher_z_SE</span> שגיאת התקן שלו</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="3">
+    <span class="ring" style="left:505px; top:300px; width:282px; height:28px;"></span><svg class="lead" width="1240" height="500"><line x1="830" y1="320" x2="788" y2="314"></line><circle cx="788" cy="314" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:275px; width:410px;"><div>משנים ל-<span class="ui">z</span>. את <span class="ui">Restricted ML</span> משאירים.</div></div>
+  </div>
 </div>
-<div>
-<ul>
-<li class="fragment">אם שיטת המדידה הייתה ההסבר, מה היינו רואים? <span class="fragment">I² נמוך בתוך כל קבוצה.</span></li>
-<li class="fragment">גם במאמר ניסו: גיל ממוצע וגודל המדגם הסבירו 0% מההבדלים.</li>
-</ul>
+</section>
+<section id="forest-plot-2" class="slide level2">
+<h2>Forest plot</h2>
+<div class="shot" style="height:530px;">
+  <span class="step" style="left:0px; top:0px;">2</span>
+  <img src="W11_T2 שמות המחקרים.webp" alt="האזור Forest Plot: ‏Study information מסומן, והמשתנה study ב-Selected Variables" style="left:90px; top:0px; width:710px;">
+  <div class="fragment" data-fragment-index="1">
+    <svg class="lead" width="1240" height="530"><line x1="830" y1="28" x2="226" y2="18"></line><circle cx="226" cy="18" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:0px; width:410px;"><div>יורדים למטה אל <span class="ui">Forest Plot</span>.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <span class="ring" style="left:95px; top:43px; width:144px; height:31px;"></span><svg class="lead" width="1240" height="530"><line x1="830" y1="103" x2="243" y2="58"></line><circle cx="243" cy="58" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:75px; width:410px;"><div>מסמנים <span class="ui">Study information</span>.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="3">
+    <span class="ring" style="left:514px; top:106px; width:72px; height:29px;"></span><svg class="lead" width="1240" height="530"><line x1="830" y1="255" x2="590" y2="121"></line><circle cx="590" cy="121" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:220px; width:410px;"><div>מעבירים את <span class="ui">study</span> אל <span class="ui">Selected Variables</span>. כך לכל שורה בגרף יש שם.</div></div>
+  </div>
 </div>
+</section>
+<section id="forest-plot-3" class="slide level2">
+<h2>Forest plot</h2>
+<div class="shot" style="height:400px;">
+  <span class="step" style="left:0px; top:60px;">3</span>
+  <img src="W11_T2 אפקט משותף.webp" alt="האזור Model information: רק Pooled estimate מסומן" style="left:90px; top:60px; width:710px;">
+  <div class="fragment" data-fragment-index="1">
+    <span class="ring" style="left:94px; top:65px; width:147px; height:28px;"></span><svg class="lead" width="1240" height="400"><line x1="830" y1="70" x2="245" y2="77"></line><circle cx="245" cy="77" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:30px; width:410px;"><div>ממשיכים למטה, ומסמנים <span class="ui">Model information</span>.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <span class="ring" style="left:458px; top:184px; width:131px; height:25px;"></span><svg class="lead" width="1240" height="400"><line x1="830" y1="210" x2="593" y2="197"></line><circle cx="593" cy="197" r="5"></circle></svg>
+    <div class="balloon" style="left:830px; top:165px; width:410px;"><div>משאירים רק את <span class="ui">Pooled estimate</span>, האפקט המשותף. את כל השאר מורידים, גם מה ש-JASP סימן מראש.</div></div>
+  </div>
+</div>
+</section>
+<section id="forest-plot-4" class="slide level2">
+<h2>Forest plot</h2>
+<div class="shot" style="height:585px;">
+  <img src="W11_T2 forest plot.webp" alt="Forest plot של 12 המחקרים ב-JASP, עם Pooled effect של 0.12, רווח סמך 0.05 עד 0.19" style="left:170px; top:115px; width:900px;">
+  <div class="fragment" data-fragment-index="1">
+    <svg class="lead" width="1240" height="585"><line x1="1045" y1="80" x2="981" y2="126"></line><circle cx="981" cy="126" r="5"></circle></svg>
+    <div class="balloon" style="left:850px; top:0px; width:390px;"><div>כל שורה היא מחקר אחד. כאן המספרים שלו.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <svg class="lead" width="1240" height="585"><line x1="628" y1="80" x2="670" y2="128"></line><circle cx="670" cy="128" r="5"></circle></svg>
+    <div class="balloon" style="left:430px; top:0px; width:395px;"><div>הריבוע: האפקט במחקר. ריבוע גדול הוא משקל גדול.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="3">
+    <svg class="lead" width="1240" height="585"><line x1="202" y1="80" x2="625" y2="135"></line><circle cx="625" cy="135" r="5"></circle></svg>
+    <div class="balloon" style="left:0px; top:0px; width:405px;"><div>הקו: רווח סמך 95%. קו קצר הוא מחקר מדויק.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="4">
+    <svg class="lead" width="1240" height="585"><line x1="733" y1="525" x2="733" y2="432"></line><circle cx="733" cy="432" r="5"></circle></svg>
+    <div class="balloon" style="left:145px; top:525px; width:950px;"><div>המעוין הוא <b>ה-pooled effect, וזה מה שמחפשים בקורס.</b> קשר חיובי וחלש: <bdi dir="ltr" style="white-space:nowrap;">0.12 [0.05, 0.19]</bdi></div></div>
+  </div>
 </div>
 </section>
 <section id="funnel-plot" class="slide level2">
 <h2>Funnel plot</h2>
-<div class="centered-content">
-<p>זה ניתוח נפרד: <span class="ui">Meta-Analysis</span> ← <span class="ui">Funnel Plot</span>.</p>
-<p>גם כאן: <span class="ui">r</span> אל <span class="ui">Effect Size</span>, <span class="ui">SE</span> אל <span class="ui">Effect Size Standard Error</span>, ו-<span class="ui">study</span> אל <span class="ui">Study Label</span>.</p>
-<div style="margin-top:.6em;">
-<ul>
-<li class="fragment">איפה המחקרים הגדולים, ואיפה הקטנים?</li>
-<li class="fragment">האם הגרף סימטרי?</li>
-<li class="fragment">האם יש כאן סימן להטיית פרסום? כמה אתם בטוחים, עם 12 מחקרים?</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="מה-הייתם-אומרים" class="slide level2">
-<h2>מה הייתם אומרים?</h2>
-<div class="centered-content">
-<div style="font-size:1.1em; line-height:1.6; text-align:center;">
-<p>הורה שואל אתכם:<br><strong>“אז מדיה חברתית גורמת לדיכאון אצל בני נוער?”</strong></p>
-</div>
-<div style="margin-top:1em;">
-<ul>
-<li class="fragment">מה גודל הקשר, ועל איזו אוכלוסייה?</li>
-<li class="fragment">כמה המחקרים מסכימים ביניהם?</li>
-<li class="fragment">מה אי אפשר לדעת ממתאמים?</li>
-</ul>
-</div>
+<div class="shot" style="height:580px;">
+  <img src="W11_T2 תפריט funnel.webp" alt="התפריט Meta-Analysis, ובו Funnel Plot תחת Miscellaneous" style="left:800px; top:0px; width:440px;">
+  <img src="W11_T2 הגדרות funnel.webp" alt="החלון Funnel Plot: ‏fisher_z ו-fisher_z_SE, ורק Funnel under H1 מסומן" style="left:0px; top:0px; width:720px;">
+  <div class="fragment" data-fragment-index="1">
+    <span class="ring" style="left:906px; top:224px; width:301px; height:29px;"></span>
+    <svg class="lead" width="1240" height="580"><line x1="1020" y1="325" x2="1079" y2="254"></line><circle cx="1079" cy="254" r="5"></circle></svg>
+    <div class="balloon" style="left:800px; top:325px; width:440px;"><div>באותו תפריט, למטה: <span class="ui">Funnel Plot</span>.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <span class="ring" style="left:414px; top:55px; width:275px; height:108px;"></span>
+    <svg class="lead" width="1240" height="580"><line x1="800" y1="453" x2="689" y2="165"></line><circle cx="689" cy="165" r="5"></circle></svg>
+    <div class="balloon" style="left:800px; top:425px; width:440px;"><div>אותם שני משתנים: האפקט, ושגיאת התקן שלו.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="3">
+    <span class="ring" style="left:315px; top:295px; width:136px; height:26px;"></span>
+    <svg class="lead" width="1240" height="580"><line x1="280" y1="490" x2="324" y2="321"></line><circle cx="324" cy="321" r="5"></circle></svg>
+    <div class="balloon" style="left:0px; top:490px; width:560px;"><div>רק <span class="ui">Funnel under H₁</span> מסומן. את כל השאר משאירים.</div></div>
+  </div>
 </div>
 </section>
-<section id="מה-לזכור" class="slide level2 summary-slide">
-<h2>מה לזכור</h2>
-<div>
-<ul>
-<li class="fragment"><strong>מכל מחקר צריך שני מספרים:</strong> גודל אפקט ושגיאת תקן.</li>
-<li class="fragment"><strong>הניתוח:</strong> <span class="ui">Meta-Analysis</span> תחת <span class="ui">Classical</span>. שם גם I², forest plot ו-Subgroup.</li>
-<li class="fragment"><strong>Funnel plot</strong> הוא ניתוח נפרד באותו תפריט.</li>
-<li class="fragment"><strong>I² גבוה?</strong> מחפשים במה המחקרים שונים, ולא מסתפקים באפקט המשותף.</li>
-</ul>
+<section id="funnel-plot-1" class="slide level2">
+<h2>Funnel plot</h2>
+<div class="shot" style="height:570px;">
+  <img src="W11_T2 funnel plot.webp" alt="Funnel plot של 12 המחקרים ב-JASP" style="left:310px; top:0px; width:620px;">
+  <div class="fragment" data-fragment-index="1">
+    <svg class="lead" width="1240" height="570"><line x1="290" y1="48" x2="600" y2="48"></line><circle cx="600" cy="48" r="5"></circle></svg>
+    <div class="balloon" style="left:0px; top:20px; width:290px;"><div>כל נקודה היא מחקר. ככל שהיא גבוהה יותר, המחקר מדויק יותר.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="2">
+    <svg class="lead" width="1240" height="570"><line x1="950" y1="28" x2="657" y2="37"></line><circle cx="657" cy="37" r="5"></circle></svg>
+    <div class="balloon" style="left:950px; top:0px; width:290px;"><div>קודקוד המשפך: ה-pooled effect.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="3">
+    <svg class="lead" width="1240" height="570"><line x1="950" y1="258" x2="775" y2="365"></line><circle cx="775" cy="365" r="5"></circle></svg>
+    <div class="balloon" style="left:950px; top:230px; width:290px;"><div>המשפך: שם המחקרים היו נופלים, אילו רק מקריות הבדילה ביניהם.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="4">
+    <svg class="lead" width="1240" height="570"><line x1="290" y1="177" x2="505" y2="117"></line><circle cx="505" cy="117" r="5"></circle></svg>
+    <div class="balloon" style="left:0px; top:165px; width:290px;"><div>נקודות מחוץ למשפך: ההבדלים בין המחקרים גדולים ממה שמקריות יוצרת.</div></div>
+  </div>
+  <div class="fragment" data-fragment-index="5">
+    <svg class="lead" width="1240" height="570"><line x1="290" y1="415" x2="502" y2="401"></line><circle cx="502" cy="401" r="5"></circle></svg>
+    <div class="balloon" style="left:0px; top:345px; width:290px;"><div><b>הטיית פרסום:</b> מחפשים צד חסר למטה, אצל המחקרים הקטנים. כאן אין סימן ברור.</div></div>
+  </div>
 </div>
 <div class="footer footer-default">
 
